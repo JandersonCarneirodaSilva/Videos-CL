@@ -131,8 +131,11 @@ def build_ass(c, ws, full_cam):
     for i in range(len(events) - 1):             # nunca sobrepor o evento seguinte
         events[i][1] = min(events[i][1], events[i + 1][0])
     lines = [HEAD.format(marginv=marginv)]
+    prev_end = 0.0
     for t0, t1, txt in events:
+        t0 = max(t0, prev_end)                  # nunca comeca antes do fim do anterior
         t1 = max(t1, t0 + 0.04)
+        prev_end = t1
         lines.append(f"Dialogue: 0,{ts(t0)},{ts(t1)},Cap,,0,0,0,,{txt}")
     return "\n".join(lines) + "\n"
 

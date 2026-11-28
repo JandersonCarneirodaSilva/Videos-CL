@@ -29,15 +29,15 @@ toks = [norm(w["w"]) for w in words]
 CANDIDATES = [
     ("c1", "ansiedades que eu tenho", 70, "Ansiedade de possuir", "vamo ligar pra ela"),
     ("c2", "era uma armacao", 4990, "O Iago era gay", "no japao"),
-    ("c3", "e dinheiro so", 5120, "Morreu por 9 mil", None),
+    ("c3", "morreu por 9 mil", 5140, "Morreu por 9 mil", "tem coracao mano"),
     ("c4", "preciso cagar", 6000, "Pano de prato", None),
-    ("c5", "possivel eu peguei", 8350, "Assalto que deu errado", None),
-    ("c6", "tigrao escapou", 10130, "Nunca joguei no controle", "vou pegar mano"),
+    ("c5", "possivel eu peguei", 8350, "Assalto que deu errado", "liberar o carro forte"),
+    ("c6", "tigrao escapou", 10130, "Nunca joguei no controle", "eu vou morrer"),
     ("c7", "tigrao voce gostou", 10800, "Tigrao", None),
     ("c8", "falta 14", 12350, "Falta 14% pro jogo acabar", "mas eu nao sou nao"),
 ]
 
-MIN_END, TARGET, MAX = 38.0, 48.0, 60.0
+MIN_END, TARGET, MAX = 38.0, 48.0, 59.5
 # segundos de contexto antes da frase-ancora (para clipes que ficaram < 30s)
 LEAD = {"c1": 4}
 
@@ -67,9 +67,9 @@ for cid, phrase, hint, title, end_phrase in CANDIDATES:
         continue
     anchor_t = t0
     t0 = t0 - LEAD.get(cid, 0)
-    end_t = None
+    end_t, end_tail = None, 0.12
     if end_phrase:
-        e = find(end_phrase, anchor_t + 60, win=360)
+        e = find(end_phrase, anchor_t + 60, win=700)
         if e is None:
             print(cid, "FIM NAO ACHADO:", end_phrase)
         else:
@@ -77,20 +77,25 @@ for cid, phrase, hint, title, end_phrase in CANDIDATES:
             for i in range(len(toks) - len(p)):
                 if words[i]["start"] == e:
                     end_t = words[i + len(p) - 1]["end"]
+                    nxt = words[i + len(p)]["start"] if i + len(p) < len(words) else end_t + 1
+                    end_tail = max(0.02, min(0.12, nxt - end_t - 0.02))   # nao invade a proxima palavra
     segs, total = [], 0.0
     end_choice = None
     for k in keep:
         if k["end"] <= t0:
             continue
         s = k["start"] if LEAD.get(cid) else max(k["start"], t0)
-        d = k["end"] - s
+        kend = k["end"]
+        if end_t is not None and s < end_t <= kend:      # trunca no fim da frase final
+            kend = min(kend, end_t + end_tail)
+        d = kend - s
         if total + d > MAX:
             break
-        segs.append([round(s, 3), round(k["end"], 3)])
+        segs.append([round(s, 3), round(kend, 3)])
         total += d
-        last = words_in(s, k["end"])
+        last = words_in(s, kend)
         closed = bool(last) and re.search(r"[.?!]$", last[-1]["w"])
-        if end_t is not None and k["end"] >= end_t - 0.01:
+        if end_t is not None and kend >= end_t - 0.01:
             end_choice = (len(segs), total)
             break
         if end_t is None and total >= MIN_END and closed:
