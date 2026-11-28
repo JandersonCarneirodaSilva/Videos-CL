@@ -78,7 +78,7 @@ def track(cut, clip_id):
     cap = cv2.VideoCapture(str(cut))
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
     STEP = 3
-    mode = np.zeros(n, np.float32)
+    mode = np.full(n, np.nan, np.float32)
     cx = np.full(n, np.nan, np.float32)
     cy = np.full(n, np.nan, np.float32)
     x0, y0, x1, y1 = CAM
