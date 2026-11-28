@@ -41,7 +41,7 @@ def clip_words(c):
     for s, e in c["segments"]:
         d = round((e - s) * 30) / 30
         for w in words_all:
-            if w["start"] >= s - 0.01 and w["start"] < e - 0.005:
+            if s <= (w["start"] + w["end"]) / 2 < e:
                 out.append({"w": w["w"], "t0": cum + (w["start"] - s),
                             "t1": cum + min(w["end"], e) - s})
         cum += d
@@ -111,7 +111,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
 
-def build_ass(c, ws, full_cam):
+def build_ass(c, ws, full_cam, dur):
     marginv = 1920 - (1500 if full_cam else 1195)
     events = []                                  # (t0, t1, texto)
     for grp in groups(ws):
@@ -128,6 +128,9 @@ def build_ass(c, ws, full_cam):
                 else:
                     parts.append(txt)
             events.append([t0, t1, " ".join(parts)])
+    events = [e for e in events if e[0] < dur - 0.02]
+    for e in events:
+        e[1] = min(e[1], dur)                    # nao passa do fim do video
     for i in range(len(events) - 1):             # nunca sobrepor o evento seguinte
         events[i][1] = min(events[i][1], events[i + 1][0])
     lines = [HEAD.format(marginv=marginv)]
@@ -149,7 +152,7 @@ for c in clips:
     track = json.loads((edit / f"{c['id']}_track.json").read_text())
     full_cam = sum(track["mode"]) / max(1, track["n"]) > 0.5
     ass = edit / f"{c['id']}.ass"
-    ass.write_text(build_ass(c, ws, full_cam))
+    ass.write_text(build_ass(c, ws, full_cam, dur))
     unsure = [w["w"] for w in ws if w["core"] in UNCERTAIN]
     if unsure:
         review.append(f"{c['id']}: conferir -> {', '.join(unsure)}")

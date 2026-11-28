@@ -101,8 +101,9 @@ for i, w in enumerate(words):
                 pend_start = cut_b
         continue
     if cs is None:
-        cs, ce = (pend_start if pend_start is not None else w["start"]), w["end"]
-        cs_fixed = pend_start is not None
+        use_pend = pend_start is not None and (w["start"] - pend_start) <= PAUSE_MIN
+        cs, ce = (pend_start if use_pend else w["start"]), w["end"]
+        cs_fixed = use_pend
         pend_start = None
     elif w["start"] - ce > PAUSE_MIN:
         runs.append([cs, ce, cs_fixed, False])

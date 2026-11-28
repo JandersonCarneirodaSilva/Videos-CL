@@ -33,7 +33,7 @@ mdir.mkdir(exist_ok=True)
 SR = 48000
 TARGET_I, TARGET_TP, TARGET_LRA = -14.0, -1.5, 11.0
 BASE_I = -16.0
-FINAL_TP = -2.4   # folga: o AAC acrescenta ~0.5-1 dB de pico depois do loudnorm
+FINAL_TP = -3.0   # folga: o AAC acrescenta ~0.5-1 dB de pico depois do loudnorm
 
 
 def sh(cmd):

@@ -103,7 +103,7 @@ def clip_words(c):
     for s, e in c["segments"]:
         d = round((e - s) * FPS) / FPS
         for w in words_all:
-            if s - 0.01 <= w["start"] < e - 0.005:
+            if s <= (w["start"] + w["end"]) / 2 < e:
                 out.append((norm(w["w"]), cum + (w["start"] - s)))
         cum += d
     return out, cum
