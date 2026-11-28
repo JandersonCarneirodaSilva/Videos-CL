@@ -167,21 +167,22 @@ for c in clips:
     sh(["ffmpeg", "-y", "-i", str(voice), "-i", str(music), "-filter_complex", fc,
         "-map", "[mix]", "-ac", "2", "-ar", str(SR), str(mixwav)])
 
-    # 3) loudness final
+    # 3+4) loudness final: tenta folgas de pico crescentes ate cumprir volume E pico no MP4 (AAC)
     print(cid, "mix -> -14 LUFS...", flush=True)
     m2 = measure(mixwav)
     final_wav = edit / f"{cid}_final.wav"
-    sh(["ffmpeg", "-y", "-i", str(mixwav), "-af",
-        loudnorm_filter(TARGET_I, FINAL_TP, TARGET_LRA, m2) + f",aresample={SR}", "-ac", "2",
-        str(final_wav)])
     out = edit / f"{cid}_final.mp4"
-    sh(["ffmpeg", "-y", "-i", str(src), "-i", str(final_wav), "-map", "0:v", "-map", "1:a",
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)])
-
-    # 4) medicao (do MP4 final) e profundidade do ducking
-    I, LRA, TP = ebur(out)
     I0 = ebur(src)[0]
-    ok = abs(I - TARGET_I) <= 1.0 and TP <= TARGET_TP
+    for tp in (-2.4, -3.0, -2.7, -3.3, -2.1):
+        sh(["ffmpeg", "-y", "-i", str(mixwav), "-af",
+            loudnorm_filter(TARGET_I, tp, TARGET_LRA, m2) + f",aresample={SR}", "-ac", "2",
+            str(final_wav)])
+        sh(["ffmpeg", "-y", "-i", str(src), "-i", str(final_wav), "-map", "0:v", "-map", "1:a",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(out)])
+        I, LRA, TP = ebur(out)
+        ok = abs(I - TARGET_I) <= 1.0 and TP <= TARGET_TP
+        if ok:
+            break
     report.append(f"{cid}: antes {I0:6.1f} LUFS -> depois {I:6.1f} LUFS | LRA {LRA:4.1f} | "
                   f"pico real {TP:5.1f} dBTP | {'OK' if ok else 'FORA DO ALVO'}")
     print(report[-1], flush=True)
