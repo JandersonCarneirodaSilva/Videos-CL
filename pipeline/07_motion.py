@@ -64,7 +64,7 @@ RULES = {
     "c5": [
         (["alarme"], 1, S("🚨", "Alarme!", color="red", shake=True)),
         (["17", "mil"], 1, {"type": "counter", "emoji": "📉", "prefix": "-R$ ", "value": 17000,
-                            "color": "red", "pcolor": "red", "label": "Perdeu tudo", "dur": 2.6}),
+                            "color": "red", "pcolor": "red", "label": "Perdeu tudo", "dur": 2.1}),
         (["c4"], 1, S("💣", "C4")),
         (["carro", "forte"], -1, S("🚛", "Carro forte", color="white")),
     ],
@@ -77,7 +77,7 @@ RULES = {
         (["tigrao"], 1, S("🐯", "Tigrão")),
         (["aeroporto"], 1, S("✈️", "Aeroporto", color="white")),
         (["dominar"], 1, S("👑", "Dominar tudo", burst="✨")),
-        (["porta", "aberta"], 1, S("🚪", "Porta aberta", color="white")),
+        (["porta", "esta", "aberta"], 1, S("🚪", "Porta aberta", color="white")),
     ],
     "c8": [
         (["14"], 1, {"type": "bar", "from": 0, "to": 86, "label": "Faltam 14%", "dur": 3.0}),
@@ -137,14 +137,13 @@ for c in clips:
             continue
         evs.append((max(0.05, t - 0.08), dict(anim), pat))
     evs.sort(key=lambda e: e[0])
-    kept, busy_until = [], 0.0
+    kept, busy_until = [], -1.0
     for t, a, pat in evs:
         if a["type"] != "hook":
             a = dict(a)
-            a["dur"] = min(a["dur"], dur - 0.1 - t)
-            if a["dur"] < 1.0:
-                log.append(f"{cid}: {pat} descartada (perto do fim)")
-                continue
+            if t + 0.8 > dur - 0.05:          # fala no finzinho (piada final): entra mais cedo
+                t = dur - 0.85
+            a["dur"] = max(0.8, min(a["dur"], dur - 0.05 - t))
             if t < busy_until + 0.15:
                 log.append(f"{cid}: {pat} descartada (conflito de tempo)")
                 continue
