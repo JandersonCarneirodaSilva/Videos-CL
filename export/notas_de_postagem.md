@@ -1,6 +1,6 @@
 # Notas de postagem — 8 cortes da live (GTA VI)
 
-Formato de todos: **vertical 1080×1920, 30 fps, 32–56 s**, legenda dinâmica, volume em ~-14 LUFS, música de fundo com ducking e animações disparadas pela fala.
+Formato de todos: **vertical 1080×1920, 30 fps, 33–55 s**, legenda dinâmica, volume em ~-14 LUFS, música de fundo com ducking e animações disparadas pela fala.
 
 > **Leia antes de postar**
 > - **Sem dados do seu canal.** O "por que engaja" abaixo é avaliação minha a partir do conteúdo de cada trecho, não métrica. As hashtags são sugestões genéricas, não foram validadas por ferramenta de palavras-chave.
@@ -26,7 +26,7 @@ Frequência sugerida: 1–2 cortes por dia, em horário de pico do seu público 
 
 ---
 
-## c1 — Ansiedade de possuir (32 s)
+## c1 — Ansiedade de possuir (33 s)
 - **Momento na live:** 0h01m49s
 - **Título:** A única ansiedade que ele tem 😅  
   *Variação B:* "Ansiedade de possuir uma namorada… e um carro"
@@ -50,7 +50,7 @@ Frequência sugerida: 1–2 cortes por dia, em horário de pico do seu público 
 - **Capa:** adesivo "Amava o Jason" (💘).
 - **Cuidado:** a piada gira em torno da sexualidade de um personagem de jogo. O tom do trecho é de brincadeira com carinho, mas revise se for monetizar ou usar anúncios.
 
-## c3 — Morreu por 9 mil (56 s) — *parte 2/2*
+## c3 — Morreu por 9 mil (55 s) — *parte 2/2*
 - **Momento na live:** 1h26m04s
 - **Título:** O Iago morreu por 9 mil. 💸💔  
   *B:* "Vocês não têm coração?!"
@@ -60,7 +60,7 @@ Frequência sugerida: 1–2 cortes por dia, em horário de pico do seu público 
 - **Por que engaja:** tem arco completo (choque → tristeza → "vocês não têm coração!"), o final é a melhor frase do clipe.
 - **Comentário fixado:** "Time salvar o Iago ou time 9 mil? 👇"
 - **Capa:** quadro do contador de dinheiro (💰 R$ 9.000).
-- **Cuidado:** perto do limite de 60 s (56 s). Se a plataforma cortar em 60 s, não há folga para acrescentar nada.
+- **Cuidado:** é o clipe mais longo (55 s). Em plataformas com limite de 60 s sobra pouca folga.
 
 ## c4 — Pano de prato (42 s)
 - **Momento na live:** 1h40m11s
@@ -74,7 +74,7 @@ Frequência sugerida: 1–2 cortes por dia, em horário de pico do seu público 
 - **Capa:** adesivo "Pano de prato" (🍽️).
 - **Cuidado:** **o mais arriscado do lote.** Tem piada de banheiro e uma fala sobre "os homofóbicos no chat" e menção a perfis do chat. Pode ser limitado por plataformas e anunciantes. Considere cortar o final ("Internet é terra sem lei") ou não postar em canais monetizados.
 
-## c5 — O assalto deu ruim (43 s)
+## c5 — O assalto deu ruim (38 s)
 - **Momento na live:** 2h19m12s
 - **Título:** Tentou assaltar o banco e perdeu tudo 🚨  
   *B:* "R$ 17 mil no lixo em segundos"

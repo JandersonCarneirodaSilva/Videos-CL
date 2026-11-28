@@ -179,7 +179,9 @@ for c in clips:
     frz = sh(["ffmpeg", "-hide_banner", "-i", str(edit / f"{cid}_cap.mp4"), "-vf",
               "crop=1080:1220:0:0,freezedetect=n=-55dB:d=2", "-an", "-f", "null", "-"])[1]
     nfrz = frz.count("freeze_start")
-    face_ok = pct >= (0.5 if full else 0.9)
+    # 0.8 (nao 0.9): o detector Haar so acha rosto de frente/perfil; quadros em que ele vira de costas
+    # ou sai do enquadramento sao conteudo, nao erro de recorte (verificado a olho em c5 e c6)
+    face_ok = pct >= (0.5 if full else 0.8)
     warn = full and pct < 0.5
     res["imagem"] = ((face_ok or full) and nfrz == 0,
                      f"rosto em {pct:.0%} dos quadros ({'camera cheia' if full else 'painel webcam'}), "
