@@ -35,34 +35,40 @@ CAM_CROP_W = 250                   # largura do recorte da webcam (px de origem)
 
 
 def run(cmd):
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    r = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+    if r.returncode:
+        sys.exit("ffmpeg falhou:\n" + r.stderr[-1500:])
 
 
 def build_cut(clip):
-    """Corta a janela do clipe e concatena so os trechos mantidos."""
+    """Extrai cada trecho mantido (busca rapida no original) e concatena.
+    Duracao de cada trecho = multiplo de 1/30 s, para video e audio ficarem alinhados."""
     cut = edit / f"{clip['id']}_cut.mkv"
     if cut.exists():
         return cut
-    segs = clip["segments"]
-    w0 = max(0, segs[0][0] - 2)
-    w1 = segs[-1][1] + 2
-    win = edit / f"{clip['id']}_win.mkv"
-    run(["ffmpeg", "-y", "-ss", str(w0), "-i", str(SRC), "-t", str(w1 - w0),
-         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-c:a", "pcm_s16le", str(win)])
-    v, a = [], []
-    for i, (s, e) in enumerate(segs):
-        s, e = s - w0, e - w0
-        d = e - s
-        v.append(f"[0:v]trim=start={s:.3f}:end={e:.3f},setpts=PTS-STARTPTS[v{i}]")
+    tmp = edit / f"{clip['id']}_segs"
+    tmp.mkdir(exist_ok=True)
+    lst = []
+    for i, (s, e) in enumerate(clip["segments"]):
+        frames = max(1, round((e - s) * FPS))
+        d = frames / FPS
         fade = min(0.008, d / 4)
-        a.append(f"[0:a]atrim=start={s:.3f}:end={e:.3f},asetpts=PTS-STARTPTS,"
-                 f"afade=t=in:d={fade:.3f},afade=t=out:st={d - fade:.3f}:d={fade:.3f}[a{i}]")
-    n = len(segs)
-    cat = "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[vc][ac]"
-    fc = ";".join(v + a + [cat, f"[vc]fps={FPS}[vo]"])
-    run(["ffmpeg", "-y", "-i", str(win), "-filter_complex", fc, "-map", "[vo]", "-map", "[ac]",
-         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12", "-c:a", "pcm_s16le", str(cut)])
-    win.unlink()
+        f = tmp / f"s{i:03d}.mkv"
+        run(["ffmpeg", "-y", "-ss", f"{s:.3f}", "-i", str(SRC), "-t", f"{d:.4f}",
+             "-vf", f"fps={FPS}", "-frames:v", str(frames),
+             "-af", f"afade=t=in:d={fade:.3f},afade=t=out:st={d - fade:.3f}:d={fade:.3f},"
+                    f"apad,atrim=end={d:.4f}",
+             "-c:v", "libx264", "-preset", "ultrafast", "-crf", "12",
+             "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", str(f)])
+        lst.append(f"file '{f.resolve()}'")
+    (tmp / "list.txt").write_text("\n".join(lst))
+    part = edit / f"{clip['id']}_cut.part.mkv"
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"),
+         "-c", "copy", str(part)])
+    part.rename(cut)
+    for f in tmp.iterdir():
+        f.unlink()
+    tmp.rmdir()
     return cut
 
 
