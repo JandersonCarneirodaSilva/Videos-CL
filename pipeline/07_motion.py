@@ -127,8 +127,8 @@ for c in clips:
     if only and cid not in only:
         continue
     toks, dur = clip_words(c)
-    full_cam = json.loads((edit / f"{cid}_track.json").read_text())["mode"].count(1) > 0.5 * \
-        len(json.loads((edit / f"{cid}_track.json").read_text())["mode"])
+    track = json.loads((edit / f"{cid}_track.json").read_text())
+    full_cam = track["mode"].count(1) > 0.5 * len(track["mode"])
     evs = [(0.15, {"type": "hook", "html": HOOKS[cid], "dur": 2.4, "y": 150, "x": 540}, None)]
     for pat, nth, anim in RULES.get(cid, []):
         t = find(toks, pat, nth)
@@ -148,7 +148,11 @@ for c in clips:
                 log.append(f"{cid}: {pat} descartada (conflito de tempo)")
                 continue
             busy_until = t + a["dur"]
-            cy = FULLCAM_Y if full_cam else (COUNTER_Y if a["type"] in ("counter", "bar") else STICKER_Y)
+            cy = COUNTER_Y if a["type"] in ("counter", "bar") else STICKER_Y
+            if full_cam:                      # escolhe o ponto mais longe do rosto naquele instante
+                fi = min(len(track["cy"]) - 1, int((t + a["dur"] / 2) * FPS))
+                face_y = track["cy"][fi] * 1920 / 720
+                cy = max((430, FULLCAM_Y), key=lambda y: abs(y - face_y))
             a["x"], a["y"] = 540, cy
             reg = region(cy)
         else:
@@ -188,5 +192,13 @@ for cid, kept in plan.items():
         sys.exit(f"{cid} ffmpeg falhou:\n" + rr.stderr[-1500:])
     print(cid, f"{len(kept)} animacoes compostas", flush=True)
 
-(mot / "events_summary.txt").write_text("\n".join(summary + [""] + log) + "\n")
+for cid in plan:
+    (mot / f"events_{cid}.txt").write_text("\n".join(l for l in summary if l.startswith(cid + " ")) + "\n")
+(mot / f"log_{'_'.join(sorted(plan))}.txt").write_text("\n".join(log) + "\n")
+allsum = []
+for cid in sorted(c["id"] for c in clips):
+    f = mot / f"events_{cid}.txt"
+    if f.exists():
+        allsum.append(f.read_text().rstrip())
+(mot / "events_summary.txt").write_text("\n".join(allsum) + "\n")
 print("\n".join(log) or "todas as palavras-chave encontradas")
