@@ -33,7 +33,7 @@ samples = pcm.astype(np.float32) / 32768.0
 
 model = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
 segments, info = model.transcribe(
-    samples, language="pt", word_timestamps=True,
+    samples, language="pt", word_timestamps=True, beam_size=1, condition_on_previous_text=False,
     vad_filter=True, vad_parameters={"min_silence_duration_ms": 300},
 )
 
