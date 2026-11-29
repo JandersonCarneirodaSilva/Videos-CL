@@ -245,18 +245,26 @@ def band_rms(x, a=300, b=3400):
 
 if __name__ == "__main__":
     amb, esc = make_ambient(); write(OUT / "ambiente.wav", amb)
-    sfx, used = make_sfx(); write(OUT / "sfx.wav", sfx)
+    sfx, used = make_sfx()
     write(OUT / "musica.wav", make_music())
     print("trilhas sintetizadas")
     vin = ROOT / "pulo" / "voz" / "voz_completa.mp3"
     m = measure(vin, -16)
     sh(["ffmpeg", "-y", "-i", vin, "-af", ln(-16, -2, m) + f",aresample={SR},pan=stereo|c0=c0|c1=c0,apad=whole_dur={DUR},atrim=0:{DUR}", OUT / "voz_n.wav"])
+    vv = np.pad(read(OUT / "voz_n.wav")[:, 0], (0, N))[:N]; fr20 = SR // 50
+    e20 = np.sqrt(np.convolve(vv ** 2, np.ones(fr20) / fr20, "same"))
+    msk = (e20 > 0.012).astype(float)
+    msk = np.maximum(msk, np.roll(msk, -int(.06 * SR)))                       # antecipa 60 ms (lookahead)
+    msk = np.convolve(msk, np.hanning(int(.05 * SR)) / np.hanning(int(.05 * SR)).sum(), "same")
+    DUCK_SFX_DB = 12.0
+    sfx = sfx * (10 ** (-DUCK_SFX_DB / 20 * msk))[:, None]
+    write(OUT / "sfx.wav", sfx)
     side = "sidechaincompress=threshold=0.02:ratio=9:attack=20:release=500:makeup=1"
     sider = "sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350:makeup=1"
     sidef = "sidechaincompress=threshold=0.02:ratio=3.5:attack=10:release=250:makeup=1"
     AMB_G, SFX_G, MUS_G = 0.30, 0.55, 0.45
-    fc = (f"[0:a]asplit=4[vo][key][key2][key3];[1:a]volume={MUS_G},afade=t=in:d=0.8[mus];[mus][key]{side}[duck];"
-          f"[2:a]volume={AMB_G}[r0];[r0][key2]{sider}[amb];[3:a]volume={SFX_G}[s0];[s0][key3]{sidef}[sfx];"
+    fc = (f"[0:a]asplit=3[vo][key][key2];[1:a]volume={MUS_G},afade=t=in:d=0.8[mus];[mus][key]{side}[duck];"
+          f"[2:a]volume={AMB_G}[r0];[r0][key2]{sider}[amb];[3:a]volume={SFX_G}[sfx];"
           f"[duck][amb][sfx]amix=inputs=3:duration=longest:normalize=0,atrim=0:{DUR},apad=whole_dur={DUR},asplit=2[bed][bed2];"
           f"[vo][bed]amix=inputs=2:duration=longest:normalize=0,atrim=0:{DUR},apad=whole_dur={DUR}[mix]")
     sh(["ffmpeg", "-y", "-i", OUT / "voz_n.wav", "-i", OUT / "musica.wav", "-i", OUT / "ambiente.wav", "-i", OUT / "sfx.wav",
@@ -270,15 +278,13 @@ if __name__ == "__main__":
     red = np.array([rms_db(mu[i * fr:(i + 1) * fr]) - rms_db(md[i * fr:(i + 1) * fr]) for i in range(nf)])
     red_sp = float(np.mean(red[sp])); red_all = float(np.mean(red))
     # relacao voz/resto na banda 300-3400 Hz (janelas de 0,25 s com fala), antes do bus/loudnorm (ganho comum)
-    bed = read(OUT / "_bed.wav").mean(1); wl = SR // 4; ratios = []
-    wv = json.loads((ROOT / "pulo" / "voz" / "words.json").read_text())
-    for w in wv:
-        for a in np.arange(w["t0"], w["t1"] - .1, .25):
-            i = int(a * SR)
-            if i + wl > len(bed): continue
-            ratios.append(20 * np.log10(band_rms(v[i:i + wl]) / band_rms(bed[i:i + wl])))
+    bed = read(OUT / "_bed.wav").mean(1); wl = SR // 10; ratios = []; wt = []        # janelas de 0,1 s com fala efetiva
+    for i in range(0, min(len(v), len(bed)) - wl, wl):
+        bv = band_rms(v[i:i + wl])
+        if bv < 0.02: continue                          # sem fala (pausa) -> fora da medicao
+        ratios.append(20 * np.log10(bv / band_rms(bed[i:i + wl]))); wt.append(round(i / SR, 2))
     ratios = np.array(ratios)
-    vr = dict(mediana_db=float(np.median(ratios)), p5_db=float(np.percentile(ratios, 5)), minimo_db=float(ratios.min()), janelas=len(ratios))
+    vr = dict(mediana_db=float(np.median(ratios)), p5_db=float(np.percentile(ratios, 5)), minimo_db=float(ratios.min()), janelas=len(ratios), piores=[(wt[j], round(float(ratios[j]), 1)) for j in np.argsort(ratios)[:5]])
     print("voz/resto 300-3400:", vr)
     rep = []; done = False
     for thr, ratio in ((0.18, 2.0), (0.14, 2.5), (0.1, 3.0)):

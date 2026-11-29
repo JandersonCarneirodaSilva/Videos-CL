@@ -1,0 +1,375 @@
+{
+ "tentativas": [
+  {
+   "comp_thr": 0.18,
+   "comp_ratio": 2.0,
+   "folga_tp": -2.4,
+   "limit": 0.708,
+   "lufs_aac": -14.0,
+   "lra_aac": 2.1,
+   "pico_aac_dbtp": -2.9,
+   "ok": true
+  }
+ ],
+ "final_wav": {
+  "lufs": -14.0,
+  "lra": 2.1,
+  "pico_amostra_db": -2.9,
+  "dur": 59.3
+ },
+ "ducking": {
+  "media_db_na_fala": 21.015528683839715,
+  "media_db_total": 19.37948855909829,
+  "frac_quadros_fala": 0.7557681485649972
+ },
+ "voz_sobre_resto_300_3400": {
+  "mediana_db": 28.745599280493597,
+  "p5_db": 8.15490179147745,
+  "minimo_db": -19.719200893513836,
+  "janelas": 203,
+  "piores": [
+   [
+    20.52,
+    -19.7
+   ],
+   [
+    46.78,
+    -4.1
+   ],
+   [
+    33.82,
+    -0.4
+   ],
+   [
+    4.29,
+    0.2
+   ],
+   [
+    36.02,
+    2.6
+   ]
+  ]
+ },
+ "voz_antes": {
+  "input_i": "-16.27",
+  "input_tp": "-1.69",
+  "input_lra": "2.20",
+  "input_thresh": "-26.69",
+  "output_i": "-16.12",
+  "output_tp": "-2.00",
+  "output_lra": "2.20",
+  "output_thresh": "-26.50",
+  "normalization_type": "dynamic",
+  "target_offset": "0.12"
+ },
+ "cenas": [
+  {
+   "id": "hook",
+   "t0": 0,
+   "t1": 4.54,
+   "escala": [
+    0,
+    0
+   ],
+   "multidao": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -27.971117668632562
+  },
+  {
+   "id": "premissa",
+   "t0": 4.54,
+   "t1": 12.31,
+   "escala": [
+    2,
+    2
+   ],
+   "multidao": [
+    0.15,
+    0.15
+   ],
+   "rms_db_ambiente": -17.93168646103716
+  },
+  {
+   "id": "juntar",
+   "t0": 12.31,
+   "t1": 19.72,
+   "escala": [
+    0.8,
+    2
+   ],
+   "multidao": [
+    0,
+    1
+   ],
+   "rms_db_ambiente": -16.451805948343914
+  },
+  {
+   "id": "pulo",
+   "t0": 19.72,
+   "t1": 26.79,
+   "escala": [
+    2,
+    2
+   ],
+   "multidao": [
+    1,
+    1
+   ],
+   "rms_db_ambiente": -14.436945490506556
+  },
+  {
+   "id": "no_ar",
+   "t0": 26.79,
+   "t1": 32.1,
+   "escala": [
+    2,
+    2
+   ],
+   "multidao": [
+    1,
+    1
+   ],
+   "rms_db_ambiente": -15.107183363250083
+  },
+  {
+   "id": "pouso",
+   "t0": 32.1,
+   "t1": 37.95,
+   "escala": [
+    2,
+    2
+   ],
+   "multidao": [
+    1,
+    1
+   ],
+   "rms_db_ambiente": -15.007872912899494
+  },
+  {
+   "id": "realidade",
+   "t0": 37.95,
+   "t1": 47.03,
+   "escala": [
+    0,
+    4
+   ],
+   "multidao": [
+    0.0,
+    0.0
+   ],
+   "rms_db_ambiente": -29.245662164050575
+  },
+  {
+   "id": "cancelam",
+   "t0": 47.03,
+   "t1": 52.84,
+   "escala": [
+    0,
+    0
+   ],
+   "multidao": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -29.67090317216126
+  },
+  {
+   "id": "gatilho",
+   "t0": 52.84,
+   "t1": 59.3,
+   "escala": [
+    2,
+    2
+   ],
+   "multidao": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -17.52312849304065
+  }
+ ],
+ "cues": [
+  {
+   "tipo": "pop",
+   "t": 0.84
+  },
+  {
+   "tipo": "whoosh",
+   "t": 0.84
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 3.06
+  },
+  {
+   "tipo": "whoosh",
+   "t": 4.44
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 5.26
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 7.06
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 8.28
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 10.36
+  },
+  {
+   "tipo": "pop",
+   "t": 10.98
+  },
+  {
+   "tipo": "whoosh",
+   "t": 12.21
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 13.15
+  },
+  {
+   "tipo": "pop",
+   "t": 13.63
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 15.11
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 16.99
+  },
+  {
+   "tipo": "pop",
+   "t": 18.09
+  },
+  {
+   "tipo": "whoosh",
+   "t": 19.62
+  },
+  {
+   "tipo": "pulo (impulso ascendente + boing)",
+   "t": 20.55
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 22.02
+  },
+  {
+   "tipo": "pop",
+   "t": 22.98
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 26.09
+  },
+  {
+   "tipo": "whoosh",
+   "t": 26.69
+  },
+  {
+   "tipo": "pop",
+   "t": 27.12
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 28.32
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 30.12
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 30.72
+  },
+  {
+   "tipo": "whoosh",
+   "t": 32.0
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 33.22
+  },
+  {
+   "tipo": "thump (sub + poeira + passos)",
+   "t": 33.3
+  },
+  {
+   "tipo": "pop",
+   "t": 33.82
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 35.77
+  },
+  {
+   "tipo": "whoosh",
+   "t": 37.85
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 38.51
+  },
+  {
+   "tipo": "pop",
+   "t": 39.33
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 43.01
+  },
+  {
+   "tipo": "pop",
+   "t": 44.15
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 46.37
+  },
+  {
+   "tipo": "whoosh",
+   "t": 46.93
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 47.4
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 49.76
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 52.08
+  },
+  {
+   "tipo": "whoosh",
+   "t": 52.74
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 54.0
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 55.06
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 57.26
+  },
+  {
+   "tipo": "sino",
+   "t": 58.42
+  }
+ ]
+}
