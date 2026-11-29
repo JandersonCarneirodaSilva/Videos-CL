@@ -343,9 +343,9 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
   function estado(t) {
     const i = idxAgenda(t), seg = agenda[i], prev = i > 0 ? agenda[i - 1] : null;
     const tau = t - seg.t0;
-    const D = 0.18 + 0.12 * rnd(i * 977 + seed)();             // 0,18–0,30 s
+    const D = 0.06;                                             // anticipação (squash) antes da troca seca
     const emT = prev && tau < D;
-    return { i, seg, prev, tau, D, emT, mix: emT ? easeInOut(tau / D) : 1 };
+    return { i, seg, prev, tau, D, emT, mix: emT ? 0 : 1 };
   }
 
   function update(t, force) {
@@ -363,35 +363,28 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
     const sway = 6 * Math.sin(TAU * t / 5.1) + 3 * Math.sin(TAU * t / 2.3 + 2);
     const bob = -5.5 * v - 2.2 * Math.abs(Math.sin(TAU * t / 0.9)) * (0.4 + E);
     let extraRot = 0, extraBob = 0;
-    const dom = mix > 0.5 ? pose : prevPose;
+    const dom = (st.emT && prevPose && prevPose !== pose) ? prevPose : pose;
     if (dom === 'tchau') extraRot = 4.2 * Math.sin(TAU * t * 2.7);
     if (dom === 'punhos_a' || dom === 'punhos_b') extraBob = -5 * Math.abs(Math.sin(TAU * t * 2.2));
     if (dom === 'joinha' || dom === 'hang_loose') extraRot = 1.6 * Math.sin(TAU * t * 1.9);
     mov.style.transform = `translate(${(sway + entX).toFixed(2)}px,${(bob + extraBob).toFixed(2)}px) rotate(${(lean + extraRot).toFixed(3)}deg) scale(${(1 / Math.sqrt(respira)).toFixed(4)},${respira.toFixed(4)})`;
     mov.style.opacity = force ? 1 : sstep(0, 0.12, t).toFixed(3);
 
-    // camadas de pose
-    for (const n of nomes) if (n !== pose && n !== prevPose) { layers[n].el.style.display = 'none'; ativos.delete(n); }
-    if (prevPose && prevPose !== pose && st.emT) {
-      // saindo: opaca por baixo; entrando: fade por cima, com squash & stretch + "pop"
-      const dir = rnd(st.i * 31 + seed)() > .5 ? 1 : -1;
-      const sOut = 1 - 0.05 * Math.sin(Math.PI * clamp(tau / st.D));
-      layers[prevPose].el.style.zIndex = 1;
-      setLayer(prevPose, 1, null, v, t, 1);
-      void sOut;
-      const L = layers[pose]; L.el.style.zIndex = 2;
-      setLayer(pose, Math.max(mix, 0.001), null, v, t, tau + 0.5);
-    } else {
-      const L = layers[pose]; L.el.style.zIndex = 2;
-      setLayer(pose, 1, null, v, t, tau + 0.5);
-    }
-    // pop do corpo na troca (aplica no mov por cima: squash antes, overshoot depois)
+    // camadas de pose: TROCA SECA (nunca duas poses visíveis no mesmo quadro)
+    const mostra = (st.emT && prevPose && prevPose !== pose) ? prevPose : pose;   // anticipação: ainda a pose antiga
+    for (const n of nomes) if (n !== mostra) { layers[n].el.style.display = 'none'; ativos.delete(n); }
+    layers[mostra].el.style.zIndex = 2;
+    setLayer(mostra, 1, null, v, t, tau + 0.5);
+    // squash & stretch: encolhe ~0,93 em 0,06 s (pose antiga) e, na pose nova, overshoot ~1,05 amortecido
     let sy = 1, rotKick = 0, dyPop = 0;
-    if (!force && st.prev && tau < 0.7) {
-      const a = Math.exp(-8 * tau) * Math.sin(TAU * 2.9 * tau);
-      sy = 1 + 0.075 * (tau < st.D * 0.5 ? -0.8 * Math.sin(Math.PI * tau / st.D) : 0) + 0.085 * a * (tau >= st.D * 0.5 ? 1 : 0);
-      rotKick = 2.4 * Math.exp(-7 * tau) * Math.sin(TAU * 2.2 * tau) * (rnd(st.i * 31 + seed)() > .5 ? 1 : -1);
-      dyPop = -9 * Math.exp(-9 * tau) * Math.sin(TAU * 2.9 * tau);
+    if (!force && st.prev && st.prev.pose !== st.seg.pose && tau < 0.8) {
+      const A = st.D, u = tau - A, sg = rnd(st.i * 31 + seed)() > .5 ? 1 : -1;
+      if (tau < A) { sy = 1 - 0.07 * easeInOut(tau / A); }
+      else {
+        sy = 1 + 0.05 * Math.exp(-8 * u) * Math.cos(TAU * 2.8 * u);
+        rotKick = 2.2 * Math.exp(-7 * u) * Math.sin(TAU * 2.2 * u) * sg;
+        dyPop = -8 * Math.exp(-9 * u) * Math.sin(TAU * 2.9 * u);
+      }
     }
     const sx = 1 / Math.sqrt(sy);
     mov.style.transform += ` translate(0px,${dyPop.toFixed(2)}px) rotate(${rotKick.toFixed(3)}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
@@ -406,7 +399,7 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
     return { pose, prevPose, mix, v };
   }
 
-  function debug(t) { const st = estado(t); return { pose: st.seg.pose, prev: st.prev && st.prev.pose, emTransicao: st.emT, intencao: st.seg.intencao, figurino: figurinoEm(t, timeline), voz: vozAt(t), dominante: st.mix > 0.5 || !st.prev ? st.seg.pose : st.prev.pose }; }
+  function debug(t) { const st = estado(t); return { pose: st.seg.pose, prev: st.prev && st.prev.pose, emTransicao: st.emT, intencao: st.seg.intencao, figurino: figurinoEm(t, timeline), voz: vozAt(t), dominante: st.emT && st.prev ? st.prev.pose : st.seg.pose }; }
 
   return { update, debug, agenda, eventos, duracao, poses: nomes, ajustes: aj, K };
 }

@@ -29,26 +29,39 @@ export function buildTokens(words) {
   return out;
 }
 
-// 2) grupos: <=3 palavras, <=19 caracteres, quebra em pontuação e em pausas > 0,45 s
+const FUNC = new Set(['e', 'o', 'a', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'num', 'numa', 'se', 'que', 'ou', 'até', 'só', 'por', 'com', 'sem', 'ao', 'mas', 'qual', 'mais']);
+const isF = x => FUNC.has(norm(x.w));
+const len = ws => ws.map(x => show(x.w)).join(' ').length;
+// custo de um grupo ws; last = último grupo da frase (pontuação/pausa faz a quebra natural)
+function cost(ws, last, st) {
+  const n = ws.length; let c = [0, 3, 0.5, 0, 1.5][n];
+  if (n === 1 && isF(ws[0])) c += 8;
+  if (!last && isF(ws[n - 1]) && norm(ws[n - 1].w) !== 'mais') c += 6;      // não termina em artigo/preposição/conjunção
+  if (!last && norm(ws[n - 1].w) === 'mais') c += 2;
+  if (n === 2 && last && isF(ws[0]) && isF(ws[1])) c += 1;
+  return c;
+}
+// 2) grupos: frases (pontuação / pausa > 0,45 s) particionadas por programação dinâmica
 export function buildGroups(words, st = STYLE) {
-  const toks = buildTokens(words), g = []; let cur = [];
-  for (const w of toks) {
-    const txt = [...cur, w].map(x => show(x.w)).join(' ');
-    if (cur.length && (txt.length > st.maxChars || cur.length >= st.maxWords || w.t0 - cur[cur.length - 1].t1 > st.gap)) { g.push(cur); cur = []; }
-    cur.push(w);
-    if (punct(w.w)) { g.push(cur); cur = []; }
-  }
-  if (cur.length) g.push(cur);
-  // órfãs: grupo de 1 palavra na mesma frase que o anterior (3 palavras) -> reequilibra puxando a última palavra do anterior
-  for (let i = 1; i < g.length; i++) {
-    const a = g[i - 1], b = g[i];
-    if (b.length === 1 && a.length === 3 && !punct(a[2].w) && b[0].t0 - a[2].t1 <= st.gap) {
-      const na = a.slice(0, 2), nb = [a[2], b[0]];
-      if (na.map(x => show(x.w)).join(' ').length <= st.maxChars && nb.map(x => show(x.w)).join(' ').length <= st.maxChars) { g[i - 1] = na; g[i] = nb; }
+  const toks = buildTokens(words), g = []; let seg = [];
+  const flush = () => {
+    const n = seg.length; if (!n) return;
+    const best = Array(n + 1).fill(Infinity), from = Array(n + 1).fill(0); best[0] = 0;
+    for (let j = 1; j <= n; j++) for (let k = Math.max(0, j - 4); k < j; k++) {
+      const ws = seg.slice(k, j); if (ws.length > st.maxWords && !(ws.length === 4 && len(ws) <= st.maxChars && ws.every(x => show(x.w).length <= 4))) continue;
+      if (len(ws) > st.maxChars) continue;
+      const c = best[k] + cost(ws, j === n, st); if (c < best[j]) { best[j] = c; from[j] = k; }
     }
+    const parts = []; for (let j = n; j > 0; j = from[j]) parts.unshift(seg.slice(from[j], j));
+    g.push(...parts); seg = [];
+  };
+  for (const w of toks) {
+    if (seg.length && w.t0 - seg[seg.length - 1].t1 > st.gap) flush();
+    seg.push(w); if (punct(w.w)) flush();
   }
-  // janelas de exibição: sem sobreposição, nunca antes de t0-0,02 s, nunca some antes do t1 da última palavra
+  flush();
   const gs = g.map(ws => ({words: ws, text: ws.map(x => show(x.w)).join(' ')}));
+  // janelas de exibição: sem sobreposição, nunca antes de t0-0,02 s, nunca some antes do t1 da última palavra
   gs.forEach((G, i) => {
     const nxt = gs[i + 1], last = G.words[G.words.length - 1];
     G.end = Math.max(last.t1, Math.min(last.t1 + st.hold, nxt ? nxt.words[0].t0 - st.lead : Infinity));

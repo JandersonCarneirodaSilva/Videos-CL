@@ -11,14 +11,14 @@
   "pop_s": 0.18
  },
  "estatisticas": {
-  "grupos": 53,
+  "grupos": 56,
   "tokens": 131,
   "palavras_por_s_max": 5,
   "janela_t": 31.198,
-  "maior_largura_px": 920.3,
-  "pior_grupo": "Vocês pediram chuva",
-  "esq_min": 79.5,
-  "dir_max": 1000.8,
+  "maior_largura_px": 854.8,
+  "pior_grupo": "nesse ritmo recorde",
+  "esq_min": 112.3,
+  "dir_max": 968,
   "sobreposicoes": 0,
   "aparece_antes_40ms": 0,
   "some_antes_do_fim": 0,
@@ -28,10 +28,10 @@
  "grupos": [
   {
    "id": 0,
-   "texto": "Já choveu 26",
+   "texto": "Já choveu",
    "exibir_t0": 0.05,
-   "exibir_t1": 1.34,
-   "largura_px": 577.2,
+   "exibir_t1": 0.66,
+   "largura_px": 445.6,
    "palavras": [
     {
      "w": "Já",
@@ -44,43 +44,43 @@
      "t0": 0.24,
      "t1": 0.66,
      "chave": false
-    },
-    {
-     "w": "26",
-     "t0": 0.66,
-     "t1": 1.34,
-     "chave": true
     }
    ]
   },
   {
    "id": 1,
-   "texto": "metros em",
-   "exibir_t0": 1.34,
-   "exibir_t1": 2.32,
-   "largura_px": 461,
+   "texto": "26 metros",
+   "exibir_t0": 0.66,
+   "exibir_t1": 1.96,
+   "largura_px": 441.8,
    "palavras": [
+    {
+     "w": "26",
+     "t0": 0.66,
+     "t1": 1.34,
+     "chave": true
+    },
     {
      "w": "metros",
      "t0": 1.34,
      "t1": 1.96,
      "chave": true
-    },
-    {
-     "w": "em",
-     "t0": 1.96,
-     "t1": 2.32,
-     "chave": false
     }
    ]
   },
   {
    "id": 2,
-   "texto": "um ano",
-   "exibir_t0": 2.32,
+   "texto": "em um ano",
+   "exibir_t0": 1.96,
    "exibir_t1": 3.08,
-   "largura_px": 324.5,
+   "largura_px": 476.7,
    "palavras": [
+    {
+     "w": "em",
+     "t0": 1.96,
+     "t1": 2.32,
+     "chave": false
+    },
     {
      "w": "um",
      "t0": 2.32,
@@ -124,10 +124,10 @@
   },
   {
    "id": 4,
-   "texto": "Vocês pediram chuva",
+   "texto": "Vocês pediram",
    "exibir_t0": 4.412,
-   "exibir_t1": 5.742,
-   "largura_px": 920.3,
+   "exibir_t1": 5.142,
+   "largura_px": 639.6,
    "palavras": [
     {
      "w": "Vocês",
@@ -140,22 +140,22 @@
      "t0": 4.662,
      "t1": 5.142,
      "chave": false
-    },
-    {
-     "w": "chuva",
-     "t0": 5.142,
-     "t1": 5.742,
-     "chave": true
     }
    ]
   },
   {
    "id": 5,
-   "texto": "sem parar",
-   "exibir_t0": 5.742,
+   "texto": "chuva sem parar",
+   "exibir_t0": 5.142,
    "exibir_t1": 6.772,
-   "largura_px": 436.4,
+   "largura_px": 717.6,
    "palavras": [
+    {
+     "w": "chuva",
+     "t0": 5.142,
+     "t1": 5.742,
+     "chave": true
+    },
     {
      "w": "sem",
      "t0": 5.742,
@@ -268,10 +268,10 @@
   },
   {
    "id": 10,
-   "texto": "caem mais de",
+   "texto": "caem mais",
    "exibir_t0": 11.849,
-   "exibir_t1": 12.649,
-   "largura_px": 593.4,
+   "exibir_t1": 12.429,
+   "largura_px": 466.2,
    "palavras": [
     {
      "w": "caem",
@@ -284,22 +284,22 @@
      "t0": 12.209,
      "t1": 12.429,
      "chave": false
-    },
-    {
-     "w": "de",
-     "t0": 12.429,
-     "t1": 12.649,
-     "chave": false
     }
    ]
   },
   {
    "id": 11,
-   "texto": "2 metros",
-   "exibir_t0": 12.649,
+   "texto": "de 2 metros",
+   "exibir_t0": 12.429,
    "exibir_t1": 13.819,
-   "largura_px": 386.1,
+   "largura_px": 513.3,
    "palavras": [
+    {
+     "w": "de",
+     "t0": 12.429,
+     "t1": 12.649,
+     "chave": false
+    },
     {
      "w": "2",
      "t0": 12.649,
@@ -343,10 +343,10 @@
   },
   {
    "id": 13,
-   "texto": "e os",
+   "texto": "e os rios",
    "exibir_t0": 15.269,
-   "exibir_t1": 15.709,
-   "largura_px": 188.3,
+   "exibir_t1": 16.029,
+   "largura_px": 371.6,
    "palavras": [
     {
      "w": "e",
@@ -359,22 +359,22 @@
      "t0": 15.569,
      "t1": 15.709,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 14,
-   "texto": "rios enchem",
-   "exibir_t0": 15.709,
-   "exibir_t1": 16.739,
-   "largura_px": 533.3,
-   "palavras": [
+    },
     {
      "w": "rios",
      "t0": 15.709,
      "t1": 16.029,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "texto": "enchem",
+   "exibir_t0": 16.029,
+   "exibir_t1": 16.739,
+   "largura_px": 351.3,
+   "palavras": [
     {
      "w": "enchem",
      "t0": 16.029,
@@ -475,17 +475,26 @@
   },
   {
    "id": 19,
-   "texto": "deslizam e as",
+   "texto": "deslizam",
    "exibir_t0": 20.963,
-   "exibir_t1": 22.103,
-   "largura_px": 586,
+   "exibir_t1": 21.643,
+   "largura_px": 391.9,
    "palavras": [
     {
      "w": "deslizam",
      "t0": 20.963,
      "t1": 21.643,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "texto": "e as estradas",
+   "exibir_t0": 21.643,
+   "exibir_t1": 22.603,
+   "largura_px": 574.8,
+   "palavras": [
     {
      "w": "e",
      "t0": 21.643,
@@ -497,22 +506,22 @@
      "t0": 22.003,
      "t1": 22.103,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 20,
-   "texto": "estradas afundam",
-   "exibir_t0": 22.103,
-   "exibir_t1": 23.553,
-   "largura_px": 774.6,
-   "palavras": [
+    },
     {
      "w": "estradas",
      "t0": 22.103,
      "t1": 22.603,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "texto": "afundam",
+   "exibir_t0": 22.603,
+   "exibir_t1": 23.553,
+   "largura_px": 387.9,
+   "palavras": [
     {
      "w": "afundam",
      "t0": 22.603,
@@ -522,7 +531,7 @@
    ]
   },
   {
-   "id": 21,
+   "id": 22,
    "texto": "No sexto",
    "exibir_t0": 23.629,
    "exibir_t1": 24.569,
@@ -543,7 +552,7 @@
    ]
   },
   {
-   "id": 22,
+   "id": 23,
    "texto": "lavouras alagadas",
    "exibir_t0": 24.569,
    "exibir_t1": 25.709,
@@ -564,7 +573,7 @@
    ]
   },
   {
-   "id": 23,
+   "id": 24,
    "texto": "perdem até metade",
    "exibir_t0": 25.709,
    "exibir_t1": 27.069,
@@ -591,7 +600,7 @@
    ]
   },
   {
-   "id": 24,
+   "id": 25,
    "texto": "da safra",
    "exibir_t0": 27.069,
    "exibir_t1": 27.769,
@@ -612,7 +621,7 @@
    ]
   },
   {
-   "id": 25,
+   "id": 26,
    "texto": "e a água",
    "exibir_t0": 27.769,
    "exibir_t1": 28.549,
@@ -639,11 +648,11 @@
    ]
   },
   {
-   "id": 26,
-   "texto": "suja aumenta o",
+   "id": 27,
+   "texto": "suja aumenta",
    "exibir_t0": 28.549,
-   "exibir_t1": 29.849,
-   "largura_px": 655.6,
+   "exibir_t1": 29.769,
+   "largura_px": 580.7,
    "palavras": [
     {
      "w": "suja",
@@ -656,28 +665,37 @@
      "t0": 29.069,
      "t1": 29.769,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "texto": "o risco",
+   "exibir_t0": 29.769,
+   "exibir_t1": 30.209,
+   "largura_px": 299.1,
+   "palavras": [
     {
      "w": "o",
      "t0": 29.769,
      "t1": 29.849,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 27,
-   "texto": "risco de doenças",
-   "exibir_t0": 29.849,
-   "exibir_t1": 31.019,
-   "largura_px": 731.9,
-   "palavras": [
+    },
     {
      "w": "risco",
      "t0": 29.849,
      "t1": 30.209,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "texto": "de doenças",
+   "exibir_t0": 30.209,
+   "exibir_t1": 31.019,
+   "largura_px": 499.1,
+   "palavras": [
     {
      "w": "de",
      "t0": 30.209,
@@ -693,7 +711,7 @@
    ]
   },
   {
-   "id": 28,
+   "id": 30,
    "texto": "No fim",
    "exibir_t0": 31.178,
    "exibir_t1": 31.498,
@@ -714,7 +732,7 @@
    ]
   },
   {
-   "id": 29,
+   "id": 31,
    "texto": "do ano",
    "exibir_t0": 31.498,
    "exibir_t1": 31.938,
@@ -735,7 +753,7 @@
    ]
   },
   {
-   "id": 30,
+   "id": 32,
    "texto": "são 26 metros",
    "exibir_t0": 31.938,
    "exibir_t1": 33.988,
@@ -762,11 +780,11 @@
    ]
   },
   {
-   "id": 31,
-   "texto": "26 vezes a",
+   "id": 33,
+   "texto": "26 vezes",
    "exibir_t0": 34.258,
-   "exibir_t1": 35.778,
-   "largura_px": 464,
+   "exibir_t1": 35.458,
+   "largura_px": 391.5,
    "palavras": [
     {
      "w": "26",
@@ -779,43 +797,43 @@
      "t0": 35.058,
      "t1": 35.458,
      "chave": true
-    },
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "texto": "a chuva",
+   "exibir_t0": 35.458,
+   "exibir_t1": 36.198,
+   "largura_px": 345.1,
+   "palavras": [
     {
      "w": "a",
      "t0": 35.458,
      "t1": 35.778,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 32,
-   "texto": "chuva média",
-   "exibir_t0": 35.778,
-   "exibir_t1": 36.598,
-   "largura_px": 550.4,
-   "palavras": [
+    },
     {
      "w": "chuva",
      "t0": 35.778,
      "t1": 36.198,
      "chave": true
-    },
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "texto": "média do planeta",
+   "exibir_t0": 36.198,
+   "exibir_t1": 37.308,
+   "largura_px": 735.7,
+   "palavras": [
     {
      "w": "média",
      "t0": 36.198,
      "t1": 36.598,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 33,
-   "texto": "do planeta",
-   "exibir_t0": 36.598,
-   "exibir_t1": 37.308,
-   "largura_px": 457.3,
-   "palavras": [
+    },
     {
      "w": "do",
      "t0": 36.598,
@@ -831,7 +849,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 36,
    "texto": "Mas no mundo",
    "exibir_t0": 37.614,
    "exibir_t1": 38.344,
@@ -858,33 +876,33 @@
    ]
   },
   {
-   "id": 35,
-   "texto": "todo seria",
+   "id": 37,
+   "texto": "todo",
    "exibir_t0": 38.344,
-   "exibir_t1": 39.264,
-   "largura_px": 433.4,
+   "exibir_t1": 38.964,
+   "largura_px": 203.3,
    "palavras": [
     {
      "w": "todo",
      "t0": 38.344,
      "t1": 38.784,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "texto": "seria impossível",
+   "exibir_t0": 38.964,
+   "exibir_t1": 40.414,
+   "largura_px": 698.8,
+   "palavras": [
     {
      "w": "seria",
      "t0": 38.984,
      "t1": 39.264,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 36,
-   "texto": "impossível",
-   "exibir_t0": 39.264,
-   "exibir_t1": 40.414,
-   "largura_px": 470.2,
-   "palavras": [
+    },
     {
      "w": "impossível",
      "t0": 39.264,
@@ -894,7 +912,7 @@
    ]
   },
   {
-   "id": 37,
+   "id": 39,
    "texto": "Seria 27 vezes",
    "exibir_t0": 40.444,
    "exibir_t1": 42.224,
@@ -921,7 +939,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 40,
    "texto": "a chuva real",
    "exibir_t0": 42.224,
    "exibir_t1": 43.354,
@@ -948,11 +966,11 @@
    ]
   },
   {
-   "id": 39,
-   "texto": "O ar guarda",
+   "id": 41,
+   "texto": "O ar",
    "exibir_t0": 43.512,
-   "exibir_t1": 44.302,
-   "largura_px": 503.8,
+   "exibir_t1": 43.862,
+   "largura_px": 187,
    "palavras": [
     {
      "w": "O",
@@ -965,22 +983,22 @@
      "t0": 43.642,
      "t1": 43.862,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "texto": "guarda só 9",
+   "exibir_t0": 43.862,
+   "exibir_t1": 45.042,
+   "largura_px": 509.8,
+   "palavras": [
     {
      "w": "guarda",
      "t0": 43.862,
      "t1": 44.302,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 40,
-   "texto": "só 9 dias",
-   "exibir_t0": 44.302,
-   "exibir_t1": 45.402,
-   "largura_px": 393,
-   "palavras": [
+    },
     {
      "w": "só",
      "t0": 44.302,
@@ -992,22 +1010,22 @@
      "t0": 44.522,
      "t1": 45.042,
      "chave": true
-    },
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "texto": "dias de chuva",
+   "exibir_t0": 45.042,
+   "exibir_t1": 46.062,
+   "largura_px": 599.2,
+   "palavras": [
     {
      "w": "dias",
      "t0": 45.042,
      "t1": 45.402,
      "chave": true
-    }
-   ]
-  },
-  {
-   "id": 41,
-   "texto": "de chuva",
-   "exibir_t0": 45.402,
-   "exibir_t1": 46.062,
-   "largura_px": 400.6,
-   "palavras": [
+    },
     {
      "w": "de",
      "t0": 45.402,
@@ -1023,11 +1041,11 @@
    ]
   },
   {
-   "id": 42,
-   "texto": "e evaporar tudo",
+   "id": 44,
+   "texto": "e evaporar",
    "exibir_t0": 46.062,
-   "exibir_t1": 47.542,
-   "largura_px": 674.6,
+   "exibir_t1": 46.982,
+   "largura_px": 460.4,
    "palavras": [
     {
      "w": "e",
@@ -1040,28 +1058,37 @@
      "t0": 46.502,
      "t1": 46.982,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "texto": "tudo pediria",
+   "exibir_t0": 46.982,
+   "exibir_t1": 47.962,
+   "largura_px": 518.5,
+   "palavras": [
     {
      "w": "tudo",
      "t0": 46.982,
      "t1": 47.342,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 43,
-   "texto": "pediria mais de",
-   "exibir_t0": 47.542,
-   "exibir_t1": 48.382,
-   "largura_px": 654.5,
-   "palavras": [
+    },
     {
      "w": "pediria",
      "t0": 47.562,
      "t1": 47.962,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "texto": "mais de 5",
+   "exibir_t0": 47.962,
+   "exibir_t1": 48.862,
+   "largura_px": 420.5,
+   "palavras": [
     {
      "w": "mais",
      "t0": 47.962,
@@ -1073,22 +1100,22 @@
      "t0": 48.182,
      "t1": 48.382,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 44,
-   "texto": "5 vezes a",
-   "exibir_t0": 48.382,
-   "exibir_t1": 49.582,
-   "largura_px": 409.7,
-   "palavras": [
+    },
     {
      "w": "5",
      "t0": 48.382,
      "t1": 48.862,
      "chave": true
-    },
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "texto": "vezes a luz",
+   "exibir_t0": 48.862,
+   "exibir_t1": 49.742,
+   "largura_px": 481.6,
+   "palavras": [
     {
      "w": "vezes",
      "t0": 48.862,
@@ -1100,22 +1127,22 @@
      "t0": 49.322,
      "t1": 49.582,
      "chave": false
-    }
-   ]
-  },
-  {
-   "id": 45,
-   "texto": "luz do Sol",
-   "exibir_t0": 49.582,
-   "exibir_t1": 50.412,
-   "largura_px": 423.8,
-   "palavras": [
+    },
     {
      "w": "luz",
      "t0": 49.582,
      "t1": 49.742,
      "chave": false
-    },
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "texto": "do Sol",
+   "exibir_t0": 49.742,
+   "exibir_t1": 50.412,
+   "largura_px": 273.9,
+   "palavras": [
     {
      "w": "do",
      "t0": 49.742,
@@ -1131,7 +1158,7 @@
    ]
   },
   {
-   "id": 46,
+   "id": 49,
    "texto": "Qual e",
    "exibir_t0": 50.581,
    "exibir_t1": 51.181,
@@ -1152,7 +1179,7 @@
    ]
   },
   {
-   "id": 47,
+   "id": 50,
    "texto": "se agora?",
    "exibir_t0": 51.181,
    "exibir_t1": 52.071,
@@ -1173,7 +1200,7 @@
    ]
   },
   {
-   "id": 48,
+   "id": 51,
    "texto": "E se fizesse",
    "exibir_t0": 52.281,
    "exibir_t1": 52.961,
@@ -1200,7 +1227,7 @@
    ]
   },
   {
-   "id": 49,
+   "id": 52,
    "texto": "muito calor?",
    "exibir_t0": 52.961,
    "exibir_t1": 53.951,
@@ -1221,7 +1248,7 @@
    ]
   },
   {
-   "id": 50,
+   "id": 53,
    "texto": "Ou se parasse",
    "exibir_t0": 54.281,
    "exibir_t1": 54.961,
@@ -1248,7 +1275,7 @@
    ]
   },
   {
-   "id": 51,
+   "id": 54,
    "texto": "de chover?",
    "exibir_t0": 54.961,
    "exibir_t1": 55.751,
@@ -1269,7 +1296,7 @@
    ]
   },
   {
-   "id": 52,
+   "id": 55,
    "texto": "Comenta aqui!",
    "exibir_t0": 55.861,
    "exibir_t1": 56.691,
