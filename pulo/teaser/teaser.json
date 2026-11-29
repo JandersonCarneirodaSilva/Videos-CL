@@ -1,0 +1,29 @@
+{
+ "duracao_s": 18.38,
+ "capa_texto": "E SE TODO MUNDO PULASSE?",
+ "trechos": [
+  [
+   0,
+   4.5
+  ],
+  [
+   19.72,
+   26.6
+  ],
+  [
+   42.7,
+   47.0
+  ],
+  [
+   56.6,
+   59.3
+  ]
+ ],
+ "estrutura": [
+  "gancho (a Terra mexe menos que um átomo)",
+  "fato 1: 360 t de TNT",
+  "fato 2: 2.000x menos que um átomo",
+  "convite: Comenta aqui!"
+ ],
+ "fonte": "pulo/timeline.json (tempos do vídeo final)"
+}

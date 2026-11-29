@@ -1,0 +1,94 @@
+{
+ "titulo": "E se todo mundo pulasse ao mesmo tempo?",
+ "duracao_alvo_s": 60,
+ "gancho": "Se todo mundo pulasse junto, a Terra mexeria menos que um átomo.",
+ "linhas": [
+  {
+   "id": "L0",
+   "cena": "hook",
+   "mes": 0,
+   "texto": "Se todo mundo pulasse junto, a Terra mexeria menos que um átomo.",
+   "fatos": [
+    "F12",
+    "F15"
+   ]
+  },
+  {
+   "id": "L1",
+   "cena": "premissa",
+   "mes": 0,
+   "texto": "Depois da chuva, o pulo. Premissa: todo mundo, no mesmo instante, um pulo de uns trinta centímetros.",
+   "fatos": [
+    "F16"
+   ]
+  },
+  {
+   "id": "L2",
+   "cena": "juntar",
+   "mes": 1,
+   "texto": "Primeiro, juntamos oito bilhões de pessoas. Elas cabem em Rhode Island, a três por metro quadrado.",
+   "fatos": [
+    "F1",
+    "F9"
+   ]
+  },
+  {
+   "id": "L3",
+   "cena": "pulo",
+   "mes": 2,
+   "texto": "Agora, pulo! Juntos, é a energia de trezentas e sessenta toneladas de TNT.",
+   "fatos": [
+    "F20",
+    "F21"
+   ]
+  },
+  {
+   "id": "L4",
+   "cena": "no_ar",
+   "mes": 3,
+   "texto": "Por meio segundo, a humanidade inteira está no ar. Ninguém toca o chão.",
+   "fatos": [
+    "F18"
+   ]
+  },
+  {
+   "id": "L5",
+   "cena": "pouso",
+   "mes": 4,
+   "texto": "Aí todo mundo pousa, a nove quilômetros por hora. Igual descer um degrau alto.",
+   "fatos": [
+    "F18"
+   ]
+  },
+  {
+   "id": "L6",
+   "cena": "realidade",
+   "mes": 5,
+   "texto": "Só que a Terra pesa doze trilhões de vezes mais que nós. Ela mal se mexe: duas mil vezes menos que um átomo.",
+   "fatos": [
+    "F10",
+    "F13",
+    "F12",
+    "F15"
+   ]
+  },
+  {
+   "id": "L7",
+   "cena": "realidade",
+   "mes": 5,
+   "texto": "E espalhados pelo planeta, os pulos se cancelam. Na prática, nada acontece.",
+   "fatos": [
+    "F32",
+    "F33"
+   ]
+  },
+  {
+   "id": "L8",
+   "cena": "gatilho",
+   "mes": 5,
+   "texto": "Qual e se agora? E se fizesse muito calor? Ou se a Lua sumisse? Comenta aqui!",
+   "fatos": []
+  }
+ ],
+ "gatilho_final": "Qual e se agora? E se fizesse muito calor? Ou se a Lua sumisse? Comenta aqui!"
+}

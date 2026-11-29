@@ -1,6 +1,6 @@
 # Pesquisa — "E se todo mundo da Terra pulasse ao mesmo tempo?"
 
-Nota de método: busca web (WebSearch); as páginas não foram abertas na íntegra, só trechos dos resultados. Todas as URLs de `fatos.json` apareceram nos resultados (exceto 3 fatos sem URL, marcados). Wikipedia só como ponteiro para física/convenções. Valores calculados por nós estão marcados como tal. 36 fatos: 14 alta, 18 media, 4 baixa/sem URL (ver a coluna confianca).
+Nota de método: busca web (WebSearch); as páginas não foram abertas na íntegra, só trechos dos resultados. Todas as URLs de `fatos.json` apareceram nos resultados (exceto 3 fatos sem URL, marcados: F22, F35, F36). Wikipedia só como ponteiro para física/convenções. Valores calculados por nós estão marcados como tal. 36 fatos: 13 alta, 21 media, 2 baixa (F35, F36); F22, F35 e F36 sem URL.
 
 ## 1. Fatos prontos para usar (ids em fatos.json)
 
