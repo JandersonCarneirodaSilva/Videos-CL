@@ -9,6 +9,7 @@ neve/speed/
 neve/audio/
 neve/*.mp4
 neve/*.png
+!neve/boneco_corpo.png
 !neve/boneco.png
 neve/render_*.log
 neve/package-lock.json

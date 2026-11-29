@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 48000
-DUR = 57.6
+DUR = 61.5
 root = Path(__file__).resolve().parent
 A = root / "audio"
 words = json.loads((root / "words_voz.json").read_text())
@@ -33,7 +33,8 @@ T["metros"] = fw(["metros"]); T["telh"] = fw(["telhados"]); T["refl"] = fw(["ref
 T["n90"] = fw(["90", "noventa"]); T["ener"] = fw(["energia"]); T["mar"] = fw(["mar"]); T["bola"] = fw(["bola"])
 T["m700"] = fw(["700", "setecentos"]); T["coment"] = fw(["comenta"]); T["fech"] = fw(["fechadas"])
 T["colh"] = fw(["colheita"]); T["cob"] = fw(["cobertos"]); T["nev"] = fw(["nevasca"])
-SCB = [5.956, 7.915, 13.322, 18.808, 27.638, 32.549, 37.538, 47.177, 53.708]   # inicio das cenas
+T["qual"] = fw(["qual"], 53.5); T["chov"] = fw(["chovesse"]); T["fiz"] = fw(["fizesse"])
+SCB = [5.956, 7.915, 13.322, 18.808, 27.638, 32.549, 37.538, 47.177, 53.708, T['chov'] - .35, T['fiz'] - .35, T['coment'] - .3]   # inicio das cenas
 rng = np.random.default_rng(11)
 N = int(SR * (DUR + 0.5))
 
@@ -68,6 +69,12 @@ def make_wind():
     level = env_at([(0, .75), (5.9, 1.0), (7.9, .25), (13.3, .35), (18.8, .5), (27.6, .6), (32.5, .8),
                     (37.5, .55), (47.2, .12), (53.7, .10), (DUR, .06)])
     w = w * gust * level
+    w /= np.max(np.abs(w)) + 1e-9
+    # chuva (hiss agudo) e calor (cigarras) nas cenas finais
+    hiss = (n - lp(n, 0.35)) * 0.9
+    rain = hiss * env_at([(0, 0), (T['chov'] - .5, 0), (T['chov'] - .2, 1), (T['fiz'] - .55, 1), (T['fiz'] - .25, 0), (DUR, 0)]) * 0.55
+    cic = np.sin(2 * np.pi * 4300 * t) * (0.5 + 0.5 * np.sin(2 * np.pi * 34 * t)) * env_at([(0, 0), (T['fiz'] - .5, 0), (T['fiz'] - .1, 1), (T['coment'] - .5, 1), (T['coment'], 0), (DUR, 0)]) * 0.35
+    w = w + rain * 2.0 / (np.max(np.abs(rain)) + 1e-9) * 0.8 + cic * 0.4
     w /= np.max(np.abs(w)) + 1e-9
     return np.stack([w, np.roll(w, 700)], 1) * 0.5
 
@@ -138,7 +145,7 @@ def make_sfx():
     put(tr, T["bola"] - .05, bell(659, 1.6), .45)
     put(tr, T["ener"] + .35, powerdown(), .6)
     put(tr, T["coment"] - .1, bell(988, 1.3), .5)
-    for tt, f in [(T["fech"], 700), (T["colh"], 560), (T["cob"], 640), (T["m700"], 840), (T["nev"], 700)]:
+    for tt, f in [(T["fech"], 700), (T["colh"], 560), (T["cob"], 640), (T["m700"], 840), (T["nev"], 700), (T["qual"], 700), (T["chov"], 560), (T["fiz"], 640)]:
         put(tr, tt - .05, pop(f), .5)
     return np.stack([tr, np.roll(tr, 90)], 1)
 

@@ -29,7 +29,7 @@
   .stk .pl.blue{background:#7fd6ff}.stk .pl.red{background:#ff4d4d;color:#fff}.stk .pl.white{background:#fff}.stk .pl.green{background:#46e07c}
   .big{text-align:center;white-space:nowrap;-webkit-text-stroke:16px #0b1220;paint-order:stroke fill;text-shadow:0 12px 0 rgba(0,0,0,.3)}
   #flash{left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0}
-  #hostBox{left:6px;bottom:0;width:430px;height:690px;overflow:hidden}
+  #hostBox{left:0;bottom:0;width:1080px;height:690px;overflow:hidden;transform-origin:300px 690px}
   #host{position:absolute;left:0;top:0;transform-origin:0 0}
   #bubble{font-size:120px}
 </style></head>
@@ -60,8 +60,8 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 
 // ---------------------------------------------------------------- dados
 const [words,env,meta]=await Promise.all(['words_voz.json','voice_env.json','boneco_meta.json'].map(f=>fetch(f).then(r=>r.json())));
-const sprite=new Image(); sprite.src='boneco.png'; await sprite.decode(); await document.fonts.ready;
-const DUR=57.6;
+const sprite=new Image(); sprite.src='boneco_corpo.png'; await sprite.decode(); await document.fonts.ready;
+const DUR=61.5;
 const nw=words.map(w=>({...w,n:norm(w.w)}));
 const fw=(cands,after=0)=>{const w=nw.find(x=>x.t0>=after-0.01&&cands.includes(x.n));if(!w)console.warn('palavra nao achada',cands);return w?w.t0:after};
 const T={}; // ancoras de fala
@@ -72,9 +72,9 @@ T.ciclo=fw(['ciclo']); T.refl=fw(['reflete']); T.n90=fw(['90','noventa']); T.cal
 T.m6=fw(['sexto']); T.morr=fw(['morrem']); T.colh=fw(['colheita']);
 T.m9=fw(['9','nono']); T.pain=fw(['paineis']); T.cob=fw(['cobertos']); T.ener=fw(['energia']);
 T.mar=fw(['mar']); T.bola=fw(['bola']); T.acont=fw(['aconteceu']); T.m700=fw(['700','setecentos']);
-T.relaxa=fw(['relaxa']); T.agua=fw(['agua'],T.relaxa); T.nev=fw(['nevasca']); T.agu=fw(['aguentaria']); T.coment=fw(['comenta']);
+T.relaxa=fw(['relaxa']); T.agua=fw(['agua'],T.relaxa); T.nev=fw(['nevasca']); T.coment=fw(['comenta']); T.qual=fw(['qual'],53.5); T.chov=fw(['chovesse']); T.fiz=fw(['fizesse']); T.calor2=fw(['calor'],T.fiz);
 // cenas (tempos das linhas da narracao)
-const SC=[['hook',0,5.956],['rew',5.956,7.915],['m1',7.915,13.322],['m3',13.322,18.808],['m5',18.808,27.638],['m6',27.638,32.549],['m9',32.549,37.538],['m12',37.538,47.177],['rel',47.177,53.708],['cta',53.708,DUR]];
+const SC=[['hook',0,5.956],['rew',5.956,7.915],['m1',7.915,13.322],['m3',13.322,18.808],['m5',18.808,27.638],['m6',27.638,32.549],['m9',32.549,37.538],['m12',37.538,47.177],['rel',47.177,53.708],['ask',53.708,T.chov-.35],['rain',T.chov-.35,T.fiz-.35],['heat',T.fiz-.35,T.coment-.3],['cta',T.coment-.3,DUR]];
 const scAt=t=>{for(const s of SC)if(t>=s[1]&&t<s[2])return s;return SC[SC.length-1]};
 
 // ---------------------------------------------------------------- renderer / cena
@@ -129,11 +129,11 @@ function signTex(txt,bg,fg){const c=document.createElement('canvas');c.width=512
 const sign=new THREE.Mesh(new THREE.BoxGeometry(5,1.4,.15),new THREE.MeshStandardMaterial({map:signTex('ESCOLA','#fff7d6','#b3342f')})); SCH.add(at(sign,0,4.7,2.6)); SCH.add(at(RB(1.4,2.3,.15,0x6b3f26,.05),0,1.15,2.55)); TOWN.add(SCH);
 const closed=new THREE.Mesh(new THREE.BoxGeometry(2.4,.7,.15),new THREE.MeshStandardMaterial({map:signTex('FECHADA','#d93636','#ffffff')})); closed.position.set(-1,3.4,-8.9); TOWN.add(closed);
 // arvores
-const trees=[];
+const trees=[], treeCones=[];
 for(const [x,z,s] of [[-13,2,1.1],[12.5,1,1.0],[2.5,-1.5,.9],[-13,-10,1.2],[13,-11,1.1],[-15,9,.9]]){
   const t=G(); t.position.set(x,0,z); t.scale.setScalar(s);
   t.add(at(CY(.35,.45,1.6,0x7a4b2a,6),0,.8,0));
-  t.add(at(CY(0,2.1,3.2,0x2f9a46,8),0,3.1,0)); t.add(at(CY(0,1.6,2.6,0x38b050,8),0,4.7,0));
+  const c1=CY(0,2.1,3.2,0x2f9a46,8),c2=CY(0,1.6,2.6,0x38b050,8); treeCones.push(c1,c2); t.add(at(c1,0,3.1,0)); t.add(at(c2,0,4.7,0));
   const sc=CY(0,1.6,2.6,0xffffff,8); sc.position.set(0,4.85,0); sc.scale.set(1.03,1.02,1.03); sc.userData.cap=true; t.add(sc);
   TOWN.add(t); trees.push(t)}
 // carro
@@ -197,6 +197,11 @@ const boxC=new THREE.Mesh(new RoundedBoxGeometry(8,8,8,3,.4),new THREE.MeshStand
 const dotsW=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.28,1),new THREE.MeshBasicMaterial({color:0x2f7bff}),46), dotsC=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.28,1),new THREE.MeshBasicMaterial({color:0x2f7bff}),8);
 dotsW.frustumCulled=dotsC.frustumCulled=false; AIR.add(dotsW,dotsC);
 const therm=(x,hot)=>{const g=G();g.position.set(x,9.6,0);g.add(SP(1,hot?0xff4d4d:0x3aa0ff,{},1));return g}; AIR.add(therm(-6.5,true),therm(6.5,false));
+const NR=1500; const RAIN=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,.7,.035),new THREE.MeshBasicMaterial({color:0xa8d4ff,transparent:true,opacity:.8}),NR); RAIN.frustumCulled=false; S.add(RAIN);
+const rr=Array.from({length:NR},(_,i)=>({x:rnd(i*5+1),y:rnd(i*5+2),z:rnd(i*5+3),v:.8+rnd(i*5+4)*.4}));
+const CLOUDS3=G(); for(let i=0;i<9;i++){const c=SP(3+rnd(i)*2.4,0x6f7b8a,{},2);c.position.set(-18+i*4.5,22+rnd(i+4)*3,-6+rnd(i+8)*14);c.scale.y=.55;CLOUDS3.add(c)} S.add(CLOUDS3);
+const WATER=new THREE.Mesh(new RoundedBoxGeometry(33.6,1,33.6,3,.4),new THREE.MeshStandardMaterial({color:0x3f8fe0,transparent:true,opacity:.72,roughness:.15})); TOWN.add(WATER);
+const GRASS0=new THREE.Color(0x7ec850), GRASS1=new THREE.Color(0xc9b458), TREE0=new THREE.Color(0x35a14b), TREE1=new THREE.Color(0xb69a3f), SUN0=new THREE.Color(0xffd23c), SUN1=new THREE.Color(0xff7a1a);
 // ---------------------------------------------------------------- neve caindo
 const NF=2600; const FL=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.13,0),new THREE.MeshBasicMaterial({color:0xffffff}),NF); FL.frustumCulled=false; S.add(FL);
 const fl=Array.from({length:NF},(_,i)=>({x:rnd(i*7+1),y:rnd(i*7+2),z:rnd(i*7+3),v:.55+rnd(i*7+4)*.6,s:.7+rnd(i*7+5)*1.1,p:rnd(i*7+6)*6.28}));
@@ -210,13 +215,16 @@ const snowDepth=t=>{ // metros de neve no chao da cidade
   if(t<SC[5][1]) return lerp(2.6,3.2,sm((t-SC[4][1])/8.8));
   if(t<SC[6][1]) return lerp(2.4,2.8,sm((t-SC[5][1])/5));
   if(t<SC[7][1]) return 5.6;
-  return t<SC[8][1]?6.4:(t<SC[9][1]?0.5:0.3);
+  if(t<SC[9][1]) return 6.4;
+  if(t<SC[10][1]) return 0.3;
+  if(t<SC[11][1]) return lerp(.15,0,sm((t-SC[10][1])/2.5));
+  return 0;
 };
-const monthAt=t=>{const s=scAt(t)[0];return {hook:0,rew:0,m1:1,m3:3,m5:5,m6:6,m9:9,m12:12,rel:12,cta:12}[s]};
+const monthAt=t=>{const s=scAt(t)[0];return {hook:0,rew:0,m1:1,m3:3,m5:5,m6:6,m9:9,m12:12,rel:12,ask:12,rain:12,heat:12,cta:12}[s]};
 const monthF=t=>{ // mes continuo para os medidores
   const k=[[0,0],[5.9,0],[7.9,0.2],[13.3,1],[18.8,3],[27.6,5.2],[32.5,6],[37.5,9],[47.2,12],[57.6,12]];
   for(let i=1;i<k.length;i++)if(t<=k[i][0])return lerp(k[i-1][1],k[i][1],sm((t-k[i-1][0])/(k[i][0]-k[i-1][0])));return 12};
-const cold=t=>clamp(monthF(t)/12);
+const cold=t=>{const b=clamp(monthF(t)/12);return t>SC[9][1]?b*(1-sm((t-SC[9][1])/1.4)):b};
 
 // ---------------------------------------------------------------- cameras
 // [pos], [look], fov por cena; tween suave entre cenas
@@ -230,14 +238,18 @@ const CP={
   m9:{p0:[17,9,15],p1:[13.5,8.2,12.5],l0:[7,5.8,-5],l1:[7,6.2,-5],fov:44},
   m12:{p0:[0,2,-170+64],p1:[0,1,-170+55],l0:[0,0,-170],l1:[0,0,-170],fov:50},
   rel:{p0:[0,7,170+47],p1:[0,6.5,170+43],l0:[0,5,170],l1:[0,5,170],fov:50},
-  cta:{p0:[28,10,32],p1:[23,9,27],l0:[6,3,2],l1:[7,3.4,2],fov:48},
+  ask:{p0:[28,10,32],p1:[23,9,27],l0:[6,3,2],l1:[7,3.4,2],fov:48},
+  rain:{p0:[26,9,30],p1:[22,8,26],l0:[2,3,0],l1:[3,3.4,0],fov:48},
+  heat:{p0:[26,9,30],p1:[22,8,26],l0:[3,3.5,0],l1:[3,4,0],fov:48},
+  cta:{p0:[24,9,28],p1:[19,8,24],l0:[5,3,2],l1:[6,3.4,2],fov:48},
 };
 const LOOK={ // iluminacao por cena
   hook:{sky:0xa9dcff,hemi:1.1,sun:2.3,sc:0xfff1d6,fog:[70,150]}, rew:{sky:0xa9dcff,hemi:1.1,sun:2.3,sc:0xfff1d6,fog:[70,150]},
   m1:{sky:0xbfe0f4,hemi:1.15,sun:1.7,sc:0xfff6e6,fog:[70,150]}, m3:{sky:0xb3c8d9,hemi:1.0,sun:1.25,sc:0xeaf1ff,fog:[70,150]},
   m5:{sky:0x93d3ff,hemi:1.15,sun:2.6,sc:0xfff2cf,fog:[70,150]}, m6:{sky:0xa9b6c0,hemi:.85,sun:.8,sc:0xdce8f5,fog:[60,130]},
   m9:{sky:0x6f86a0,hemi:.7,sun:.6,sc:0xb8cdf0,fog:[60,130]}, m12:{sky:0x070b1e,hemi:1.6,sun:3.0,sc:0xffffff,fog:[900,1000]},
-  rel:{sky:0xd6ecfb,hemi:1.2,sun:1.5,sc:0xffffff,fog:[80,160]}, cta:{sky:0x9fd8ff,hemi:1.15,sun:2.3,sc:0xfff1d6,fog:[70,150]},
+  rel:{sky:0xd6ecfb,hemi:1.2,sun:1.5,sc:0xffffff,fog:[80,160]}, ask:{sky:0x9fd8ff,hemi:1.15,sun:2.3,sc:0xfff1d6,fog:[70,150]},
+  rain:{sky:0x77889a,hemi:.8,sun:.5,sc:0xc9d6e6,fog:[45,110]}, heat:{sky:0xffc37a,hemi:1.25,sun:3.2,sc:0xffd9a0,fog:[80,170]}, cta:{sky:0x9fd8ff,hemi:1.15,sun:2.3,sc:0xfff1d6,fog:[70,150]},
 };
 const col=new THREE.Color(), col2=new THREE.Color();
 function look(t,cur){ // mistura com a cena anterior nos primeiros 0.6 s
@@ -291,9 +303,11 @@ function updateWorld(t,cur,lk){
   bulb.material=lampBulb;
   // criancas e boneco de neve
   kids.forEach((k,i)=>{const on=id==='m1'?1:0,a=t*1.4+i*2.1;k.visible=!!on;k.position.set(9.5+Math.cos(a)*2.6,Math.abs(Math.sin(t*6+i))*.18+d,3.2+Math.sin(a)*2.6)});
-  snowman.scale.setScalar(eb((t-T.m1-.6)/.7)*(id==='m1'?1:0)+ (id==='cta'?eb((t-SC[9][1]-.2)/.6):0)); snowman.position.y=0;
+  const heatK=id==='heat'?sm((t-SC[11][1])/3):0; snowman.scale.setScalar(eb((t-T.m1-.6)/.7)*(id==='m1'?1:0)+(id==='ask'?eb((t-SC[9][1]-.2)/.6):0)+(id==='rain'?1:0)+(id==='heat'?Math.max(0,1-eo((t-SC[11][1])/2.2)):0)); snowman.position.y=0;
+  base.material.color.lerpColors(GRASS0,GRASS1,heatK); treeCones.forEach((c,i)=>c.material.color.lerpColors(TREE0,TREE1,heatK));
+  sunCore.material.color.lerpColors(SUN0,SUN1,heatK); sunCore.material.emissive.lerpColors(SUN0,SUN1,heatK);
   // sol + feixes (m5)
-  const sunOn=id==='m5'||id==='hook'||id==='rew'||id==='cta'; SUNB.visible=sunOn; SUNB.rotation.z=t*.35; SUNB.position.set(9,16,-5); SUNB.children.slice(1).forEach(()=>{});
+  const sunOn=id==='m5'||id==='hook'||id==='rew'||id==='cta'||id==='ask'||id==='heat'; SUNB.visible=sunOn; SUNB.rotation.z=t*.35; SUNB.position.set(9,16,-5); SUNB.scale.setScalar(1+.9*heatK); SUNB.children.slice(1).forEach(()=>{});
   const showBeams=id==='m5'&&t>T.refl-.4; beamsDown.visible=beamsUp.visible=showBeams;
   if(showBeams){const kk=clamp((t-T.refl+.4)/.6);
     for(let b=0;b<5;b++){const sx=7+b*.8,sz=-5+b*.6, gx=-1+b*2.4, gz=-1+(b%2)*3, gy=d+.2;
@@ -311,23 +325,28 @@ function updateWorld(t,cur,lk){
     for(let i=0;i<8;i++){DUMMY.position.set(Math.sin(t*(.5+rnd(i)*.6)+i)*3.2+6.5,4+Math.sin(t*(.6+rnd(i+3)*.6)+i*1.3)*3.2,Math.cos(t*(.5+rnd(i+5)*.6)+i*2)*3.2);DUMMY.scale.setScalar(.01+eb((t-T.agua-rnd(i)*.4)/.4));DUMMY.updateMatrix();dotsC.setMatrixAt(i,DUMMY.matrix)}
     dotsW.instanceMatrix.needsUpdate=dotsC.instanceMatrix.needsUpdate=true}
   // floquinhos: intensidade por cena
-  const inten={hook:1,rew:.6,m1:.22,m3:.7,m5:.45,m6:.28,m9:.6,m12:0,rel:0,cta:.1}[id];
+  const inten={hook:1,rew:.6,m1:.22,m3:.7,m5:.45,m6:.28,m9:.6,m12:0,rel:0,ask:0,rain:0,heat:0,cta:0}[id];
   FL.count=Math.floor(NF*inten); for(let i=0;i<FL.count;i++){const f=fl[i]; const wy=((f.y-t*f.v*.45)%1+1)%1;
     DUMMY.position.set(lk.x+(f.x-.5)*60+Math.sin(t*f.s+f.p)*.8+t*.6%60*0, lk.y+4+wy*34-8, lk.z+(f.z-.5)*60+Math.cos(t*f.s*.8+f.p)*.8);
     DUMMY.position.x=lk.x+(((f.x+t*.012*f.s)%1+1)%1-.5)*60; DUMMY.scale.setScalar(.5+f.s*.32); DUMMY.updateMatrix(); FL.setMatrixAt(i,DUMMY.matrix)}
   FL.instanceMatrix.needsUpdate=true;
+  // chuva, nuvens e enchente (cena 'rain'); evaporacao (cena 'heat')
+  const rainK=id==='rain'?sm((t-SC[10][1])/.5):0; RAIN.visible=id==='rain'; CLOUDS3.visible=id==='rain'||(id==='heat'&&t<SC[11][1]+1.2);
+  CLOUDS3.children.forEach((c,i)=>{c.position.x=-18+i*4.5+Math.sin(t*.25+i)*1.2; const k=id==='heat'?1-sm((t-SC[11][1])/1.2):rainK; c.scale.setScalar(Math.max(.01,k))});
+  if(RAIN.visible){RAIN.count=Math.floor(NR*rainK);for(let i=0;i<RAIN.count;i++){const f=rr[i];const wy=((f.y-t*f.v*1.1)%1+1)%1;DUMMY.position.set(lk.x+(f.x-.5)*52,lk.y+wy*34-4,lk.z+(f.z-.5)*52);DUMMY.rotation.set(0,0,.12);DUMMY.scale.setScalar(1);DUMMY.updateMatrix();RAIN.setMatrixAt(i,DUMMY.matrix)}RAIN.instanceMatrix.needsUpdate=true;DUMMY.rotation.set(0,0,0)}
+  const wlv=id==='rain'?lerp(.02,2.0,sm((t-SC[10][1])/(SC[10][2]-SC[10][1]))):(id==='heat'?2.0*(1-eo((t-SC[11][1])/2.0)):0); WATER.visible=wlv>.03; WATER.scale.set(1,Math.max(.01,wlv),1); WATER.position.y=wlv/2+.02;
   // sombra segue o alvo da camera
   SUN.position.set(lk.x+10,lk.y+22,lk.z+8); SUN.target.position.copy(lk); SUN.target.updateMatrixWorld();
   // visibilidade de estacoes para economizar
-  TOWN.visible=['hook','rew','m1','m3','m5','m9','cta'].includes(id); FARM.visible=id==='m6'; PL.visible=id==='m12'; AIR.visible=id==='rel';
+  TOWN.visible=['hook','rew','m1','m3','m5','m9','ask','rain','heat','cta'].includes(id); FARM.visible=id==='m6'; PL.visible=id==='m12'; AIR.visible=id==='rel';
   stars.visible=id==='m12'; FL.visible=id!=='m12'&&id!=='rel';
 }
 
 // ---------------------------------------------------------------- UI: boneco
 const hc=document.getElementById('host'), hx=hc.getContext('2d');
-const PADX=120, PADT=70; hc.width=meta.w+PADX*2; hc.height=meta.h+PADT; hc.style.width=hc.width+'px'; hc.style.height=hc.height+'px';
-const HS=.74; // escala (blocos de 8px -> ~6px)
-document.getElementById('host').style.transform=`translate(${-PADX*HS+22}px,${-PADT*HS+12}px) scale(${HS})`;
+const PADX=240, PADT=70; hc.width=meta.w+PADX*2; hc.height=meta.h+PADT; hc.style.width=hc.width+'px'; hc.style.height=hc.height+'px';
+const HS=.7; // escala (blocos de 8px -> ~5.6px)
+document.getElementById('host').style.transform=`translate(${120-PADX*HS}px,${-PADT*HS+12}px) scale(${HS})`;
 const mo=meta.mouth;
 function snowCaps(c){ // gelinho no cabelo e ombros, em blocos de 8px
   const caps=[[100,2,6],[130,-6,7],[170,-2,7],[210,2,6],[240,10,5],[285,22,4],[88,18,4]];
@@ -335,34 +354,75 @@ function snowCaps(c){ // gelinho no cabelo e ombros, em blocos de 8px
   hx.fillStyle='#f4fbff'; const put=(arr,k)=>arr.forEach(([x,y,n],i)=>{const w=Math.round(n*k)*8; if(w>0){hx.fillRect(PADX+x,PADT+y,w,8+Math.round(k*8));hx.fillStyle='#bfe3ff';hx.fillRect(PADX+x,PADT+y+8+Math.round(k*8)-4,w,4);hx.fillStyle='#f4fbff'}});
   put(caps,clamp(c*1.6-.35,0,1)); put(sh,clamp(c*1.6-.2,0,1));
 }
+// ---- bracos procedurais em pixel-art (blocos de 8 px), cinematica de 2 ossos
+const BLK=8, loA=document.createElement('canvas'), loB=document.createElement('canvas');
+loA.width=loB.width=Math.ceil(hc.width/BLK); loA.height=loB.height=Math.ceil(hc.height/BLK);
+const cA=loA.getContext('2d',{willReadFrequently:true}), cB=loB.getContext('2d',{willReadFrequently:true});
+const L1=125,L2=125, PIV={L:[52,528],R:[438,528]};
+const POSES={REST:[75,190],OPEN:[185,105],HIGH:[170,5],UP:[115,-150],POINT:[250,20],POINTD:[215,125],CENTER:[-40,125],CROSS:[-75,105],SHRUG:[165,55],DOWN:[45,235],WAVE:[135,-135],ASK:[200,60],PRESS:[110,215]};
+const AG={L:[],R:[]}; const ag=(arm,a,b,pose)=>{(arm==='B'?['L','R']:[arm]).forEach(k=>AG[k].push([a,b,pose]))};
+ag('L',0,T.sote,'ASK'); ag('R',0,T.sote,'REST'); ag('B',T.sote,T.metros-.1,'HIGH'); ag('B',T.metros-.1,SC[0][2],'UP');
+ag('B',SC[1][1],SC[1][2],'SHRUG');
+ag('L',SC[2][1],T.fech-.1,'OPEN'); ag('R',SC[2][1],T.fech-.1,'HIGH'); ag('R',T.fech-.1,T.fech+2.3,'POINT'); ag('L',T.fech-.1,T.fech+2.3,'REST'); ag('B',T.fech+2.3,SC[2][2],'OPEN');
+ag('B',SC[3][1],T.telh-.3,'PRESS'); ag('B',T.telh-.3,T.ruas-.15,'UP'); ag('B',T.ruas-.15,SC[3][2],'OPEN');
+ag('L',SC[4][1],T.refl,'HIGH'); ag('R',SC[4][1],T.refl,'OPEN'); ag('L',T.refl,SC[4][2],'UP'); ag('R',T.refl,T.calor-.1,'REST'); ag('R',T.calor-.1,T.frio-.1,'POINT'); ag('R',T.frio-.1,T.neve2-.1,'POINTD'); ag('R',T.neve2-.1,SC[4][2],'POINT');
+ag('B',SC[5][1],T.morr,'DOWN'); ag('B',T.morr,T.colh-.2,'SHRUG'); ag('R',T.colh-.2,SC[5][2],'POINTD'); ag('L',T.colh-.2,SC[5][2],'DOWN');
+ag('B',SC[6][1],T.cob,'OPEN'); ag('R',T.cob,T.ener,'POINT'); ag('L',T.cob,T.ener,'HIGH'); ag('B',T.ener,SC[6][2],'DOWN');
+ag('B',SC[7][1],T.bola-.2,'CROSS'); ag('B',T.bola-.2,T.m700-.1,'OPEN'); ag('R',T.m700-.1,SC[7][2],'POINT'); ag('L',T.m700-.1,SC[7][2],'HIGH');
+ag('L',SC[8][1],T.relaxa,'UP'); ag('R',SC[8][1],T.relaxa,'REST'); ag('R',T.relaxa,T.agua+1.2,'UP'); ag('L',T.relaxa,T.agua+1.2,'REST'); ag('B',T.agua+1.2,SC[8][2],'OPEN');
+ag('B',SC[9][1],SC[9][2],'ASK'); ag('B',SC[10][1],SC[10][2],'HIGH'); ag('L',SC[11][1],SC[11][2],'WAVE'); ag('R',SC[11][1],SC[11][2],'SHRUG'); ag('R',SC[12][1],DUR+1,'POINTD'); ag('L',SC[12][1],DUR+1,'OPEN');
+['L','R'].forEach(k=>AG[k].sort((a,b)=>a[0]-b[0]));
+const AUTO=['REST','OPEN','HIGH','CENTER','ASK','OPEN','REST'];
+function windowAt(arm,t){for(const w of AG[arm])if(t>=w[0]&&t<w[1])return {t0:w[0],pose:w[2]}; const k=Math.floor(t/1.15); return {t0:k*1.15,pose:AUTO[Math.floor(rnd(k*2+(arm==='L'?1:2))*AUTO.length)]}}
+function poseAt(arm,t){const w=windowAt(arm,t), pw=windowAt(arm,w.t0-.001); const p=POSES[w.pose], q=POSES[pw.pose]; const k=sm((t-w.t0)/.38);
+  const ci=Math.min(env.length-1,Math.max(0,Math.floor(t*30))); const e=env[ci]; const ph=arm==='L'?0:1.7;
+  let dx=lerp(q[0],p[0],k), dy=lerp(q[1],p[1],k); dx+=Math.sin(t*5.1+ph)*10*e; dy+=Math.sin(t*6.3+ph)*15*e;
+  if(w.pose==='WAVE')dx+=Math.sin(t*10)*30*k; if(w.pose==='PRESS')dy+=Math.sin(t*4)*12;
+  return {dx,dy,point:w.pose==='POINT'||w.pose==='POINTD'}}
+function ik(side,dx,dy){const s=side==='L'?-1:1, P=PIV[side]; const vx=s*dx, vy=dy; const d=Math.hypot(vx,vy);
+  const dd=clamp(d,Math.abs(L1-L2)+6,L1+L2-2), ang=Math.atan2(vy,vx), A=Math.acos(clamp((L1*L1+dd*dd-L2*L2)/(2*L1*dd),-1,1));
+  const e1=[P[0]+L1*Math.cos(ang+A),P[1]+L1*Math.sin(ang+A)], e2=[P[0]+L1*Math.cos(ang-A),P[1]+L1*Math.sin(ang-A)];
+  return {P,E:e1[1]>e2[1]?e1:e2,W:[P[0]+Math.cos(ang)*dd,P[1]+Math.sin(ang)*dd]}}
+function bin(c){const w=c.canvas.width,h=c.canvas.height,id=c.getImageData(0,0,w,h),d=id.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]>110?255:0;c.putImageData(id,0,0)}
+function drawArms(t,ox,oy){const w=loA.width,h=loA.height; cA.clearRect(0,0,w,h); cB.clearRect(0,0,w,h);
+  for(const c of [cA,cB]){c.lineCap='round';c.lineJoin='round'}
+  for(const side of ['L','R']){const {dx,dy,point}=poseAt(side,t); const {P,E,W}=ik(side,dx,dy); const q=p=>[(p[0]+ox)/BLK,(p[1]+oy)/BLK]; const p0=q(P),e=q(E),wr=q(W);
+    cA.strokeStyle=cA.fillStyle='#120c0c'; cA.lineWidth=11.5; cA.beginPath(); cA.moveTo(p0[0],p0[1]); cA.lineTo(e[0],e[1]); cA.stroke();
+    cA.lineWidth=9.5; cA.beginPath(); cA.moveTo(e[0],e[1]); cA.lineTo(wr[0],wr[1]); cA.stroke(); cA.beginPath(); cA.arc(wr[0],wr[1],5.4,0,7); cA.fill();
+    cB.strokeStyle=cB.fillStyle='#fbaa78'; cB.lineWidth=9; cB.beginPath(); cB.moveTo(p0[0],p0[1]); cB.lineTo(e[0],e[1]); cB.stroke();
+    cB.lineWidth=7; cB.beginPath(); cB.moveTo(e[0],e[1]); cB.lineTo(wr[0],wr[1]); cB.stroke(); cB.beginPath(); cB.arc(wr[0],wr[1],3.7,0,7); cB.fill();
+    if(point){const ux=(wr[0]-e[0]),uy=(wr[1]-e[1]),n=Math.hypot(ux,uy)||1,fx=wr[0]+ux/n*4.4,fy=wr[1]+uy/n*4.4;
+      cA.lineWidth=5; cA.beginPath(); cA.moveTo(wr[0],wr[1]); cA.lineTo(fx,fy); cA.stroke(); cB.lineWidth=3; cB.beginPath(); cB.moveTo(wr[0],wr[1]); cB.lineTo(fx,fy); cB.stroke()}}
+  bin(cA); bin(cB); hx.imageSmoothingEnabled=false; hx.drawImage(loA,0,0,w*BLK,h*BLK); hx.drawImage(loB,0,0,w*BLK,h*BLK)}
 function drawHost(t,cur){
-  const ci=Math.min(env.length-1,Math.max(0,Math.floor(t*30))); const ev=(env[ci]+env[Math.max(0,ci-1)]*.6+env[Math.min(env.length-1,ci+1)]*.6)/2.2;
+  const id=cur[0]; const ci=Math.min(env.length-1,Math.max(0,Math.floor(t*30))); const ev=(env[ci]+env[Math.max(0,ci-1)]*.6+env[Math.min(env.length-1,ci+1)]*.6)/2.2;
   const o=t>DUR-.3?0:clamp((ev-.12)/.5);
-  const c=cold(t), shiver=clamp((c-.25)*3)*Math.sin(t*70)*3.2, bob=Math.sin(t*2.4)*5+(ev>.5?3:0);
-  hx.clearRect(0,0,hc.width,hc.height);
-  hx.save(); hx.translate(PADX+shiver,PADT+bob); hx.drawImage(sprite,0,0); hx.restore();
-  // boca aberta (pixel art em blocos de 6px)
+  const c=cold(t), hot=id==='heat'?sm((t-SC[11][1])/1.5):0, shiver=clamp((c-.25)*3)*Math.sin(t*70)*3.2, bob=Math.sin(t*2.4)*5+(ev>.5?3:0);
+  hx.clearRect(0,0,hc.width,hc.height); hx.imageSmoothingEnabled=false;
+  const ox=PADX+shiver, oy=PADT+bob;
+  hx.drawImage(sprite,ox,oy); drawArms(t,ox,oy);
+  hx.drawImage(sprite,0,430,115,115,ox,oy+430,115,115); hx.drawImage(sprite,375,430,155,115,ox+375,oy+430,155,115); // mangas por cima da raiz dos bracos
   const lvl=Math.round(o*4); if(lvl>0){const [tx0,ty0,tx1,ty1]=mo.teeth; const h=lvl*7; hx.save(); hx.translate(shiver,bob);
     hx.fillStyle='#5a1a1a'; hx.fillRect(PADX+tx0-2,PADT+ty0-2,(tx1-tx0)+6,h+4);
     if(lvl>=3){hx.fillStyle='#c94b4b';hx.fillRect(PADX+tx0+10,PADT+ty0+h-7,(tx1-tx0)-16,9)}
     hx.restore()}
   hx.save(); hx.translate(shiver,bob); snowCaps(c); hx.restore();
-  // gelo/azul nos pixels do boneco (so onde ja ha desenho)
   const fr=clamp((c-.3)*.9); if(fr>0){hx.globalCompositeOperation='source-atop';hx.fillStyle=`rgba(120,190,255,${fr*.35})`;hx.fillRect(0,0,hc.width,hc.height);hx.globalCompositeOperation='source-over'}
-  // vapor da respiracao
+  if(hot>0){hx.globalCompositeOperation='source-atop';hx.fillStyle=`rgba(255,110,50,${hot*.26})`;hx.fillRect(0,0,hc.width,hc.height);hx.globalCompositeOperation='source-over';
+    for(let i=0;i<3;i++){const u=((t*1.3+i*.33)%1);hx.fillStyle='#8fd3ff';hx.fillRect(PADX+300+i*10,PADT+70+u*70+bob,8,12)}}
   if(c>.3){for(let i=0;i<4;i++){const u=((t*.9+i*.25)%1);hx.fillStyle=`rgba(255,255,255,${.55*(1-u)})`;const s=10+u*22;hx.fillRect(PADX+mo.x1+10+u*70,PADT+mo.cy-u*40-s/2+bob,s,s)}}
   document.getElementById('hostBox').style.transform=`rotate(${Math.sin(t*1.6)*.8}deg)`;
 }
 // ---------------------------------------------------------------- UI: balao de emocao
-const BUB={hook:'😱',rew:'😅',m1:'😄',m3:'😬',m5:'🤓',m6:'😢',m9:'🥶',m12:'🥶',rel:'😌',cta:'👇'};
+const BUB={hook:'😱',rew:'😅',m1:'😄',m3:'😬',m5:'🤓',m6:'😢',m9:'🥶',m12:'🥶',rel:'😌',ask:'🤔',rain:'☔',heat:'🥵',cta:'👇'};
 function drawBubble(t,cur){const b=document.getElementById('bubble'); const p=eb((t-cur[1]-.35)/.35); const wob=Math.sin(t*5)*4;
-  b.textContent=BUB[cur[0]]; b.style.left='330px'; b.style.top=(1210-wob)+'px'; b.style.transform=`scale(${p}) rotate(${Math.sin(t*3)*6}deg)`; b.style.opacity=clamp(1-(t-(cur[2]-.25))/.25)*1}
+  b.textContent=BUB[cur[0]]; b.style.left='385px'; b.style.top=(1210-wob)+'px'; b.style.transform=`scale(${p}) rotate(${Math.sin(t*3)*6}deg)`; b.style.opacity=clamp(1-(t-(cur[2]-.25))/.25)*1}
 // ---------------------------------------------------------------- UI: HUD, legendas, adesivos
 const pill=document.getElementById('monthPill'), tf=document.getElementById('tempFill'), sf=document.getElementById('snowFill');
 function drawHUD(t,cur){const id=cur[0]; const m=monthAt(t);
-  pill.innerHTML=(id==='hook'||id==='rew')?'❄️ UM ANO DE <b>NEVE</b>':(id==='cta'?'❄️ MÊS <b>12</b>/12':`❄️ MÊS <b>${m}</b>/12`);
+  pill.innerHTML=(id==='hook'||id==='rew')?'❄️ UM ANO DE <b>NEVE</b>':(id==='ask'?'❓ PRÓXIMO <b>VÍDEO</b>':(id==='rain'?'🌧️ E SE <b>CHOVESSE</b>?':(id==='heat'?'🔥 E SE <b>FIZESSE CALOR</b>?':(id==='cta'?'👇 <b>ESCOLHA</b> O PRÓXIMO':`❄️ MÊS <b>${m}</b>/12`))));
   tf.style.width=(100-cold(t)*88)+'%'; sf.style.width=(id==='hook'?sm(t/5.2)*100:(id==='rew'?(1-eo((t-SC[1][1])/1.6))*100:(id==='cta'?30:Math.max(6,monthF(t)/12*100))))+'%';
-  document.getElementById('gauges').style.opacity=1; pill.style.transform=`scale(${eb((t-.1)/.4)})`}
+  document.getElementById('gauges').style.opacity=(['ask','rain','heat','cta'].includes(id)?0:1); pill.style.transform=`scale(${eb((t-.1)/.4)})`}
 const capEl=document.getElementById('cap'); let capSig='';
 const KEYS=new Set(['7','metros','neve','90','%','frio','calor','congela','700','milhoes','energia','telhados','plantacoes','morrem','colheita','bola']);
 function groups(){const g=[];let cur=[];for(const w of nw){const txt=[...cur,w].map(x=>x.w).join(' ');if(cur.length&&(txt.length>19||cur.length>=3||w.t0-cur[cur.length-1].t1>.5)){g.push(cur);cur=[]}cur.push(w);if(/[.!?]$/.test(w.w)){g.push(cur);cur=[]}}if(cur.length)g.push(cur);return g}
@@ -375,17 +435,20 @@ function drawCaps(t){let gi=-1;for(let i=0;i<GR.length;i++){const g=GR[i];const 
 const stk=document.getElementById('stickers'), bigs=document.getElementById('bigs');
 // [inicio, fim, emoji, texto, cor, x, y, rot]
 const STK=[
- [T.fech-.1,T.fech+2.4,'🏫','Escolas fechadas','white',760,1500,-4],
- [T.telh-.05,T.telh+2.6,'💥','Telhados cedem','red',760,1500,3],
+ [T.fech-.1,T.fech+2.4,'🏫','Escolas fechadas','white',780,1500,-4],
+ [T.telh-.05,T.telh+2.6,'💥','Telhados cedem','red',780,1500,3],
  [T.calor-.05,SC[4][2]-.2,'☀️','Menos calor','yellow',770,1310,-3,.8],
  [T.frio-.05,SC[4][2]-.2,'🥶','Mais frio','blue',770,1525,3,.8],
  [T.neve2-.05,SC[4][2]-.2,'❄️','Mais neve','white',770,1740,-3,.8],
- [T.colh-.2,SC[5][2]-.15,'🌾','Sem colheita','red',760,1500,3],
- [T.ener-.1,SC[6][2]-.2,'🔌','Sem energia','red',760,1500,-3],
- [T.bola-.1,T.m700+.3,'⚪','Bola de neve','blue',760,1500,3],
- [T.m700-.05,SC[7][2]-.2,'🦖','Há 700 milhões de anos','white',690,1500,-3,.78],
- [T.nev-.1,SC[8][2]-.1,'💨','Nevasca perde força','blue',690,1500,3,.8],
- [T.coment-.3,DUR,'💬','Comenta aqui','green',760,1500,-3],
+ [T.colh-.2,SC[5][2]-.15,'🌾','Sem colheita','red',780,1500,3],
+ [T.ener-.1,SC[6][2]-.2,'🔌','Sem energia','red',780,1500,-3],
+ [T.bola-.1,T.m700+.3,'⚪','Bola de neve','blue',780,1500,3],
+ [T.m700-.05,SC[7][2]-.2,'🦖','Há 700 milhões de anos','white',780,1500,-3,.7],
+ [T.nev-.1,SC[8][2]-.1,'💨','Nevasca perde força','blue',780,1500,3,.74],
+ [T.qual-.05,T.chov-.4,'❓','Qual "e se"?','white',780,1500,-3],
+ [T.chov-.05,T.fiz-.4,'🌧️','Chover sem parar?','blue',780,1500,3],
+ [T.fiz-.05,T.coment-.35,'🔥','Fazer muito calor?','red',780,1500,-3],
+ [T.coment-.3,DUR,'💬','Comenta aqui','green',780,1500,-3],
  [SC[8][1]+.3,SC[8][2]-.2,'🔥','Ar quente','red',270,520,-3],
  [T.relaxa+.1,SC[8][2]-.2,'🧊','Ar frio','blue',810,520,3],
 ];
@@ -398,7 +461,7 @@ const bigEls=BIG.map(b=>{const d=document.createElement('div');d.className='abs 
 function drawStickers(t){
   STK.forEach((s,i)=>{const el=stkEls[i];const a=eb((t-s[0])/.32), o=clamp(1-(t-(s[1]-.22))/.22); const vis=t>=s[0]&&t<s[1];
     el.style.opacity=vis?1:0; if(!vis)return; el.style.left=(s[5]-el.offsetWidth/2)+'px'; el.style.top=(s[6]-el.offsetHeight/2)+'px';
-    el.style.transform=`scale(${a*(.6+.4*o)*(s[8]||1)}) rotate(${s[7]+Math.sin(t*4+i)*1.5}deg)`});
+    el.style.transform=`scale(${a*(.6+.4*o)*(s[8]||.9)}) rotate(${s[7]+Math.sin(t*4+i)*1.5}deg)`});
   BIG.forEach((b,i)=>{const el=bigEls[i];const vis=t>=b[0]&&t<b[1];el.style.opacity=vis?1:0;if(!vis)return;
     const a=eb((t-b[0])/.3),o=clamp(1-(t-(b[1]-.25))/.25);el.style.left=(b[3]-el.offsetWidth/2)+'px';el.style.top=(b[4]-el.offsetHeight/2)+'px';el.style.transform=`scale(${a*(.7+.3*o)}) rotate(${-3+Math.sin(t*3)*1.5}deg)`})}
 function drawFlash(t){let m=9;for(const s of SC)if(s[1]>0)m=Math.min(m,Math.abs(t-s[1])); const f=clamp(1-m/.16)*.85; document.getElementById('flash').style.opacity=f}
