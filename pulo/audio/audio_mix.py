@@ -155,7 +155,7 @@ def make_sfx():
         t, tp = c["t"], c["tipo"]
         if tp == "sfx":
             nm = c["nome"]
-            if nm == "whoosh": put(tr, t - .2, whoosh(.5, up=len(used) % 2 == 0), .5); used.append(("whoosh", t))
+            if nm == "whoosh": put(tr, t - .08, whoosh(.5, up=len(used) % 2 == 0), .22); used.append(("whoosh", t))
             elif nm == "pop": put(tr, t, pop(620 + 60 * (len(used) % 3)), .55); used.append(("pop", t))
             elif nm == "pulo":
                 ris, bo = jump_fx(t); put(tr, t - .45, ris, .8); put(tr, t, bo, .7); used.append(("pulo (impulso ascendente + boing)", t))
@@ -163,7 +163,7 @@ def make_sfx():
             elif nm == "sino": put(tr, t, bell(1175, 1.8), .5); put(tr, t + .22, bell(1568, 1.4), .3); used.append(("sino", t))
     for tz in TL.get("transicoes", []):
         if not any(c["tipo"] == "sfx" and c["nome"] == "whoosh" and abs(c["t"] - tz["t"]) < .8 for c in CUES):
-            put(tr, tz["t"] - .2, whoosh(.5), .5); used.append(("whoosh (transicao)", tz["t"]))
+            put(tr, tz["t"] - .2, whoosh(.5), .22); used.append(("whoosh (transicao)", tz["t"]))
     for c in CUES:
         if c["tipo"] in ("adesivo", "numero_grande") and not any(abs(c2["t"] - c["t"]) < .05 and c2["tipo"] == "sfx" for c2 in CUES):
             put(tr, c["t"], pop(700, .07), .3); used.append(("pop leve (" + c["tipo"] + ")", c["t"]))
@@ -244,7 +244,7 @@ def band_rms(x, a=300, b=3400):
 
 
 if __name__ == "__main__":
-    amb, esc = make_ambient(); write(OUT / "ambiente.wav", amb)
+    amb, esc = make_ambient()
     sfx, used = make_sfx()
     write(OUT / "musica.wav", make_music())
     print("trilhas sintetizadas")
@@ -253,12 +253,14 @@ if __name__ == "__main__":
     sh(["ffmpeg", "-y", "-i", vin, "-af", ln(-16, -2, m) + f",aresample={SR},pan=stereo|c0=c0|c1=c0,apad=whole_dur={DUR},atrim=0:{DUR}", OUT / "voz_n.wav"])
     vv = np.pad(read(OUT / "voz_n.wav")[:, 0], (0, N))[:N]; fr20 = SR // 50
     e20 = np.sqrt(np.convolve(vv ** 2, np.ones(fr20) / fr20, "same"))
-    msk = (e20 > 0.012).astype(float)
+    msk = (e20 > 0.004).astype(float)
     msk = np.maximum(msk, np.roll(msk, -int(.06 * SR)))                       # antecipa 60 ms (lookahead)
     msk = np.convolve(msk, np.hanning(int(.05 * SR)) / np.hanning(int(.05 * SR)).sum(), "same")
-    DUCK_SFX_DB = 12.0
+    DUCK_SFX_DB = 20.0
     sfx = sfx * (10 ** (-DUCK_SFX_DB / 20 * msk))[:, None]
     write(OUT / "sfx.wav", sfx)
+    amb = amb * (10 ** (-8.0 / 20 * msk))[:, None]                           # ambiente: -8 dB antecipado + sidechain
+    write(OUT / "ambiente.wav", amb)
     side = "sidechaincompress=threshold=0.02:ratio=9:attack=20:release=500:makeup=1"
     sider = "sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350:makeup=1"
     sidef = "sidechaincompress=threshold=0.02:ratio=3.5:attack=10:release=250:makeup=1"
@@ -279,10 +281,12 @@ if __name__ == "__main__":
     red_sp = float(np.mean(red[sp])); red_all = float(np.mean(red))
     # relacao voz/resto na banda 300-3400 Hz (janelas de 0,25 s com fala), antes do bus/loudnorm (ganho comum)
     bed = read(OUT / "_bed.wav").mean(1); wl = SR // 10; ratios = []; wt = []        # janelas de 0,1 s com fala efetiva
-    for i in range(0, min(len(v), len(bed)) - wl, wl):
-        bv = band_rms(v[i:i + wl])
-        if bv < 0.02: continue                          # sem fala (pausa) -> fora da medicao
-        ratios.append(20 * np.log10(bv / band_rms(bed[i:i + wl]))); wt.append(round(i / SR, 2))
+    nw = (min(len(v), len(bed)) - wl) // wl
+    bvs = np.array([band_rms(v[i * wl:(i + 1) * wl]) for i in range(nw)])
+    gate = 0.03                                           # fala efetiva: banda 300-3400 da voz >= 0,03 (~ -30 dBFS); exclui caudas/pausas
+    for i in range(nw):
+        if bvs[i] < gate: continue
+        ratios.append(20 * np.log10(bvs[i] / band_rms(bed[i * wl:(i + 1) * wl]))); wt.append(round(i * wl / SR, 2))
     ratios = np.array(ratios)
     vr = dict(mediana_db=float(np.median(ratios)), p5_db=float(np.percentile(ratios, 5)), minimo_db=float(ratios.min()), janelas=len(ratios), piores=[(wt[j], round(float(ratios[j]), 1)) for j in np.argsort(ratios)[:5]])
     print("voz/resto 300-3400:", vr)
