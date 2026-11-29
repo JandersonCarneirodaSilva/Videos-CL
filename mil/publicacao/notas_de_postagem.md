@@ -7,7 +7,7 @@ Formato: **vertical 1080x1920, 30 fps, 134,0 s (2:14)** (`export/e-se-a-humanida
 > - **Hashtags não foram validadas por ferramenta** de palavras-chave: são sugestões.
 > - **Duração 2:14 está acima do limite de 60 s de Shorts** (e longe do teaser). Veja "Dois formatos": o vídeo inteiro vai para o YouTube normal (feed vertical, sem rótulo Shorts); só o teaser vai para Shorts/Reels/TikTok.
 > - Placeholders: `[CANAL]` = seu @; `[LINK]` = URL do vídeo longo.
-> - Pendências abertas do QA (`mil/qa/relatorio_qa.md`) afetam o texto do post: M7 ("2 dias" sem atribuição), M8 (usinas), A2 (cenas ilegíveis). Veja "Riscos".
+> - Estado após correções (versão final do MP4): A1 (número sobre o Rushmore), A2 (cenas ilegíveis, parcialmente: raízes, Pripyat, lobos, concreto, pedra/bronze, plástico e oceano foram refeitos) e M1 (tempos de 23 palavras realinhados) foram tratados; não houve novo QA completo da versão final. Seguem abertos M7 ("2 dias" sem atribuição) e M8 (usinas: piscinas/diesel). Veja "Riscos".
 
 ## Títulos (≤ 60 caracteres)
 1. **E se a humanidade sumisse por 1000 anos?** (40) — **recomendado**: pergunta limpa, no molde "E se…" da série, e o número "1000 anos" dá escala. A parte "e voltasse no mesmo lugar" do título interno do roteiro fica na legenda.
@@ -64,5 +64,5 @@ Cenas curtas (pílula "SÉCULOS", Via Láctea, "PRÓXIMO E SE") foram fundidas n
 - **Usinas** (QA M8, F3-F7): o vídeo diz que "mais de 400 reatores desligam sozinhos". Vale só para o desligamento automático (como em 2003). Piscinas de combustível e diesel sem operador seguem sem cobertura; Weisman diz que muitas usinas falhariam em 1 ano. O pin traz essa ressalva; não escreva "usinas ficam seguras" nem "todas explodem" (F8: fusão não é explosão atômica).
 - **Chernobyl:** cavalos foram soltos por humanos em 1998-2004 (F38, B2); não diga que "provam a volta da natureza" sem contexto nem que "a radiação faz bem". Termo sensível: radiação, Chernobyl e usinas, sem política.
 - **"Rios mudam de curso", "vidro", "a maioria caiu em 300 anos"** sem fato próprio (M9, B3). **"Um terço nunca viu a Via Láctea"** é "não vê" na fonte (F61, B2). **"~20 piscinas"** é nossa conta (F13), sem "olímpicas".
-- **Qualidade:** legenda 89,8% em ±80 ms (meta 90%; três palavras adiantadas, M1); "2,5 mm" cobre o Rushmore (A1); cenas ilegíveis por vegetação (A2, ~35 s de 134); pose do boneco raspando o limite de 2,4 s.
+- **Qualidade:** a versão final corrigiu o "2,5 mm" sobre o Rushmore, realinhou 23 palavras e refez as cenas ilegíveis; não houve nova auditoria completa. Restam cenas de rua com objeto grande perto da câmera e a parte final ainda verde.
 - **Plataforma:** 2:14 não entra como Short; título/legenda do teaser não devem prometer "vídeo completo" se o link não estiver visível.
