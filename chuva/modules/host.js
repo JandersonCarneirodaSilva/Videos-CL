@@ -117,6 +117,7 @@ export function derivarEventos({ words = [], timeline = {}, duracao = 60 }) {
 export function montarAgenda({ duracao, gestos = [], eventos = [], poses, seed = 20240611, maxHold = 2.6, dwellMin = 1.0, tchauDur = 2.2 }) {
   const segs = [];
   const gs = (gestos || []).filter(g => poses[g.pose] && g.t1 > g.t0).map(g => ({ ...g, t0: clamp(g.t0, 0, duracao), t1: clamp(g.t1, 0, duracao) })).sort((a, b) => a.t0 - b.t0);
+  for (let i = gs.length - 1; i > 0; i--) if (gs[i].pose === gs[i - 1].pose && gs[i].t0 - gs[i - 1].t1 < 0.05) { gs[i - 1].t1 = gs[i].t1; gs.splice(i, 1); } // mesma pose em sequência = um só gesto
   const hist = [];
   const evNo = (a, b) => eventos.filter(e => e.t >= a && e.t < b);
   const ambient = t => { let cur = 'explicacao'; for (const e of eventos) { if (e.t <= t) cur = e.intencao; else break; } return cur; };

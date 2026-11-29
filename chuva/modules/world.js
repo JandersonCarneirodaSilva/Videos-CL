@@ -28,7 +28,10 @@ const DEFS={
  gatilho:{poca:[.5,0],nuv:[.5,0],seca:[0,1],derrete:1},
 };
 const CAM_FIX={ // ajustes de camera do cenografo (a timeline manda, salvo onde indicado aqui)
- gatilho:{para:{pos:[52,11,34],olhar:[31,3,0],fov:48}},
+ realidade_b:{de:{pos:[60,15,216],olhar:[60,6,170],fov:48},para:{pos:[60,13,210],olhar:[60,6,170],fov:48}},
+ gatilho:{para:{pos:[50,17,46],olhar:[22,2,0],fov:50}},
+ mes3:{de:{pos:[-118,17,44],olhar:[-152,5,-4],fov:48},para:{pos:[-124,14,38],olhar:[-152,5,-4],fov:48}},
+ mes6:{de:{pos:[178,17,36],olhar:[150,1,0],fov:48},para:{pos:[172,14,30],olhar:[150,1,0],fov:48}},
 };
 const D={ceu:'#a9dcff',hemi:1.1,sol:2.3,neblina:[70,150],chuva:0,agua_m:0,relampago:false,nuv:0,regua:0,poca:0,deslize:0,afunda:0,apodrece:0,cobertura:0,seca:0,derrete:0};
 const val=(x,u)=>Array.isArray(x)?lerp(x[0],x[1],u):(x&&typeof x==='object'&&'de' in x)?lerp(x.de,x.para,u):x;
@@ -84,21 +87,21 @@ const winMats=[];
 // ------------------------------------------------------------------ regua (pluviometro gigante)
 function makeRuler(h,{every=5,w=2.4,label=true,goal=null,frame=0xdff3ff}={}){
   const g=G();
-  const body=new THREE.Mesh(new RoundedBoxGeometry(w,h+1.4,1.5,2,.3),new THREE.MeshStandardMaterial({color:frame,transparent:true,opacity:.3,roughness:.1,depthWrite:false}));
+  const body=new THREE.Mesh(new RoundedBoxGeometry(w,h+1.4,1.5,2,.3),new THREE.MeshStandardMaterial({color:frame,transparent:true,opacity:h>10?.3:.5,roughness:.1,depthWrite:false}));
   body.position.y=(h+1.4)/2-.2; g.add(body);
-  const water=new THREE.Mesh(new THREE.BoxGeometry(w-.5,1,1.0),M(0x2f8fe8,{roughness:.25})); g.add(water);
+  const water=new THREE.Mesh(new THREE.BoxGeometry(w-.5,1,1.0),M(0x2f8fe8,{roughness:.25,emissive:0x1a4f90,emissiveIntensity:.9})); g.add(water);
   const cap=new THREE.Mesh(new THREE.BoxGeometry(w-.45,.16,1.05),new THREE.MeshBasicMaterial({color:0xa9dcff})); g.add(cap);
   const n=Math.floor(h)+1, ticks=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.09,.1),new THREE.MeshBasicMaterial({color:0x14202e}),n);
   for(let m=0;m<n;m++){const major=m%every===0;DUM.position.set(-w/2+.15+(major?.8:.45)/2*(major?1.6:1),m,.78);DUM.scale.set(major?1.5:.9,1,1);DUM.updateMatrix();ticks.setMatrixAt(m,DUM.matrix)}
   g.add(ticks);
-  if(label)for(let m=every;m<=h;m+=every){const s=spr(String(m),2.2,1.1,{fg:'#fff',stroke:'#14202e',w:200,h:100});s.position.set(w/2+1.5,m,.9);g.add(s)}
-  const fun=CY(w*.95,.55,1.3,0xffd23c,12); fun.position.y=h+.9; g.add(fun);
+  if(label)for(let m=every;m<=h;m+=every){const s=spr(String(m),h>10?2.2:1.0,h>10?1.1:.5,{fg:'#fff',stroke:'#14202e',w:200,h:100});s.position.set(w/2+1.5,m,.9);g.add(s)}
+  if(h>10){const fun=CY(w*.62,.4,1.0,0xffd23c,12); fun.position.y=h+.9; g.add(fun);}
   if(goal){const gl=new THREE.Mesh(new THREE.BoxGeometry(w+1.6,.16,1.7),new THREE.MeshBasicMaterial({color:0xff3b3b}));gl.position.set(0,goal,0);g.add(gl);const s=spr('26 m',3.6,1.8,{fg:'#fff',stroke:'#b01818',w:260,h:130});s.position.set(-w/2-2.4,goal,.9);g.add(s)}
   g.userData.set=m=>{const l=Math.max(.001,m);water.scale.y=l;water.position.y=l/2;cap.position.y=l;cap.visible=m>.02;water.visible=m>.02};
   g.userData.set(0); return g;
 }
 function makeTower(){
-  const g=G(); const FL=2.95;
+  const g=G(); const FL=2.95; DUM.scale.set(1,1,1);
   for(let f=0;f<9;f++){g.add(at(RB(9,2.8,9,f%2?0xf6dfbb:0xefd0a0,.25),0,f*FL+1.4,0));g.add(at(RB(9.5,.22,9.5,0xffffff,.08),0,f*FL+2.85,0))}
   g.add(at(RB(9.8,.6,9.8,0xb5483a,.2),0,9*FL+.15,0)); g.add(at(RB(3,1.4,3,0x8a8f98,.2),-2,9*FL+1.1,-1));
   const wm=M(0xffd36e,{emissive:0xffb43c,emissiveIntensity:.3}); winMats.push(wm);
@@ -148,7 +151,7 @@ const SNOWPUD=new THREE.Mesh(new THREE.CircleGeometry(1,20),new THREE.MeshStanda
 const TS=.8;
 const TWR=G();TWR.position.set(0,0,-3);TWR.scale.setScalar(TS);TWR.add(makeTower());TOWN.add(TWR);
 const RULT=makeRuler(26.46,{every:5,goal:26.46});RULT.position.set(7,0,1.5);RULT.scale.setScalar(TS);TOWN.add(RULT);
-const RUL3=makeRuler(3,{every:1,label:true,w:2.6});RUL3.position.set(15,0,12);RUL3.scale.setScalar(1.5);TOWN.add(RUL3);
+const RUL3=makeRuler(3,{every:1,label:true,w:2.6});RUL3.position.set(3.2,.7,10.5);RUL3.scale.setScalar(1.8);TOWN.add(RUL3);TOWN.add(at(RB(3.6,.7,2.4,0xffffff,.2),3.2,.35,10.5));
 // rio na frente + poças
 const RIVER=new THREE.Mesh(new THREE.BoxGeometry(34,1,1),M(0x3f8fe0,{transparent:true,opacity:.8,roughness:.15}));TOWN.add(RIVER);
 const PUD=[[-3,7.8,1.8],[4,6.2,1.5],[-8,5,1.2],[8.5,9,1.6],[-1,2.5,1.1],[3,-6,1.3],[-6,-8,1.4],[12,-1,1.1],[-12,0,1.2],[6,11,1.3],[-13,8,1.0],[0,10.5,1.5]];
@@ -157,9 +160,9 @@ const puds=PUD.map((p,i)=>{const m=new THREE.Mesh(new THREE.CircleGeometry(1,22)
 // ------------------------------------------------------------------ terra seca ao lado (gatilho)
 const DRY=G();DRY.position.set(38,0,0);TOWN.add(DRY);
 DRY.add(at(RB(34,1.6,34,0xd9b77a,.6),0,-.8,0));
-{const n=110,cr=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.1,1),new THREE.MeshBasicMaterial({color:0x5a3b1f}),n);let k=0;
- for(let a=0;a<9&&k<n;a++){let x=(rnd(a*7+1)-.5)*20,z=(rnd(a*7+2)-.5)*20,ang=rnd(a*7+3)*6.28;
-  for(let s=0;s<12&&k<n;s++){const len=1.6+rnd(a*40+s)*1.8;ang+=(rnd(a*40+s+99)-.5)*1.2;const w=.28*(1-s/14)+.06;
+{const n=220,cr=new THREE.InstancedMesh(new THREE.BoxGeometry(1,.1,1),new THREE.MeshBasicMaterial({color:0x5a3b1f}),n);let k=0;
+ for(let a=0;a<14&&k<n;a++){let x=(rnd(a*7+1)-.5)*20,z=(rnd(a*7+2)-.5)*20,ang=rnd(a*7+3)*6.28;
+  for(let s=0;s<12&&k<n;s++){const len=1.6+rnd(a*40+s)*1.8;ang+=(rnd(a*40+s+99)-.5)*1.2;const w=.5*(1-s/16)+.12;
    DUM.position.set(x+Math.cos(ang)*len/2,.07,z+Math.sin(ang)*len/2);DUM.rotation.set(0,-ang,0);DUM.scale.set(len,1,w);DUM.updateMatrix();cr.setMatrixAt(k++,DUM.matrix);
    x+=Math.cos(ang)*len;z+=Math.sin(ang)*len;if(Math.abs(x)>16||Math.abs(z)>16)break}}
  cr.count=k;DRY.add(cr);DUM.rotation.set(0,0,0)}
@@ -234,19 +237,19 @@ const pdd=Array.from({length:NPD},(_,i)=>{const u=rnd(i*5+1)*6.28,v=Math.acos(2*
 RUL.add(at(RB(40,1.6,40,0x7ec850,.6),0,-.8,0));
 const TWR2=G();TWR2.position.set(-8,0,-2);TWR2.scale.setScalar(TS);TWR2.add(makeTower());RUL.add(TWR2);
 const RULB=makeRuler(26.46,{every:5,goal:26.46});RULB.position.set(1.5,0,2);RULB.scale.setScalar(TS);RUL.add(RULB);
-const STK=new THREE.InstancedMesh(new THREE.BoxGeometry(1.5,.96,1.5),M(0x4da3f5,{roughness:.4}),26);STK.castShadow=true;STK.setColorAt(0,col.set(0xffd23c));for(let i=1;i<26;i++)STK.setColorAt(i,col.set(i%2?0x4da3f5:0x7fc4ff));RUL.add(STK);
+const STK=new THREE.InstancedMesh(new THREE.BoxGeometry(1.5,.96,1.5),M(0x4da3f5,{roughness:.4,emissive:0x1a3a6a,emissiveIntensity:1}),26);STK.castShadow=true;STK.setColorAt(0,col.set(0xffd23c));for(let i=1;i<26;i++)STK.setColorAt(i,col.set(i%2?0x4da3f5:0x7fc4ff));RUL.add(STK);
 const RULS=makeRuler(1,{every:1,label:false,w:2,frame:0xfff3b0});RULS.position.set(11,0,6);RULS.scale.setScalar(TS*1.3);RUL.add(RULS);RULS.userData.set(1);
 const smallLbl=spr('1 m',3,1.5,{fg:'#ffe500',stroke:'#14202e',w:220,h:110});smallLbl.position.set(11,2.6,6);RUL.add(smallLbl);
 const RTREES=[[-16,8],[15,-8],[-14,-14]];for(const [x,z] of RTREES){const t=G();t.position.set(x,0,z);t.add(at(CY(.35,.45,1.6,0x7a4b2a,6),0,.8,0));t.add(at(CY(0,2.1,3.2,0x2f9a46,8),0,3.1,0));t.add(at(CY(0,1.6,2.6,0x38b050,8),0,4.7,0));RUL.add(t)}
 
 // ------------------------------------------------------------------ BARRAS (realidade_b): 9 dias + 5x
 BARS.add(at(RB(30,1,14,0xeef2f7,.4),0,-.5,0));
-const U=2.6; const YB=G();YB.position.set(-1.2,0,0);YB.add(at(RB(3.6,U*.96,3.6,0xffd23c,.35,{emissive:0xffb400,emissiveIntensity:.35}),0,U/2,0));
+const U=2.6; const YB=G();YB.position.set(1.2,0,0);YB.add(at(RB(3.6,U*.96,3.6,0xffd23c,.35,{emissive:0xffb400,emissiveIntensity:.35}),0,U/2,0));
 const ysun=SP(.75,0xffd23c,{emissive:0xffb400,emissiveIntensity:1},1);ysun.position.y=U+1.2;YB.add(ysun);BARS.add(YB);
-const BB=G();BB.position.set(4.2,0,0);const bcubes=[];for(let k=0;k<6;k++){const h=k<5?U*.96:U*.5-.04;const b=RB(3.6,h,3.6,k%2?0x2f8fe8:0x4da3f5,.3);b.position.y=k*U+h/2;b.userData.h=h;BB.add(b);bcubes.push(b)}
-const bdrop=G();{const s=SP(.9,0x3a9bff,{},2);s.position.y=0;bdrop.add(s);const c=CY(0,.7,1.4,0x3a9bff,10);c.position.y=1.0;bdrop.add(c)}bdrop.position.y=5.5*U+1.6;BB.add(bdrop);BARS.add(BB);
-const dgrid=G();dgrid.position.set(-8,0,1);BARS.add(dgrid);const dtiles=[];
-for(let i=0;i<9;i++){const g=G();g.position.set((i%3-1)*2.4,0,(Math.floor(i/3)-1)*2.4);g.add(at(RB(2.0,.3,2.0,0xffffff,.1),0,.15,0));
+const BB=G();BB.position.set(6.6,0,0);const bcubes=[];for(let k=0;k<6;k++){const h=k<5?U*.96:U*.5-.04;const b=RB(3.6,h,3.6,k%2?0x2f8fe8:0x4da3f5,.3);b.position.y=k*U+h/2;b.userData.h=h;BB.add(b);bcubes.push(b)}
+const bdrop=G();{const s=SP(.9,0x3a9bff,{},2);s.position.y=0;bdrop.add(s);const c=CY(0,.7,1.4,0x3a9bff,10);c.position.y=1.0;bdrop.add(c)}bdrop.scale.setScalar(.7);bdrop.position.y=5.5*U+1.6;BB.add(bdrop);BARS.add(BB);
+const dgrid=G();dgrid.position.set(-5.6,0,0);BARS.add(dgrid);const dtiles=[];
+for(let i=0;i<9;i++){const g=G();g.position.set((i%3-1)*2.1,0,(Math.floor(i/3)-1)*2.1);g.add(at(RB(2.0,.3,2.0,0xffffff,.1),0,.15,0));
   const dr=G();dr.add(at(SP(.55,0x3a9bff,{},2),0,.95,0));dr.add(at(CY(0,.42,.85,0x3a9bff,10),0,1.65,0));g.add(dr);
   const n=spr(String(i+1),.9,.9,{w:128,h:128,fg:'#14202e',font:'900 100px Inter, Arial, sans-serif'});n.position.set(0,.4,1.15);g.add(n);g.userData.dr=dr;dgrid.add(g);dtiles.push(g)}
 
@@ -266,6 +269,7 @@ const NRG=90,rings=new THREE.InstancedMesh(new THREE.RingGeometry(.8,1,18).rotat
 for(let i=0;i<NRG;i++)rings.setColorAt(i,col.set(0xffffff));
 // agua de enchente (uma lamina que migra de estacao)
 const WATER=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0x3f8fe0,transparent:true,opacity:.74,roughness:.15,depthWrite:false}));WATER.renderOrder=1;S.add(WATER);
+const WSC={CIDADE:1,REGUA:.75,ENCOSTA:.6,LAVOURA:.5};
 const WCOL={CIDADE:0x3f8fe0,REGUA:0x3b82d0,ENCOSTA:0x8a6a3c,LAVOURA:0x8a6a3c};
 const FOOT={CIDADE:[0,0,33.6,33.6],REGUA:[0,0,39,39],ENCOSTA:[0,8,50,22],LAVOURA:[0,0,29,29]};
 // ------------------------------------------------------------------ relampagos
@@ -312,7 +316,7 @@ function render(t){
   let E=envOf(i,u);
   if(i>0&&t-sc.t0<.7){const k=sm((t-sc.t0)/.7),pe=envOf(i-1,1);E.ceu=pe.ceu.clone().lerp(E.ceu,k);for(const f of['hemi','sol','nebN','nebF','chuva','nuv'])E[f]=lerp(pe[f],E[f],k)}
   // agua de enchente: sobe ate o valor da cena
-  const prevSame=i>0&&stationName(SCN[i-1])===st; const w1=E.agua, w0=prevSame?envOf(i-1,1).agua:w1*.3; const water=lerp(w0,w1,sm(u*1.25));
+  const prevSame=i>0&&stationName(SCN[i-1])===st; const wsc=WSC[st]||1; const w1=E.agua*wsc, w0=prevSame?envOf(i-1,1).agua*wsc:w1*.3; const water=lerp(w0,w1,sm(u*1.25));
   camera(t,P);
   // relampago
   const F=flashAt(t); let fl=0,fdt=9;if(F){fdt=t-F.t;fl=Math.max(Math.exp(-fdt*14),fdt>.17?.75*Math.exp(-(fdt-.17)*11):0)}
@@ -347,7 +351,7 @@ function render(t){
     const sv2=id==='gatilho'?1:0;SUNB.visible=sv2>0||id==='hook'&&E.chuva<.2&&false;RAYD.visible=SUNB.visible;
     if(SUNB.visible){const gk=sm((t-sc.t0)/1.5);SUNB.scale.setScalar(lerp(1,1.9,sm(u*1.2))*gk);SUNB.rotation.z=t*.35;
       for(let b=0;b<6;b++)for(let j=0;j<15;j++){const f=((j/15)+t*.5+b*.13)%1,sx=SUNB.position.x+Math.cos(b*1.05)*4,sz=SUNB.position.z+Math.sin(b*1.05)*3,gx=sx-6-b*3.2,gz=2+b*2.5;
-        DUM.position.set(lerp(sx,gx,f),lerp(15,.4,f),lerp(sz,gz,f));DUM.scale.setScalar(gk*(1-.5*f));DUM.updateMatrix();RAYD.setMatrixAt(b*15+j,DUM.matrix)}RAYD.instanceMatrix.needsUpdate=true}
+        DUM.position.set(lerp(sx,gx,f),lerp(15,.4,f),lerp(sz,gz,f));DUM.scale.setScalar(gk*.6*(1-.5*f));DUM.updateMatrix();RAYD.setMatrixAt(b*15+j,DUM.matrix)}RAYD.instanceMatrix.needsUpdate=true}
     if(id==='gatilho'){const dk=E.seca;base.material.color.setHex(0x7ec850);}
   }
   // ---- ENCOSTA
@@ -374,7 +378,7 @@ function render(t){
   if(st==='PLANETA'){
     const cv=E.cobertura;PLANET.rotation.set(.3,t*.12,0);atm1.rotation.y=t*.05;
     const n=Math.floor(NPC*sm(cv*1.2));pclouds.count=Math.max(1,n);
-    for(let k=0;k<n;k++){const d=pdirs[k];DUM.position.copy(d).multiplyScalar(12.35).applyEuler(PLANET.rotation);DUM.lookAt(DUM.position.x*2,DUM.position.y*2,DUM.position.z*2);DUM.scale.set(1.5+rnd(k)*1.2,.55,1.5+rnd(k+2)*1.2);DUM.updateMatrix();pclouds.setMatrixAt(k,DUM.matrix)}pclouds.instanceMatrix.needsUpdate=true;
+    for(let k=0;k<n;k++){const d=pdirs[k];DUM.position.copy(d).multiplyScalar(12.35).applyEuler(PLANET.rotation);DUM.lookAt(DUM.position.x*2,DUM.position.y*2,DUM.position.z*2);DUM.scale.set(1.0+rnd(k)*.9,1.0+rnd(k+2)*.9,.4);DUM.updateMatrix();pclouds.setMatrixAt(k,DUM.matrix)}pclouds.instanceMatrix.needsUpdate=true;
     CLM.color.setRGB(lerp(.95,.45,cv),lerp(.96,.5,cv),lerp(.97,.58,cv));
     const nd=Math.floor(NPD*clamp(cv*1.5-.1));pdrops.count=Math.max(1,nd);
     for(let k=0;k<nd;k++){const f=((t*.9+rnd(k+8)*3)%1),d=pdd[k];DUM.position.copy(d).multiplyScalar(lerp(14.6,12.2,f)).applyEuler(PLANET.rotation);DUM.lookAt(0,0,0);DUM.scale.set(.8,.8,2.2);DUM.updateMatrix();pdrops.setMatrixAt(k,DUM.matrix)}pdrops.instanceMatrix.needsUpdate=true;
@@ -395,7 +399,7 @@ function render(t){
     const showB=stage==='barras';YB.visible=showB;BB.visible=showB;
     const yk=eb(stageU/.15);YB.scale.set(1,Math.max(.001,yk),1);ysun.rotation.y=t;
     bcubes.forEach((b,k)=>{const f=eb((stageU-.18-k*.11)/.16);b.scale.set(1,Math.max(.001,f),1);b.position.y=k*U+b.userData.h*f/2;b.visible=f>.01});
-    bdrop.scale.setScalar(Math.max(.001,eb((stageU-.18-5*.11-.1)/.2)));bdrop.position.y=5*U+U*.5+1.8+Math.sin(t*2)*.15;
+    bdrop.scale.setScalar(Math.max(.001,eb((stageU-.18-5*.11-.1)/.2)));bdrop.position.y=5*U+U*.5+1.1+Math.sin(t*2)*.12;
     ysun.scale.setScalar(Math.max(.001,yk));
   }
   // ---- nuvens
@@ -415,14 +419,14 @@ function render(t){
   rainNear.visible=rainFar.visible=rainOn&&rk>.01;
   // ---- agua / respingos / aneis
   const fo=FOOT[st];const wv=rainOn&&water>.03&&fo;WATER.visible=!!wv;
-  if(wv){WATER.scale.set(fo[2],water,fo[3]);WATER.position.set(C[0]+fo[0],water/2,C[2]+fo[1]);WATER.material.color.setHex(WCOL[st]);WATER.material.opacity=st==='LAVOURA'||st==='ENCOSTA'?.88:.74}
+  if(wv){WATER.scale.set(fo[2],water,fo[3]);WATER.position.set(C[0]+fo[0],water/2,C[2]+fo[1]);WATER.material.color.setHex(WCOL[st]);WATER.material.opacity=st==='LAVOURA'?.6:st==='ENCOSTA'?.78:.74}
   const wy0=wv?water:(st==='CIDADE'?.13:0);const spOn=rainOn&&rk>.05&&fo&&(wv||st==='CIDADE');
   splash.visible=rings.visible=!!spOn;
   if(spOn){
     const nS=Math.floor(NSP*rk),nRg=Math.floor(NRG*rk);splash.count=Math.max(1,nS);rings.count=Math.max(1,nRg);
     for(let k=0;k<nS;k++){const ph=(t*2.2*(.7+rnd(k+1)*.6)+rnd(k+2))%1;const x=C[0]+fo[0]+(rnd(k*3+11)-.5)*fo[2]*.8,z=C[2]+fo[1]+(rnd(k*3+12)-.5)*fo[3]*.8;
       DUM.position.set(x,wy0+.05+Math.sin(ph*Math.PI)*.35,z);DUM.scale.setScalar(Math.max(.001,Math.sin(ph*Math.PI)*(.8+rnd(k)*.6)));DUM.updateMatrix();splash.setMatrixAt(k,DUM.matrix)}
-    for(let k=0;k<nRg;k++){const ph=(t*.9*(.7+rnd(k+21)*.6)+rnd(k+22))%1;let x,z;
+    for(let k=0;k<nRg;k++){let ph=(t*.9*(.7+rnd(k+21)*.6)+rnd(k+22))%1;let x,z;
       if(!wv&&st==='CIDADE'){const pi=k%PUD.length,p=PUD[pi],r=puds[pi].userData.r*E.poca*(.5+.5*rnd(pi+2));x=p[0]+(rnd(k+31)-.5)*r*1.2;z=p[1]+(rnd(k+32)-.5)*r*1.2;x+=C[0];z+=C[2];if(r<.2)ph=-1}
       else{x=C[0]+fo[0]+(rnd(k*3+41)-.5)*fo[2]*.85;z=C[2]+fo[1]+(rnd(k*3+42)-.5)*fo[3]*.85}
       const s=ph<0?.001:(.2+ph*.95);DUM.position.set(x,wy0+.04,z);DUM.scale.set(s,1,s);DUM.updateMatrix();rings.setMatrixAt(k,DUM.matrix);

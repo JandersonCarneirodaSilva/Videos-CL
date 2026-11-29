@@ -29,13 +29,12 @@ export function createOverlay({ root, timeline }) {
   const flash = mk('ov-flash');
   const cenas = timeline.cenas;
   const sceneAt = t => cenas.find(c => t >= c.t0 && t < c.t1) || cenas[cenas.length - 1];
-  // medidor: ritmo do recorde = 26,461 m / 12 meses (fato F31/F4) -> ~2,2 m por mes, interpolado entre os meses das cenas
-  const anchors = [[0, 0]];
-  for (const c of cenas) if (c.mes >= 1) anchors.push([c.t0 + 1.0, c.mes]);
+  // medidor: ritmo do recorde = 26,461 m / 12 meses (fatos F4/F31) ~ 2,2 m por mes. Segura o valor do mes da cena
+  // (coerente com a pilula 'MES n/12'), com tween de 0,9 s a partir do mes da cena anterior.
   const monthAt = t => {
-    if (t <= anchors[0][0]) return 0;
-    for (let i = 1; i < anchors.length; i++) if (t <= anchors[i][0]) { const [t0, m0] = anchors[i - 1], [t1, m1] = anchors[i]; return m0 + (m1 - m0) * sm((t - t0) / (t1 - t0)); }
-    return anchors[anchors.length - 1][1];
+    const i = Math.max(0, cenas.findIndex(c => t >= c.t0 && t < c.t1)), c = cenas[i] || cenas[cenas.length - 1];
+    const prev = i > 0 ? (cenas[i - 1].mes || 0) : 0;
+    return prev + ((c.mes || 0) - prev) * sm((t - c.t0) / 0.9);
   };
   const stk = timeline.cues.filter(c => c.tipo === 'adesivo').map(c => {
     const d = mk('ov-stk', `<span class="em">${c.emoji}</span><span class="pl ${c.cor || ''}">${c.texto}</span>`); d.style.opacity = 0; return { c, d };
@@ -51,17 +50,19 @@ export function createOverlay({ root, timeline }) {
   return {
     update(t) {
       const sc = sceneAt(t);
-      const html = sc.hud.pilula.replace(/(\d+)\/12/, '<b>$1</b>/12').replace(/^(MÊS )/, '❄️ $1').replace(/^/, sc.id === 'gatilho' ? '👇 ' : (sc.mes >= 1 ? '🌧️ ' : '🌧️ '));
+      const html = (sc.id === 'gatilho' ? '👇 ' : '🌧️ ') + sc.hud.pilula.replace(/(\d+)\/12/, '<b>$1</b>/12');
       if (html !== lastPill) { pill.innerHTML = html; lastPill = html; }
       pill.style.transform = `scale(${eb((t - sc.t0 - .05) / .35)})`;
-      const m = monthAt(t), show = sc.hud.medidores && sc.mes >= 1;
+      const m = monthAt(t), show = sc.hud.medidores && sc.mes >= 1 && /^mes/.test(sc.id);
       gauge.style.opacity = show ? 1 : 0;
       if (show) { gv.textContent = (m * 26.461 / 12).toFixed(1).replace('.', ',') + ' m'; gf.style.width = (m / 12 * 100) + '%'; }
       for (const { c, d } of stk) {
         const vis = t >= c.t && t < c.t + c.dur; d.style.opacity = vis ? 1 : 0; if (!vis) continue;
         const a = eb((t - c.t) / .32), o = clamp(1 - (t - (c.t + c.dur - .22)) / .22);
-        d.style.left = (c.x - d.offsetWidth / 2) + 'px'; d.style.top = (c.y - d.offsetHeight / 2) + 'px';
-        d.style.transform = `scale(${a * (.6 + .4 * o) * .9}) rotate(${-3 + Math.sin(t * 4 + c.t) * 1.6}deg)`;
+        const fit = Math.min(1, 540 / (d.offsetWidth * .9));                       // cabe na zona x 500-1060
+        const cx = Math.min(1060 - d.offsetWidth * .9 * fit / 2, Math.max(500 + d.offsetWidth * .9 * fit / 2, c.x));
+        d.style.left = (cx - d.offsetWidth / 2) + 'px'; d.style.top = (c.y - d.offsetHeight / 2) + 'px';
+        d.style.transform = `scale(${a * (.6 + .4 * o) * .9 * fit}) rotate(${-3 + Math.sin(t * 4 + c.t) * 1.6}deg)`;
       }
       for (const { c, d } of bigs) {
         const vis = t >= c.t && t < c.t + c.dur; d.style.opacity = vis ? 1 : 0; if (!vis) continue;
