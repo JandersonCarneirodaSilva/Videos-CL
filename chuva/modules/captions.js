@@ -38,6 +38,7 @@ function cost(ws, last, st) {
   if (n === 1 && isF(ws[0])) c += 8;
   if (!last && isF(ws[n - 1]) && norm(ws[n - 1].w) !== 'mais') c += 6;      // não termina em artigo/preposição/conjunção
   if (!last && norm(ws[n - 1].w) === 'mais') c += 2;
+  if (!last && ws[n - 1].num) c += 6;                                      // número fica junto da unidade
   if (n === 2 && last && isF(ws[0]) && isF(ws[1])) c += 1;
   return c;
 }
@@ -48,7 +49,7 @@ export function buildGroups(words, st = STYLE) {
     const n = seg.length; if (!n) return;
     const best = Array(n + 1).fill(Infinity), from = Array(n + 1).fill(0); best[0] = 0;
     for (let j = 1; j <= n; j++) for (let k = Math.max(0, j - 4); k < j; k++) {
-      const ws = seg.slice(k, j); if (ws.length > st.maxWords && !(ws.length === 4 && len(ws) <= st.maxChars && ws.every(x => show(x.w).length <= 4))) continue;
+      const ws = seg.slice(k, j); if (ws.length > st.maxWords && !(ws.length === 4 && len(ws) <= st.maxChars && len(ws) <= 19)) continue;
       if (len(ws) > st.maxChars) continue;
       const c = best[k] + cost(ws, j === n, st); if (c < best[j]) { best[j] = c; from[j] = k; }
     }
