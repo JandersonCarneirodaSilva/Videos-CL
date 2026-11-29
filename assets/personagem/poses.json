@@ -1,0 +1,753 @@
+{
+ "poses": {
+  "corpo_inteiro": {
+   "arquivo": "poses/corpo_inteiro.png",
+   "w": 300,
+   "h": 1030,
+   "rosto": {
+    "cx": 151.2,
+    "cy": 108.8,
+    "w": 138.8,
+    "h": 130.0
+   },
+   "boca": {
+    "cx": 150.0,
+    "cy": 132.5,
+    "w": 62.5
+   },
+   "centro_do_rosto": {
+    "x": 151.2,
+    "y": 108.8
+   },
+   "ancora_corpo": "corpo_inteiro",
+   "escala_aplicada": 1.25,
+   "tags": [
+    "apresentacao",
+    "abertura",
+    "fechamento"
+   ],
+   "escala_para_cabeca_unificada": 1.9535
+  },
+  "joinha": {
+   "arquivo": "poses/joinha.png",
+   "w": 376,
+   "h": 568,
+   "rosto": {
+    "cx": 229.9,
+    "cy": 177.6,
+    "w": 211.0,
+    "h": 209.0
+   },
+   "boca": {
+    "cx": 229.9,
+    "cy": 215.2,
+    "w": 83.6
+   },
+   "centro_do_rosto": {
+    "x": 229.9,
+    "y": 177.6
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.0896,
+   "tags": [
+    "aprovacao",
+    "cta",
+    "positivo"
+   ]
+  },
+  "apontando_camera": {
+   "arquivo": "poses/apontando_camera.png",
+   "w": 364,
+   "h": 568,
+   "rosto": {
+    "cx": 196.4,
+    "cy": 179.7,
+    "w": 215.2,
+    "h": 204.8
+   },
+   "boca": {
+    "cx": 204.8,
+    "cy": 215.2,
+    "w": 87.8
+   },
+   "centro_do_rosto": {
+    "x": 196.4,
+    "y": 179.7
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.0896,
+   "tags": [
+    "apontar",
+    "cta",
+    "pergunta",
+    "voce"
+   ]
+  },
+  "bracos_cruzados_a": {
+   "arquivo": "poses/bracos_cruzados_a.png",
+   "w": 387,
+   "h": 604,
+   "rosto": {
+    "cx": 173.3,
+    "cy": 188.9,
+    "w": 211.1,
+    "h": 208.9
+   },
+   "boca": {
+    "cx": 182.2,
+    "cy": 217.8,
+    "w": 93.3
+   },
+   "centro_do_rosto": {
+    "x": 173.3,
+    "y": 188.9
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.2222,
+   "tags": [
+    "neutro",
+    "confiante",
+    "explicando"
+   ]
+  },
+  "tchau": {
+   "arquivo": "poses/tchau.png",
+   "w": 400,
+   "h": 611,
+   "rosto": {
+    "cx": 278.5,
+    "cy": 213.4,
+    "w": 211.1,
+    "h": 208.9
+   },
+   "boca": {
+    "cx": 283.0,
+    "cy": 251.6,
+    "w": 83.1
+   },
+   "centro_do_rosto": {
+    "x": 278.5,
+    "y": 213.4
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.246,
+   "tags": [
+    "saudacao",
+    "despedida",
+    "cta"
+   ]
+  },
+  "hang_loose": {
+   "arquivo": "poses/hang_loose.png",
+   "w": 354,
+   "h": 611,
+   "rosto": {
+    "cx": 195.2,
+    "cy": 199.8,
+    "w": 211.1,
+    "h": 208.9
+   },
+   "boca": {
+    "cx": 206.6,
+    "cy": 240.6,
+    "w": 102.2
+   },
+   "centro_do_rosto": {
+    "x": 195.2,
+    "y": 199.8
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.2703,
+   "tags": [
+    "descontraido",
+    "aprovacao",
+    "cta"
+   ]
+  },
+  "maos_abertas": {
+   "arquivo": "poses/maos_abertas.png",
+   "w": 518,
+   "h": 689,
+   "rosto": {
+    "cx": 259.0,
+    "cy": 218.8,
+    "w": 216.3,
+    "h": 203.7
+   },
+   "boca": {
+    "cx": 261.6,
+    "cy": 259.0,
+    "w": 83.0
+   },
+   "centro_do_rosto": {
+    "x": 259.0,
+    "y": 218.8
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.515,
+   "tags": [
+    "explicando",
+    "pergunta",
+    "acolhedor"
+   ]
+  },
+  "pensando": {
+   "arquivo": "poses/pensando.png",
+   "w": 364,
+   "h": 642,
+   "rosto": {
+    "cx": 177.3,
+    "cy": 193.7,
+    "w": 214.7,
+    "h": 205.3
+   },
+   "boca": {
+    "cx": 210.0,
+    "cy": 247.3,
+    "w": 70.0
+   },
+   "centro_do_rosto": {
+    "x": 177.3,
+    "y": 193.7
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.3333,
+   "tags": [
+    "pensando",
+    "pergunta",
+    "duvida"
+   ]
+  },
+  "apresentando": {
+   "arquivo": "poses/apresentando.png",
+   "w": 392,
+   "h": 647,
+   "rosto": {
+    "cx": 179.3,
+    "cy": 205.3,
+    "w": 207.6,
+    "h": 212.4
+   },
+   "boca": {
+    "cx": 193.5,
+    "cy": 252.5,
+    "w": 87.3
+   },
+   "centro_do_rosto": {
+    "x": 179.3,
+    "y": 205.3
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.3596,
+   "tags": [
+    "apresentar",
+    "explicando",
+    "apontar"
+   ]
+  },
+  "punhos_a": {
+   "arquivo": "poses/punhos_a.png",
+   "w": 451,
+   "h": 636,
+   "rosto": {
+    "cx": 194.7,
+    "cy": 204.1,
+    "w": 211.2,
+    "h": 208.8
+   },
+   "boca": {
+    "cx": 206.5,
+    "cy": 241.7,
+    "w": 86.8
+   },
+   "centro_do_rosto": {
+    "x": 194.7,
+    "y": 204.1
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.3464,
+   "tags": [
+    "animacao",
+    "empolgacao",
+    "vitoria"
+   ]
+  },
+  "bracos_cruzados_b": {
+   "arquivo": "poses/bracos_cruzados_b.png",
+   "w": 348,
+   "h": 683,
+   "rosto": {
+    "cx": 169.0,
+    "cy": 211.2,
+    "w": 208.8,
+    "h": 211.2
+   },
+   "boca": {
+    "cx": 191.4,
+    "cy": 248.5,
+    "w": 74.6
+   },
+   "centro_do_rosto": {
+    "x": 169.0,
+    "y": 211.2
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.4852,
+   "tags": [
+    "neutro",
+    "serio",
+    "explicando"
+   ]
+  },
+  "sentado": {
+   "arquivo": "poses/sentado.png",
+   "w": 496,
+   "h": 831,
+   "rosto": {
+    "cx": 277.0,
+    "cy": 200.9,
+    "w": 213.0,
+    "h": 207.0
+   },
+   "boca": {
+    "cx": 292.2,
+    "cy": 246.5,
+    "w": 82.2
+   },
+   "centro_do_rosto": {
+    "x": 277.0,
+    "y": 200.9
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 3.0435,
+   "tags": [
+    "relaxado",
+    "explicando",
+    "narracao"
+   ]
+  },
+  "laptop": {
+   "arquivo": "poses/laptop.png",
+   "w": 422,
+   "h": 605,
+   "rosto": {
+    "cx": 205.4,
+    "cy": 212.3,
+    "w": 210.0,
+    "h": 210.0
+   },
+   "boca": {
+    "cx": 221.5,
+    "cy": 258.5,
+    "w": 80.8
+   },
+   "centro_do_rosto": {
+    "x": 205.4,
+    "y": 212.3
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.3077,
+   "tags": [
+    "tecnologia",
+    "pesquisa",
+    "explicando"
+   ]
+  },
+  "celular_apontando": {
+   "arquivo": "poses/celular_apontando.png",
+   "w": 395,
+   "h": 613,
+   "rosto": {
+    "cx": 179.7,
+    "cy": 190.9,
+    "w": 204.4,
+    "h": 215.6
+   },
+   "boca": {
+    "cx": 184.2,
+    "cy": 233.6,
+    "w": 78.6
+   },
+   "centro_do_rosto": {
+    "x": 179.7,
+    "y": 190.9
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.246,
+   "tags": [
+    "tecnologia",
+    "apontar",
+    "dica"
+   ]
+  },
+  "ideia": {
+   "arquivo": "poses/ideia.png",
+   "w": 429,
+   "h": 616,
+   "rosto": {
+    "cx": 162.6,
+    "cy": 205.5,
+    "w": 207.7,
+    "h": 212.3
+   },
+   "boca": {
+    "cx": 194.2,
+    "cy": 248.4,
+    "w": 83.5
+   },
+   "centro_do_rosto": {
+    "x": 162.6,
+    "y": 205.5
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.2581,
+   "tags": [
+    "ideia",
+    "insight",
+    "explicando"
+   ]
+  },
+  "pare": {
+   "arquivo": "poses/pare.png",
+   "w": 326,
+   "h": 627,
+   "rosto": {
+    "cx": 146.9,
+    "cy": 202.0,
+    "w": 211.1,
+    "h": 208.9
+   },
+   "boca": {
+    "cx": 160.7,
+    "cy": 252.5,
+    "w": 80.3
+   },
+   "centro_do_rosto": {
+    "x": 146.9,
+    "y": 202.0
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.2951,
+   "tags": [
+    "alerta",
+    "perigo",
+    "pare"
+   ]
+  },
+  "encolhe_ombros": {
+   "arquivo": "poses/encolhe_ombros.png",
+   "w": 595,
+   "h": 777,
+   "rosto": {
+    "cx": 281.7,
+    "cy": 208.7,
+    "w": 219.1,
+    "h": 200.9
+   },
+   "boca": {
+    "cx": 292.2,
+    "cy": 247.8,
+    "w": 65.2
+   },
+   "centro_do_rosto": {
+    "x": 281.7,
+    "y": 208.7
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.6087,
+   "tags": [
+    "duvida",
+    "nao_sei",
+    "surpresa"
+   ]
+  },
+  "indicador_cima": {
+   "arquivo": "poses/indicador_cima.png",
+   "w": 531,
+   "h": 851,
+   "rosto": {
+    "cx": 208.6,
+    "cy": 217.1,
+    "w": 225.7,
+    "h": 194.3
+   },
+   "boca": {
+    "cx": 237.1,
+    "cy": 245.7,
+    "w": 71.4
+   },
+   "centro_do_rosto": {
+    "x": 208.6,
+    "y": 217.1
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.8571,
+   "tags": [
+    "pergunta",
+    "pensando",
+    "apontar",
+    "curiosidade"
+   ]
+  },
+  "continencia": {
+   "arquivo": "poses/continencia.png",
+   "w": 452,
+   "h": 736,
+   "rosto": {
+    "cx": 269.3,
+    "cy": 214.9,
+    "w": 219.9,
+    "h": 200.1
+   },
+   "boca": {
+    "cx": 259.4,
+    "cy": 242.1,
+    "w": 98.8
+   },
+   "centro_do_rosto": {
+    "x": 269.3,
+    "y": 214.9
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.4706,
+   "tags": [
+    "respeito",
+    "observar",
+    "aprovacao"
+   ]
+  },
+  "caneca": {
+   "arquivo": "poses/caneca.png",
+   "w": 403,
+   "h": 715,
+   "rosto": {
+    "cx": 168.0,
+    "cy": 201.6,
+    "w": 213.6,
+    "h": 206.4
+   },
+   "boca": {
+    "cx": 165.6,
+    "cy": 240.0,
+    "w": 74.4
+   },
+   "centro_do_rosto": {
+    "x": 168.0,
+    "y": 201.6
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.4,
+   "tags": [
+    "relaxado",
+    "pausa",
+    "explicando"
+   ]
+  },
+  "punhos_b": {
+   "arquivo": "poses/punhos_b.png",
+   "w": 415,
+   "h": 711,
+   "rosto": {
+    "cx": 183.8,
+    "cy": 198.1,
+    "w": 207.6,
+    "h": 212.4
+   },
+   "boca": {
+    "cx": 190.9,
+    "cy": 243.4,
+    "w": 83.5
+   },
+   "centro_do_rosto": {
+    "x": 183.8,
+    "y": 198.1
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.3864,
+   "tags": [
+    "celebracao",
+    "empolgacao",
+    "surpresa"
+   ]
+  },
+  "oculos_escuros": {
+   "arquivo": "poses/oculos_escuros.png",
+   "w": 389,
+   "h": 707,
+   "rosto": {
+    "cx": 163.7,
+    "cy": 189.8,
+    "w": 204.1,
+    "h": 215.9
+   },
+   "boca": {
+    "cx": 192.2,
+    "cy": 232.5,
+    "w": 87.8
+   },
+   "centro_do_rosto": {
+    "x": 163.7,
+    "y": 189.8
+   },
+   "ancora_corpo": "busto",
+   "escala_aplicada": 2.3729,
+   "tags": [
+    "confiante",
+    "calor",
+    "estilo"
+   ]
+  }
+ },
+ "efeitos": {
+  "faiscas_joinha": {
+   "arquivo": "efeitos/faiscas_joinha.png",
+   "w": 84,
+   "h": 79,
+   "pose": "joinha",
+   "pos_no_png_da_pose": {
+    "x": 15,
+    "y": 159
+   },
+   "offset_do_centro_do_rosto": {
+    "dx": -173,
+    "dy": 21
+   }
+  },
+  "faiscas_hang_loose": {
+   "arquivo": "efeitos/faiscas_hang_loose.png",
+   "w": 66,
+   "h": 79,
+   "pose": "hang_loose",
+   "pos_no_png_da_pose": {
+    "x": 23,
+    "y": 209
+   },
+   "offset_do_centro_do_rosto": {
+    "dx": -140,
+    "dy": 49
+   }
+  },
+  "lampada": {
+   "arquivo": "efeitos/lampada.png",
+   "w": 135,
+   "h": 174,
+   "pose": "ideia",
+   "pos_no_png_da_pose": {
+    "x": 294,
+    "y": 11
+   },
+   "offset_do_centro_do_rosto": {
+    "dx": 198,
+    "dy": -107
+   }
+  },
+  "faiscas_punhos_b_esq": {
+   "arquivo": "efeitos/faiscas_punhos_b_esq.png",
+   "w": 19,
+   "h": 93,
+   "pose": "punhos_b",
+   "pos_no_png_da_pose": {
+    "x": 17,
+    "y": 100
+   },
+   "offset_do_centro_do_rosto": {
+    "dx": -158,
+    "dy": -51
+   }
+  },
+  "faiscas_punhos_b_dir": {
+   "arquivo": "efeitos/faiscas_punhos_b_dir.png",
+   "w": 86,
+   "h": 153,
+   "pose": "punhos_b",
+   "pos_no_png_da_pose": {
+    "x": 303,
+    "y": 48
+   },
+   "offset_do_centro_do_rosto": {
+    "dx": 162,
+    "dy": -74
+   }
+  },
+  "faiscas_oculos_escuros": {
+   "arquivo": "efeitos/faiscas_oculos_escuros.png",
+   "w": 66,
+   "h": 128,
+   "pose": "oculos_escuros",
+   "pos_no_png_da_pose": {
+    "x": 289,
+    "y": 135
+   },
+   "offset_do_centro_do_rosto": {
+    "dx": 159,
+    "dy": 9
+   }
+  }
+ },
+ "normalizacao": {
+  "tamanho_cabeca_px": 210.0,
+  "medida": "(rosto.w+rosto.h)/2 em orelha-a-orelha x linha-do-cabelo-ao-queixo",
+  "corpo_inteiro_fator": 1.25
+ },
+ "boca": {
+  "niveis": {
+   "aberta_1": {
+    "arquivo": "boca/aberta_1.png",
+    "w": 224,
+    "h": 46,
+    "ancora": {
+     "x": 112,
+     "y": 14
+    },
+    "abertura_rel": 0.14
+   },
+   "aberta_2": {
+    "arquivo": "boca/aberta_2.png",
+    "w": 224,
+    "h": 78,
+    "ancora": {
+     "x": 112,
+     "y": 14
+    },
+    "abertura_rel": 0.3
+   },
+   "aberta_3": {
+    "arquivo": "boca/aberta_3.png",
+    "w": 224,
+    "h": 110,
+    "ancora": {
+     "x": 112,
+     "y": 14
+    },
+    "abertura_rel": 0.46
+   }
+  },
+  "largura_ref": 200,
+  "fator_cobertura": 1.2,
+  "regra": "escala = pose.boca.w*fator_cobertura/largura_ref; posicionar a ancora (meio da borda superior da boca) em (pose.boca.cx, pose.boca.cy - 0.04*pose.boca.w); o PNG e opaco e cobre a boca original"
+ },
+ "nomes_canonicos": [
+  "corpo_inteiro",
+  "joinha",
+  "apontando_camera",
+  "bracos_cruzados_a",
+  "tchau",
+  "hang_loose",
+  "maos_abertas",
+  "pensando",
+  "apresentando",
+  "punhos_a",
+  "bracos_cruzados_b",
+  "sentado",
+  "laptop",
+  "celular_apontando",
+  "ideia",
+  "pare",
+  "encolhe_ombros",
+  "indicador_cima",
+  "continencia",
+  "caneca",
+  "punhos_b",
+  "oculos_escuros"
+ ]
+}
