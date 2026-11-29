@@ -1,0 +1,1071 @@
+{
+ "duracao": 57.2,
+ "fps": 30,
+ "cenas": [
+  {
+   "id": "hook",
+   "t0": 0,
+   "t1": 4.182,
+   "mes": 0,
+   "camera": {
+    "de": {
+     "pos": [
+      46,
+      30,
+      56
+     ],
+     "olhar": [
+      0,
+      12,
+      -3
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      34,
+      22,
+      44
+     ],
+     "olhar": [
+      0,
+      13,
+      -3
+     ],
+     "fov": 50
+    }
+   },
+   "luz": {
+    "ceu": "#b9d3e6",
+    "hemi": 1.0,
+    "sol": 1.4,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0.15,
+    "agua_m": 0,
+    "relampago": false
+   },
+   "hud": {
+    "pilula": "26 METROS EM UM ANO",
+    "medidores": true
+   }
+  },
+  {
+   "id": "pedido",
+   "t0": 4.182,
+   "t1": 10.599,
+   "mes": 0,
+   "camera": {
+    "de": {
+     "pos": [
+      34,
+      10,
+      44
+     ],
+     "olhar": [
+      0,
+      14,
+      0
+     ],
+     "fov": 48
+    },
+    "para": {
+     "pos": [
+      28,
+      9,
+      38
+     ],
+     "olhar": [
+      0,
+      12,
+      0
+     ],
+     "fov": 48
+    }
+   },
+   "luz": {
+    "ceu": "#8fa3b5",
+    "hemi": 0.9,
+    "sol": 0.9,
+    "neblina": [
+     60,
+     135
+    ]
+   },
+   "clima": {
+    "chuva": 0.45,
+    "agua_m": 0,
+    "relampago": false
+   },
+   "hud": {
+    "pilula": "VOCÊS PEDIRAM",
+    "medidores": true
+   }
+  },
+  {
+   "id": "mes1",
+   "t0": 10.599,
+   "t1": 16.643,
+   "mes": 1,
+   "camera": {
+    "de": {
+     "pos": [
+      32,
+      14,
+      42
+     ],
+     "olhar": [
+      0,
+      2,
+      -2
+     ],
+     "fov": 46
+    },
+    "para": {
+     "pos": [
+      26,
+      11,
+      35
+     ],
+     "olhar": [
+      -1,
+      2.5,
+      -1
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "ceu": "#8199ad",
+    "hemi": 0.85,
+    "sol": 0.6,
+    "neblina": [
+     55,
+     125
+    ]
+   },
+   "clima": {
+    "chuva": 0.8,
+    "agua_m": 0.4,
+    "relampago": false
+   },
+   "hud": {
+    "pilula": "MÊS 1/12",
+    "medidores": true
+   }
+  },
+  {
+   "id": "mes3",
+   "t0": 16.643,
+   "t1": 23.399,
+   "mes": 3,
+   "camera": {
+    "de": {
+     "pos": [
+      -128,
+      12,
+      26
+     ],
+     "olhar": [
+      -150,
+      5,
+      0
+     ],
+     "fov": 46
+    },
+    "para": {
+     "pos": [
+      -133,
+      10,
+      21
+     ],
+     "olhar": [
+      -150,
+      5,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "ceu": "#5f6f80",
+    "hemi": 0.7,
+    "sol": 0.35,
+    "neblina": [
+     45,
+     110
+    ]
+   },
+   "clima": {
+    "chuva": 0.9,
+    "agua_m": 0.8,
+    "relampago": true
+   },
+   "hud": {
+    "pilula": "MÊS 3/12",
+    "medidores": true
+   }
+  },
+  {
+   "id": "mes6",
+   "t0": 23.399,
+   "t1": 30.948,
+   "mes": 6,
+   "camera": {
+    "de": {
+     "pos": [
+      172,
+      12,
+      24
+     ],
+     "olhar": [
+      150,
+      2,
+      0
+     ],
+     "fov": 48
+    },
+    "para": {
+     "pos": [
+      167,
+      10,
+      19
+     ],
+     "olhar": [
+      150,
+      2,
+      0
+     ],
+     "fov": 48
+    }
+   },
+   "luz": {
+    "ceu": "#7d8b97",
+    "hemi": 0.8,
+    "sol": 0.45,
+    "neblina": [
+     50,
+     120
+    ]
+   },
+   "clima": {
+    "chuva": 0.75,
+    "agua_m": 2.0,
+    "relampago": false
+   },
+   "hud": {
+    "pilula": "MÊS 6/12",
+    "medidores": true
+   }
+  },
+  {
+   "id": "mes12",
+   "t0": 30.948,
+   "t1": 37.384,
+   "mes": 12,
+   "camera": {
+    "de": {
+     "pos": [
+      0,
+      14,
+      230
+     ],
+     "olhar": [
+      0,
+      12,
+      170
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      0,
+      13,
+      220
+     ],
+     "olhar": [
+      0,
+      12,
+      170
+     ],
+     "fov": 50
+    }
+   },
+   "luz": {
+    "ceu": "#2b3342",
+    "hemi": 0.55,
+    "sol": 0.2,
+    "neblina": [
+     35,
+     95
+    ]
+   },
+   "clima": {
+    "chuva": 1.0,
+    "agua_m": 4.0,
+    "relampago": true
+   },
+   "hud": {
+    "pilula": "MÊS 12/12",
+    "medidores": true
+   }
+  },
+  {
+   "id": "realidade_a",
+   "t0": 37.384,
+   "t1": 43.282,
+   "mes": 12,
+   "camera": {
+    "de": {
+     "pos": [
+      0,
+      2,
+      -106
+     ],
+     "olhar": [
+      0,
+      0,
+      -170
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      0,
+      1,
+      -115
+     ],
+     "olhar": [
+      0,
+      0,
+      -170
+     ],
+     "fov": 50
+    }
+   },
+   "luz": {
+    "ceu": "#070b1e",
+    "hemi": 1.6,
+    "sol": 3.0,
+    "neblina": [
+     900,
+     1000
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "agua_m": 0,
+    "relampago": false
+   },
+   "hud": {
+    "pilula": "NA PRÁTICA",
+    "medidores": true
+   }
+  },
+  {
+   "id": "realidade_b",
+   "t0": 43.282,
+   "t1": 50.351,
+   "mes": 12,
+   "camera": {
+    "de": {
+     "pos": [
+      60,
+      8,
+      214
+     ],
+     "olhar": [
+      60,
+      5,
+      170
+     ],
+     "fov": 48
+    },
+    "para": {
+     "pos": [
+      60,
+      7,
+      208
+     ],
+     "olhar": [
+      60,
+      5,
+      170
+     ],
+     "fov": 48
+    }
+   },
+   "luz": {
+    "ceu": "#dfe6ee",
+    "hemi": 1.3,
+    "sol": 1.5,
+    "neblina": [
+     200,
+     400
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "agua_m": 0,
+    "relampago": false
+   },
+   "hud": {
+    "pilula": "NA PRÁTICA",
+    "medidores": true
+   }
+  },
+  {
+   "id": "gatilho",
+   "t0": 50.351,
+   "t1": 57.2,
+   "mes": 12,
+   "camera": {
+    "de": {
+     "pos": [
+      28,
+      10,
+      32
+     ],
+     "olhar": [
+      6,
+      3,
+      2
+     ],
+     "fov": 48
+    },
+    "para": {
+     "pos": [
+      23,
+      9,
+      27
+     ],
+     "olhar": [
+      7,
+      3.4,
+      2
+     ],
+     "fov": 48
+    }
+   },
+   "luz": {
+    "ceu": "#9fd8ff",
+    "hemi": 1.15,
+    "sol": 2.4,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "agua_m": 0,
+    "relampago": false
+   },
+   "hud": {
+    "pilula": "PRÓXIMO VÍDEO",
+    "medidores": true
+   }
+  }
+ ],
+ "cues": [
+  {
+   "t": 0.1,
+   "tipo": "sfx",
+   "nome": "trovao"
+  },
+  {
+   "t": 0.66,
+   "tipo": "numero_grande",
+   "texto": "26 m",
+   "dur": 2.4
+  },
+  {
+   "t": 0.66,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 3.1,
+   "tipo": "adesivo",
+   "emoji": "📍",
+   "texto": "Cherrapunji, Índia",
+   "cor": "white",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.0
+  },
+  {
+   "t": 4.2,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 4.432,
+   "tipo": "sfx",
+   "nome": "gota"
+  },
+  {
+   "t": 5.142,
+   "tipo": "adesivo",
+   "emoji": "🌧️",
+   "texto": "Chuva sem parar",
+   "cor": "blue",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.8
+  },
+  {
+   "t": 5.142,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 8.782,
+   "tipo": "adesivo",
+   "emoji": "🏆",
+   "texto": "Ritmo recorde",
+   "cor": "yellow",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.6
+  },
+  {
+   "t": 8.782,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 10.5,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 11.869,
+   "tipo": "sfx",
+   "nome": "gota"
+  },
+  {
+   "t": 12.209,
+   "tipo": "numero_grande",
+   "texto": "+2 m",
+   "dur": 2.0
+  },
+  {
+   "t": 12.209,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 15.709,
+   "tipo": "adesivo",
+   "emoji": "🌊",
+   "texto": "Rios enchem",
+   "cor": "blue",
+   "x": 780,
+   "y": 1500,
+   "dur": 0.8
+  },
+  {
+   "t": 15.709,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 16.55,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 18.263,
+   "tipo": "adesivo",
+   "emoji": "🪨",
+   "texto": "Solo saturado",
+   "cor": "white",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.6
+  },
+  {
+   "t": 20.9,
+   "tipo": "relampago"
+  },
+  {
+   "t": 20.9,
+   "tipo": "sfx",
+   "nome": "trovao"
+  },
+  {
+   "t": 20.963,
+   "tipo": "adesivo",
+   "emoji": "⛰️",
+   "texto": "Deslizamento",
+   "cor": "red",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.05
+  },
+  {
+   "t": 22.103,
+   "tipo": "adesivo",
+   "emoji": "🛣️",
+   "texto": "Estrada afunda",
+   "cor": "red",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.2
+  },
+  {
+   "t": 22.103,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 23.3,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 26.409,
+   "tipo": "adesivo",
+   "emoji": "🌾",
+   "texto": "Metade da safra",
+   "cor": "red",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.6
+  },
+  {
+   "t": 26.409,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 28.329,
+   "tipo": "adesivo",
+   "emoji": "💧",
+   "texto": "Água suja",
+   "cor": "blue",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.4
+  },
+  {
+   "t": 29.849,
+   "tipo": "adesivo",
+   "emoji": "🦠",
+   "texto": "Risco de doenças",
+   "cor": "red",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.0
+  },
+  {
+   "t": 29.849,
+   "tipo": "sfx",
+   "nome": "sino"
+  },
+  {
+   "t": 30.9,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 31.3,
+   "tipo": "relampago"
+  },
+  {
+   "t": 31.3,
+   "tipo": "sfx",
+   "nome": "trovao"
+  },
+  {
+   "t": 32.298,
+   "tipo": "numero_grande",
+   "texto": "26 m",
+   "dur": 1.8
+  },
+  {
+   "t": 32.298,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 34.278,
+   "tipo": "numero_grande",
+   "texto": "26x",
+   "dur": 2.6
+  },
+  {
+   "t": 34.278,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 35.2,
+   "tipo": "relampago"
+  },
+  {
+   "t": 35.778,
+   "tipo": "adesivo",
+   "emoji": "🌍",
+   "texto": "Chuva média do planeta",
+   "cor": "green",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.3
+  },
+  {
+   "t": 37.3,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 39.264,
+   "tipo": "adesivo",
+   "emoji": "🚫",
+   "texto": "Impossível",
+   "cor": "red",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.0
+  },
+  {
+   "t": 39.264,
+   "tipo": "sfx",
+   "nome": "sino"
+  },
+  {
+   "t": 40.844,
+   "tipo": "numero_grande",
+   "texto": "27x",
+   "dur": 2.4
+  },
+  {
+   "t": 40.844,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 43.2,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 44.522,
+   "tipo": "numero_grande",
+   "texto": "9 dias",
+   "dur": 1.8
+  },
+  {
+   "t": 44.522,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 46.502,
+   "tipo": "adesivo",
+   "emoji": "♨️",
+   "texto": "Evaporar tudo",
+   "cor": "yellow",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.4
+  },
+  {
+   "t": 48.382,
+   "tipo": "numero_grande",
+   "texto": "5x",
+   "dur": 1.9
+  },
+  {
+   "t": 48.382,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 49.582,
+   "tipo": "adesivo",
+   "emoji": "☀️",
+   "texto": "Luz do Sol",
+   "cor": "yellow",
+   "x": 780,
+   "y": 1500,
+   "dur": 0.7
+  },
+  {
+   "t": 50.3,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 50.601,
+   "tipo": "adesivo",
+   "emoji": "❓",
+   "texto": "E se agora?",
+   "cor": "white",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.2
+  },
+  {
+   "t": 50.601,
+   "tipo": "sfx",
+   "nome": "sino"
+  },
+  {
+   "t": 52.521,
+   "tipo": "adesivo",
+   "emoji": "☀️",
+   "texto": "Muito calor?",
+   "cor": "yellow",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.7
+  },
+  {
+   "t": 54.561,
+   "tipo": "adesivo",
+   "emoji": "🏜️",
+   "texto": "Parar de chover?",
+   "cor": "white",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.2
+  },
+  {
+   "t": 55.881,
+   "tipo": "adesivo",
+   "emoji": "💬",
+   "texto": "Comenta aqui",
+   "cor": "green",
+   "x": 780,
+   "y": 1500,
+   "dur": 1.3
+  },
+  {
+   "t": 55.881,
+   "tipo": "sfx",
+   "nome": "pop"
+  }
+ ],
+ "gestos": [
+  {
+   "t0": 0,
+   "t1": 1.3,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 1.3,
+   "t1": 2.96,
+   "pose": "pare"
+  },
+  {
+   "t0": 2.96,
+   "t1": 4.18,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 4.18,
+   "t1": 6.5,
+   "pose": "joinha"
+  },
+  {
+   "t0": 6.5,
+   "t1": 8.0,
+   "pose": "punhos_a"
+  },
+  {
+   "t0": 8.0,
+   "t1": 9.4,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 9.4,
+   "t1": 10.6,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 10.6,
+   "t1": 12.6,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 12.6,
+   "t1": 14.2,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 14.2,
+   "t1": 15.7,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 15.7,
+   "t1": 16.64,
+   "pose": "pare"
+  },
+  {
+   "t0": 16.64,
+   "t1": 18.9,
+   "pose": "pensando"
+  },
+  {
+   "t0": 18.9,
+   "t1": 20.9,
+   "pose": "encolhe_ombros"
+  },
+  {
+   "t0": 20.9,
+   "t1": 22.1,
+   "pose": "pare"
+  },
+  {
+   "t0": 22.1,
+   "t1": 23.4,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 23.4,
+   "t1": 25.7,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 25.7,
+   "t1": 27.8,
+   "pose": "encolhe_ombros"
+  },
+  {
+   "t0": 27.8,
+   "t1": 29.8,
+   "pose": "pensando"
+  },
+  {
+   "t0": 29.8,
+   "t1": 30.95,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 30.95,
+   "t1": 32.3,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 32.3,
+   "t1": 34.2,
+   "pose": "punhos_a"
+  },
+  {
+   "t0": 34.2,
+   "t1": 36.2,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 36.2,
+   "t1": 37.38,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 37.38,
+   "t1": 39.2,
+   "pose": "bracos_cruzados_b"
+  },
+  {
+   "t0": 39.2,
+   "t1": 40.4,
+   "pose": "pare"
+  },
+  {
+   "t0": 40.4,
+   "t1": 42.5,
+   "pose": "encolhe_ombros"
+  },
+  {
+   "t0": 42.5,
+   "t1": 43.28,
+   "pose": "pensando"
+  },
+  {
+   "t0": 43.28,
+   "t1": 45.5,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 45.5,
+   "t1": 47.5,
+   "pose": "pensando"
+  },
+  {
+   "t0": 47.5,
+   "t1": 49.9,
+   "pose": "ideia"
+  },
+  {
+   "t0": 49.9,
+   "t1": 50.35,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 50.35,
+   "t1": 51.9,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 51.9,
+   "t1": 54.0,
+   "pose": "joinha"
+  },
+  {
+   "t0": 54.0,
+   "t1": 55.0,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 55.0,
+   "t1": 55.8,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 55.8,
+   "t1": 57.2,
+   "pose": "tchau"
+  }
+ ],
+ "transicoes": [
+  {
+   "t": 4.182,
+   "tipo": "flash"
+  },
+  {
+   "t": 10.599,
+   "tipo": "flash"
+  },
+  {
+   "t": 16.643,
+   "tipo": "flash"
+  },
+  {
+   "t": 23.399,
+   "tipo": "flash"
+  },
+  {
+   "t": 30.948,
+   "tipo": "flash"
+  },
+  {
+   "t": 37.384,
+   "tipo": "flash"
+  },
+  {
+   "t": 43.282,
+   "tipo": "flash"
+  },
+  {
+   "t": 50.351,
+   "tipo": "flash"
+  }
+ ]
+}

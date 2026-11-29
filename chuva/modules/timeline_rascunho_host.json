@@ -1,0 +1,4 @@
+{"duracao":30,"fps":30,
+ "cenas":[{"id":"hook","t0":0,"t1":10,"figurino":"capa_amarela"},{"id":"pedido","t0":10,"t1":20,"figurino":"guarda_chuva"},{"id":"mes1","t0":20,"t1":30}],
+ "cues":[{"t":0.66,"tipo":"numero_grande","texto":"26 m","dur":2.4},{"t":15.6,"tipo":"sfx","nome":"trovao"}],
+ "gestos":[{"t0":0,"t1":2.4,"pose":"apontando_camera"},{"t0":8,"t1":13,"pose":"maos_abertas"}]}

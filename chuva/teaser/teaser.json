@@ -1,0 +1,29 @@
+{
+ "duracao_s": 19.7,
+ "capa_texto": "26 METROS DE CHUVA?",
+ "trechos": [
+  [
+   0.0,
+   4.1
+  ],
+  [
+   31.1,
+   37.2
+  ],
+  [
+   43.45,
+   50.3
+  ],
+  [
+   54.25,
+   56.9
+  ]
+ ],
+ "estrutura": [
+  "gancho (26 m em um ano)",
+  "fato 1: 26x a chuva média do planeta",
+  "fato 2: ar guarda 9 dias / 5x a luz do Sol",
+  "convite: Comenta aqui!"
+ ],
+ "fonte": "chuva/timeline.json (tempos do vídeo final)"
+}

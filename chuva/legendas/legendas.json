@@ -1,0 +1,1293 @@
+{
+ "estilo": {
+  "fonte": "Inter Black 84px",
+  "faixa_y": [
+   1118,
+   1268
+  ],
+  "amarelo": "#FFE500",
+  "azul": "#7fd6ff",
+  "contorno_px": 14,
+  "pop_s": 0.18
+ },
+ "estatisticas": {
+  "grupos": 53,
+  "tokens": 131,
+  "palavras_por_s_max": 5,
+  "janela_t": 31.198,
+  "maior_largura_px": 920.3,
+  "pior_grupo": "Vocês pediram chuva",
+  "esq_min": 79.5,
+  "dir_max": 1000.8,
+  "sobreposicoes": 0,
+  "aparece_antes_40ms": 0,
+  "some_antes_do_fim": 0,
+  "max_chars": 19,
+  "max_palavras": 3
+ },
+ "grupos": [
+  {
+   "id": 0,
+   "texto": "Já choveu 26",
+   "exibir_t0": 0.05,
+   "exibir_t1": 1.34,
+   "largura_px": 577.2,
+   "palavras": [
+    {
+     "w": "Já",
+     "t0": 0.07,
+     "t1": 0.24,
+     "chave": false
+    },
+    {
+     "w": "choveu",
+     "t0": 0.24,
+     "t1": 0.66,
+     "chave": false
+    },
+    {
+     "w": "26",
+     "t0": 0.66,
+     "t1": 1.34,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "texto": "metros em",
+   "exibir_t0": 1.34,
+   "exibir_t1": 2.32,
+   "largura_px": 461,
+   "palavras": [
+    {
+     "w": "metros",
+     "t0": 1.34,
+     "t1": 1.96,
+     "chave": true
+    },
+    {
+     "w": "em",
+     "t0": 1.96,
+     "t1": 2.32,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "texto": "um ano",
+   "exibir_t0": 2.32,
+   "exibir_t1": 3.08,
+   "largura_px": 324.5,
+   "palavras": [
+    {
+     "w": "um",
+     "t0": 2.32,
+     "t1": 2.58,
+     "chave": false
+    },
+    {
+     "w": "ano",
+     "t0": 2.58,
+     "t1": 2.88,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "texto": "Num lugar só",
+   "exibir_t0": 3.08,
+   "exibir_t1": 4.31,
+   "largura_px": 573.4,
+   "palavras": [
+    {
+     "w": "Num",
+     "t0": 3.1,
+     "t1": 3.42,
+     "chave": false
+    },
+    {
+     "w": "lugar",
+     "t0": 3.42,
+     "t1": 3.72,
+     "chave": false
+    },
+    {
+     "w": "só",
+     "t0": 3.72,
+     "t1": 4.06,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "texto": "Vocês pediram chuva",
+   "exibir_t0": 4.412,
+   "exibir_t1": 5.742,
+   "largura_px": 920.3,
+   "palavras": [
+    {
+     "w": "Vocês",
+     "t0": 4.432,
+     "t1": 4.662,
+     "chave": false
+    },
+    {
+     "w": "pediram",
+     "t0": 4.662,
+     "t1": 5.142,
+     "chave": false
+    },
+    {
+     "w": "chuva",
+     "t0": 5.142,
+     "t1": 5.742,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "texto": "sem parar",
+   "exibir_t0": 5.742,
+   "exibir_t1": 6.772,
+   "largura_px": 436.4,
+   "palavras": [
+    {
+     "w": "sem",
+     "t0": 5.742,
+     "t1": 6.102,
+     "chave": false
+    },
+    {
+     "w": "parar",
+     "t0": 6.102,
+     "t1": 6.522,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "texto": "Então vamos",
+   "exibir_t0": 6.902,
+   "exibir_t1": 7.812,
+   "largura_px": 554.8,
+   "palavras": [
+    {
+     "w": "Então",
+     "t0": 6.922,
+     "t1": 7.222,
+     "chave": false
+    },
+    {
+     "w": "vamos",
+     "t0": 7.342,
+     "t1": 7.562,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "texto": "nesse ritmo recorde",
+   "exibir_t0": 8.022,
+   "exibir_t1": 9.642,
+   "largura_px": 854.8,
+   "palavras": [
+    {
+     "w": "nesse",
+     "t0": 8.042,
+     "t1": 8.422,
+     "chave": false
+    },
+    {
+     "w": "ritmo",
+     "t0": 8.422,
+     "t1": 8.782,
+     "chave": false
+    },
+    {
+     "w": "recorde",
+     "t0": 8.782,
+     "t1": 9.642,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "texto": "numa região",
+   "exibir_t0": 9.642,
+   "exibir_t1": 10.652,
+   "largura_px": 534,
+   "palavras": [
+    {
+     "w": "numa",
+     "t0": 9.642,
+     "t1": 9.942,
+     "chave": false
+    },
+    {
+     "w": "região",
+     "t0": 9.942,
+     "t1": 10.402,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "texto": "No primeiro mês",
+   "exibir_t0": 10.829,
+   "exibir_t1": 11.849,
+   "largura_px": 703.2,
+   "palavras": [
+    {
+     "w": "No",
+     "t0": 10.849,
+     "t1": 10.949,
+     "chave": false
+    },
+    {
+     "w": "primeiro",
+     "t0": 10.949,
+     "t1": 11.249,
+     "chave": false
+    },
+    {
+     "w": "mês",
+     "t0": 11.249,
+     "t1": 11.629,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "texto": "caem mais de",
+   "exibir_t0": 11.849,
+   "exibir_t1": 12.649,
+   "largura_px": 593.4,
+   "palavras": [
+    {
+     "w": "caem",
+     "t0": 11.869,
+     "t1": 12.209,
+     "chave": false
+    },
+    {
+     "w": "mais",
+     "t0": 12.209,
+     "t1": 12.429,
+     "chave": false
+    },
+    {
+     "w": "de",
+     "t0": 12.429,
+     "t1": 12.649,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "texto": "2 metros",
+   "exibir_t0": 12.649,
+   "exibir_t1": 13.819,
+   "largura_px": 386.1,
+   "palavras": [
+    {
+     "w": "2",
+     "t0": 12.649,
+     "t1": 13.089,
+     "chave": true
+    },
+    {
+     "w": "metros",
+     "t0": 13.089,
+     "t1": 13.569,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "texto": "O solo encharca",
+   "exibir_t0": 14.189,
+   "exibir_t1": 15.269,
+   "largura_px": 691,
+   "palavras": [
+    {
+     "w": "O",
+     "t0": 14.209,
+     "t1": 14.269,
+     "chave": false
+    },
+    {
+     "w": "solo",
+     "t0": 14.269,
+     "t1": 14.549,
+     "chave": false
+    },
+    {
+     "w": "encharca",
+     "t0": 14.549,
+     "t1": 15.269,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "texto": "e os",
+   "exibir_t0": 15.269,
+   "exibir_t1": 15.709,
+   "largura_px": 188.3,
+   "palavras": [
+    {
+     "w": "e",
+     "t0": 15.269,
+     "t1": 15.569,
+     "chave": false
+    },
+    {
+     "w": "os",
+     "t0": 15.569,
+     "t1": 15.709,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "texto": "rios enchem",
+   "exibir_t0": 15.709,
+   "exibir_t1": 16.739,
+   "largura_px": 533.3,
+   "palavras": [
+    {
+     "w": "rios",
+     "t0": 15.709,
+     "t1": 16.029,
+     "chave": false
+    },
+    {
+     "w": "enchem",
+     "t0": 16.029,
+     "t1": 16.489,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "texto": "No terceiro",
+   "exibir_t0": 16.873,
+   "exibir_t1": 17.863,
+   "largura_px": 476.5,
+   "palavras": [
+    {
+     "w": "No",
+     "t0": 16.893,
+     "t1": 16.983,
+     "chave": false
+    },
+    {
+     "w": "terceiro",
+     "t0": 16.983,
+     "t1": 17.623,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "texto": "o solo saturado",
+   "exibir_t0": 17.863,
+   "exibir_t1": 18.923,
+   "largura_px": 660.8,
+   "palavras": [
+    {
+     "w": "o",
+     "t0": 17.883,
+     "t1": 17.963,
+     "chave": false
+    },
+    {
+     "w": "solo",
+     "t0": 17.963,
+     "t1": 18.263,
+     "chave": false
+    },
+    {
+     "w": "saturado",
+     "t0": 18.263,
+     "t1": 18.923,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "texto": "perde força",
+   "exibir_t0": 18.923,
+   "exibir_t1": 20.033,
+   "largura_px": 495.1,
+   "palavras": [
+    {
+     "w": "perde",
+     "t0": 18.923,
+     "t1": 19.263,
+     "chave": false
+    },
+    {
+     "w": "força",
+     "t0": 19.263,
+     "t1": 19.783,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "texto": "as encostas",
+   "exibir_t0": 20.263,
+   "exibir_t1": 20.963,
+   "largura_px": 520.4,
+   "palavras": [
+    {
+     "w": "as",
+     "t0": 20.283,
+     "t1": 20.403,
+     "chave": false
+    },
+    {
+     "w": "encostas",
+     "t0": 20.403,
+     "t1": 20.963,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "texto": "deslizam e as",
+   "exibir_t0": 20.963,
+   "exibir_t1": 22.103,
+   "largura_px": 586,
+   "palavras": [
+    {
+     "w": "deslizam",
+     "t0": 20.963,
+     "t1": 21.643,
+     "chave": false
+    },
+    {
+     "w": "e",
+     "t0": 21.643,
+     "t1": 22.003,
+     "chave": false
+    },
+    {
+     "w": "as",
+     "t0": 22.003,
+     "t1": 22.103,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "texto": "estradas afundam",
+   "exibir_t0": 22.103,
+   "exibir_t1": 23.553,
+   "largura_px": 774.6,
+   "palavras": [
+    {
+     "w": "estradas",
+     "t0": 22.103,
+     "t1": 22.603,
+     "chave": false
+    },
+    {
+     "w": "afundam",
+     "t0": 22.603,
+     "t1": 23.303,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "texto": "No sexto",
+   "exibir_t0": 23.629,
+   "exibir_t1": 24.569,
+   "largura_px": 385,
+   "palavras": [
+    {
+     "w": "No",
+     "t0": 23.649,
+     "t1": 23.749,
+     "chave": false
+    },
+    {
+     "w": "sexto",
+     "t0": 23.749,
+     "t1": 24.389,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "texto": "lavouras alagadas",
+   "exibir_t0": 24.569,
+   "exibir_t1": 25.709,
+   "largura_px": 772.6,
+   "palavras": [
+    {
+     "w": "lavouras",
+     "t0": 24.589,
+     "t1": 25.109,
+     "chave": false
+    },
+    {
+     "w": "alagadas",
+     "t0": 25.109,
+     "t1": 25.709,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "texto": "perdem até metade",
+   "exibir_t0": 25.709,
+   "exibir_t1": 27.069,
+   "largura_px": 824.8,
+   "palavras": [
+    {
+     "w": "perdem",
+     "t0": 25.709,
+     "t1": 26.169,
+     "chave": false
+    },
+    {
+     "w": "até",
+     "t0": 26.169,
+     "t1": 26.409,
+     "chave": false
+    },
+    {
+     "w": "metade",
+     "t0": 26.409,
+     "t1": 27.069,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "texto": "da safra",
+   "exibir_t0": 27.069,
+   "exibir_t1": 27.769,
+   "largura_px": 356,
+   "palavras": [
+    {
+     "w": "da",
+     "t0": 27.069,
+     "t1": 27.229,
+     "chave": false
+    },
+    {
+     "w": "safra",
+     "t0": 27.229,
+     "t1": 27.769,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "texto": "e a água",
+   "exibir_t0": 27.769,
+   "exibir_t1": 28.549,
+   "largura_px": 367,
+   "palavras": [
+    {
+     "w": "e",
+     "t0": 27.769,
+     "t1": 28.229,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "t0": 28.229,
+     "t1": 28.329,
+     "chave": false
+    },
+    {
+     "w": "água",
+     "t0": 28.329,
+     "t1": 28.549,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "texto": "suja aumenta o",
+   "exibir_t0": 28.549,
+   "exibir_t1": 29.849,
+   "largura_px": 655.6,
+   "palavras": [
+    {
+     "w": "suja",
+     "t0": 28.549,
+     "t1": 29.069,
+     "chave": false
+    },
+    {
+     "w": "aumenta",
+     "t0": 29.069,
+     "t1": 29.769,
+     "chave": false
+    },
+    {
+     "w": "o",
+     "t0": 29.769,
+     "t1": 29.849,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "texto": "risco de doenças",
+   "exibir_t0": 29.849,
+   "exibir_t1": 31.019,
+   "largura_px": 731.9,
+   "palavras": [
+    {
+     "w": "risco",
+     "t0": 29.849,
+     "t1": 30.209,
+     "chave": false
+    },
+    {
+     "w": "de",
+     "t0": 30.209,
+     "t1": 30.289,
+     "chave": false
+    },
+    {
+     "w": "doenças",
+     "t0": 30.289,
+     "t1": 30.769,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "texto": "No fim",
+   "exibir_t0": 31.178,
+   "exibir_t1": 31.498,
+   "largura_px": 291.5,
+   "palavras": [
+    {
+     "w": "No",
+     "t0": 31.198,
+     "t1": 31.318,
+     "chave": false
+    },
+    {
+     "w": "fim",
+     "t0": 31.318,
+     "t1": 31.498,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "texto": "do ano",
+   "exibir_t0": 31.498,
+   "exibir_t1": 31.938,
+   "largura_px": 298.1,
+   "palavras": [
+    {
+     "w": "do",
+     "t0": 31.498,
+     "t1": 31.678,
+     "chave": false
+    },
+    {
+     "w": "ano",
+     "t0": 31.678,
+     "t1": 31.938,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "texto": "são 26 metros",
+   "exibir_t0": 31.938,
+   "exibir_t1": 33.988,
+   "largura_px": 614.8,
+   "palavras": [
+    {
+     "w": "são",
+     "t0": 31.938,
+     "t1": 32.298,
+     "chave": false
+    },
+    {
+     "w": "26",
+     "t0": 32.298,
+     "t1": 33.198,
+     "chave": true
+    },
+    {
+     "w": "metros",
+     "t0": 33.198,
+     "t1": 33.738,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "texto": "26 vezes a",
+   "exibir_t0": 34.258,
+   "exibir_t1": 35.778,
+   "largura_px": 464,
+   "palavras": [
+    {
+     "w": "26",
+     "t0": 34.278,
+     "t1": 35.058,
+     "chave": true
+    },
+    {
+     "w": "vezes",
+     "t0": 35.058,
+     "t1": 35.458,
+     "chave": true
+    },
+    {
+     "w": "a",
+     "t0": 35.458,
+     "t1": 35.778,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "texto": "chuva média",
+   "exibir_t0": 35.778,
+   "exibir_t1": 36.598,
+   "largura_px": 550.4,
+   "palavras": [
+    {
+     "w": "chuva",
+     "t0": 35.778,
+     "t1": 36.198,
+     "chave": true
+    },
+    {
+     "w": "média",
+     "t0": 36.198,
+     "t1": 36.598,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "texto": "do planeta",
+   "exibir_t0": 36.598,
+   "exibir_t1": 37.308,
+   "largura_px": 457.3,
+   "palavras": [
+    {
+     "w": "do",
+     "t0": 36.598,
+     "t1": 36.798,
+     "chave": false
+    },
+    {
+     "w": "planeta",
+     "t0": 36.798,
+     "t1": 37.058,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "texto": "Mas no mundo",
+   "exibir_t0": 37.614,
+   "exibir_t1": 38.344,
+   "largura_px": 635,
+   "palavras": [
+    {
+     "w": "Mas",
+     "t0": 37.634,
+     "t1": 37.824,
+     "chave": false
+    },
+    {
+     "w": "no",
+     "t0": 37.884,
+     "t1": 38.004,
+     "chave": false
+    },
+    {
+     "w": "mundo",
+     "t0": 38.004,
+     "t1": 38.344,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "texto": "todo seria",
+   "exibir_t0": 38.344,
+   "exibir_t1": 39.264,
+   "largura_px": 433.4,
+   "palavras": [
+    {
+     "w": "todo",
+     "t0": 38.344,
+     "t1": 38.784,
+     "chave": false
+    },
+    {
+     "w": "seria",
+     "t0": 38.984,
+     "t1": 39.264,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "texto": "impossível",
+   "exibir_t0": 39.264,
+   "exibir_t1": 40.414,
+   "largura_px": 470.2,
+   "palavras": [
+    {
+     "w": "impossível",
+     "t0": 39.264,
+     "t1": 40.164,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "texto": "Seria 27 vezes",
+   "exibir_t0": 40.444,
+   "exibir_t1": 42.224,
+   "largura_px": 622.1,
+   "palavras": [
+    {
+     "w": "Seria",
+     "t0": 40.464,
+     "t1": 40.844,
+     "chave": false
+    },
+    {
+     "w": "27",
+     "t0": 40.844,
+     "t1": 41.664,
+     "chave": true
+    },
+    {
+     "w": "vezes",
+     "t0": 41.664,
+     "t1": 42.224,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "texto": "a chuva real",
+   "exibir_t0": 42.224,
+   "exibir_t1": 43.354,
+   "largura_px": 525,
+   "palavras": [
+    {
+     "w": "a",
+     "t0": 42.224,
+     "t1": 42.504,
+     "chave": false
+    },
+    {
+     "w": "chuva",
+     "t0": 42.504,
+     "t1": 42.864,
+     "chave": true
+    },
+    {
+     "w": "real",
+     "t0": 42.864,
+     "t1": 43.104,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "texto": "O ar guarda",
+   "exibir_t0": 43.512,
+   "exibir_t1": 44.302,
+   "largura_px": 503.8,
+   "palavras": [
+    {
+     "w": "O",
+     "t0": 43.532,
+     "t1": 43.642,
+     "chave": false
+    },
+    {
+     "w": "ar",
+     "t0": 43.642,
+     "t1": 43.862,
+     "chave": false
+    },
+    {
+     "w": "guarda",
+     "t0": 43.862,
+     "t1": 44.302,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "texto": "só 9 dias",
+   "exibir_t0": 44.302,
+   "exibir_t1": 45.402,
+   "largura_px": 393,
+   "palavras": [
+    {
+     "w": "só",
+     "t0": 44.302,
+     "t1": 44.522,
+     "chave": false
+    },
+    {
+     "w": "9",
+     "t0": 44.522,
+     "t1": 45.042,
+     "chave": true
+    },
+    {
+     "w": "dias",
+     "t0": 45.042,
+     "t1": 45.402,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "texto": "de chuva",
+   "exibir_t0": 45.402,
+   "exibir_t1": 46.062,
+   "largura_px": 400.6,
+   "palavras": [
+    {
+     "w": "de",
+     "t0": 45.402,
+     "t1": 45.582,
+     "chave": false
+    },
+    {
+     "w": "chuva",
+     "t0": 45.582,
+     "t1": 46.062,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "texto": "e evaporar tudo",
+   "exibir_t0": 46.062,
+   "exibir_t1": 47.542,
+   "largura_px": 674.6,
+   "palavras": [
+    {
+     "w": "e",
+     "t0": 46.062,
+     "t1": 46.462,
+     "chave": false
+    },
+    {
+     "w": "evaporar",
+     "t0": 46.502,
+     "t1": 46.982,
+     "chave": false
+    },
+    {
+     "w": "tudo",
+     "t0": 46.982,
+     "t1": 47.342,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "texto": "pediria mais de",
+   "exibir_t0": 47.542,
+   "exibir_t1": 48.382,
+   "largura_px": 654.5,
+   "palavras": [
+    {
+     "w": "pediria",
+     "t0": 47.562,
+     "t1": 47.962,
+     "chave": false
+    },
+    {
+     "w": "mais",
+     "t0": 47.962,
+     "t1": 48.182,
+     "chave": false
+    },
+    {
+     "w": "de",
+     "t0": 48.182,
+     "t1": 48.382,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "texto": "5 vezes a",
+   "exibir_t0": 48.382,
+   "exibir_t1": 49.582,
+   "largura_px": 409.7,
+   "palavras": [
+    {
+     "w": "5",
+     "t0": 48.382,
+     "t1": 48.862,
+     "chave": true
+    },
+    {
+     "w": "vezes",
+     "t0": 48.862,
+     "t1": 49.322,
+     "chave": true
+    },
+    {
+     "w": "a",
+     "t0": 49.322,
+     "t1": 49.582,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "texto": "luz do Sol",
+   "exibir_t0": 49.582,
+   "exibir_t1": 50.412,
+   "largura_px": 423.8,
+   "palavras": [
+    {
+     "w": "luz",
+     "t0": 49.582,
+     "t1": 49.742,
+     "chave": false
+    },
+    {
+     "w": "do",
+     "t0": 49.742,
+     "t1": 49.902,
+     "chave": false
+    },
+    {
+     "w": "Sol",
+     "t0": 49.902,
+     "t1": 50.162,
+     "chave": true
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "texto": "Qual e",
+   "exibir_t0": 50.581,
+   "exibir_t1": 51.181,
+   "largura_px": 280.3,
+   "palavras": [
+    {
+     "w": "Qual",
+     "t0": 50.601,
+     "t1": 50.821,
+     "chave": false
+    },
+    {
+     "w": "e",
+     "t0": 50.821,
+     "t1": 51.181,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "texto": "se agora?",
+   "exibir_t0": 51.181,
+   "exibir_t1": 52.071,
+   "largura_px": 423.2,
+   "palavras": [
+    {
+     "w": "se",
+     "t0": 51.181,
+     "t1": 51.441,
+     "chave": false
+    },
+    {
+     "w": "agora?",
+     "t0": 51.441,
+     "t1": 51.821,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "texto": "E se fizesse",
+   "exibir_t0": 52.281,
+   "exibir_t1": 52.961,
+   "largura_px": 515.6,
+   "palavras": [
+    {
+     "w": "E",
+     "t0": 52.301,
+     "t1": 52.441,
+     "chave": false
+    },
+    {
+     "w": "se",
+     "t0": 52.441,
+     "t1": 52.521,
+     "chave": false
+    },
+    {
+     "w": "fizesse",
+     "t0": 52.521,
+     "t1": 52.961,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "texto": "muito calor?",
+   "exibir_t0": 52.961,
+   "exibir_t1": 53.951,
+   "largura_px": 537.7,
+   "palavras": [
+    {
+     "w": "muito",
+     "t0": 52.961,
+     "t1": 53.321,
+     "chave": false
+    },
+    {
+     "w": "calor?",
+     "t0": 53.321,
+     "t1": 53.701,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "texto": "Ou se parasse",
+   "exibir_t0": 54.281,
+   "exibir_t1": 54.961,
+   "largura_px": 612.5,
+   "palavras": [
+    {
+     "w": "Ou",
+     "t0": 54.301,
+     "t1": 54.341,
+     "chave": false
+    },
+    {
+     "w": "se",
+     "t0": 54.341,
+     "t1": 54.561,
+     "chave": false
+    },
+    {
+     "w": "parasse",
+     "t0": 54.561,
+     "t1": 54.961,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "texto": "de chover?",
+   "exibir_t0": 54.961,
+   "exibir_t1": 55.751,
+   "largura_px": 481.6,
+   "palavras": [
+    {
+     "w": "de",
+     "t0": 54.961,
+     "t1": 55.121,
+     "chave": false
+    },
+    {
+     "w": "chover?",
+     "t0": 55.121,
+     "t1": 55.501,
+     "chave": false
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "texto": "Comenta aqui!",
+   "exibir_t0": 55.861,
+   "exibir_t1": 56.691,
+   "largura_px": 627.2,
+   "palavras": [
+    {
+     "w": "Comenta",
+     "t0": 55.881,
+     "t1": 56.201,
+     "chave": false
+    },
+    {
+     "w": "aqui!",
+     "t0": 56.201,
+     "t1": 56.441,
+     "chave": false
+    }
+   ]
+  }
+ ]
+}

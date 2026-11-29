@@ -1,0 +1,16 @@
+{
+  "escala_busto": 1.15,
+  "boca_global": { "escala": 0.9, "niveis": [0.74, 0.9, 1.0], "limiar": 0.07, "ganho": 3.1 },
+  "boca_por_pose": {
+    "pensando":          { "escala": 0.78, "ampl": 0.62, "dx": 0, "dy": 0, "rot": 0 },
+    "pare":              { "escala": 0.78, "ampl": 0.62, "dx": 0, "dy": 0, "rot": 0 },
+    "encolhe_ombros":    { "escala": 0.78, "ampl": 0.62, "dx": 0, "dy": 0, "rot": 0 },
+    "indicador_cima":    { "escala": 0.78, "ampl": 0.62, "dx": 0, "dy": 0, "rot": 0 },
+    "bracos_cruzados_b": { "escala": 0.78, "ampl": 0.62, "dx": 0, "dy": 0, "rot": 0 },
+    "hang_loose":        { "escala": 0.9, "dx": 0, "dy": 0 },
+    "bracos_cruzados_a": { "escala": 0.9, "dx": 0, "dy": 0 },
+    "punhos_a":          { "escala": 0.9, "dx": 0, "dy": 0 }
+  },
+  "sem_lipsync": ["punhos_b"],
+  "figurino_off": []
+}
