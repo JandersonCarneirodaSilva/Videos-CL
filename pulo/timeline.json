@@ -553,7 +553,7 @@
    "emoji": "⚛️",
    "texto": "Menos que um átomo",
    "cor": "yellow",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.4
   },
@@ -568,7 +568,7 @@
    "emoji": "❄️",
    "texto": "Neve ✔  Chuva ✔",
    "cor": "white",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.7
   },
@@ -578,7 +578,7 @@
    "emoji": "📌",
    "texto": "Premissa",
    "cor": "yellow",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.0
   },
@@ -588,7 +588,7 @@
    "emoji": "🌍",
    "texto": "Todo mundo, junto",
    "cor": "blue",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.8
   },
@@ -598,7 +598,7 @@
    "emoji": "🦘",
    "texto": "Um pulinho",
    "cor": "green",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.8
   },
@@ -624,7 +624,7 @@
    "emoji": "👥",
    "texto": "Juntando todos",
    "cor": "blue",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.9
   },
@@ -645,7 +645,7 @@
    "emoji": "🌎",
    "texto": "O mundo todo",
    "cor": "white",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.4
   },
@@ -655,7 +655,7 @@
    "emoji": "📍",
    "texto": "Rhode Island (EUA)",
    "cor": "yellow",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 2.3
   },
@@ -681,7 +681,7 @@
    "emoji": "🦘",
    "texto": "Pulo!",
    "cor": "green",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.5
   },
@@ -696,7 +696,7 @@
    "emoji": "⚡",
    "texto": "Energia do pulo",
    "cor": "yellow",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.8
   },
@@ -717,7 +717,7 @@
    "emoji": "🧨",
    "texto": "TNT",
    "cor": "red",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 0.65
   },
@@ -743,7 +743,7 @@
    "emoji": "👥",
    "texto": "Humanidade inteira",
    "cor": "blue",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.5
   },
@@ -753,7 +753,7 @@
    "emoji": "🪂",
    "texto": "No ar!",
    "cor": "white",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 0.6
   },
@@ -763,7 +763,7 @@
    "emoji": "🚫",
    "texto": "Ninguém no chão",
    "cor": "red",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.3
   },
@@ -778,7 +778,7 @@
    "emoji": "💥",
    "texto": "Pouso!",
    "cor": "red",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.5
   },
@@ -804,7 +804,7 @@
    "emoji": "🪜",
    "texto": "Como descer um degrau",
    "cor": "green",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 2.0
   },
@@ -819,7 +819,7 @@
    "emoji": "🌍",
    "texto": "A Terra é gigante",
    "cor": "blue",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.9
   },
@@ -840,7 +840,7 @@
    "emoji": "😴",
    "texto": "Mal se mexe",
    "cor": "white",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.5
   },
@@ -861,7 +861,7 @@
    "emoji": "⚛️",
    "texto": "Menos que um átomo",
    "cor": "yellow",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 0.6
   },
@@ -876,7 +876,7 @@
    "emoji": "🌐",
    "texto": "Espalhados",
    "cor": "blue",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.6
   },
@@ -886,7 +886,7 @@
    "emoji": "➕",
    "texto": "Pulos se cancelam",
    "cor": "green",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.8
   },
@@ -896,7 +896,7 @@
    "emoji": "😐",
    "texto": "Nada acontece",
    "cor": "white",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 0.75
   },
@@ -911,7 +911,7 @@
    "emoji": "❓",
    "texto": "E se agora?",
    "cor": "yellow",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 0.85
   },
@@ -921,7 +921,7 @@
    "emoji": "🥵",
    "texto": "Muito calor?",
    "cor": "red",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.7
   },
@@ -931,7 +931,7 @@
    "emoji": "🌙",
    "texto": "E se a Lua sumisse?",
    "cor": "blue",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 1.1
   },
@@ -941,7 +941,7 @@
    "emoji": "💬",
    "texto": "Comenta aqui",
    "cor": "green",
-   "x": 800,
+   "x": 840,
    "y": 1500,
    "dur": 0.85
   },

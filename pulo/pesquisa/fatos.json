@@ -1,290 +1,314 @@
 [
-{
-"id": "F1",
-"afirmacao": "População mundial em 2024 (ONU)",
-"valor": "~8,2 bilhões de pessoas",
-"fonte": "https://population.un.org/WPP/Publications/Files/WPP2024_Key-Messages.pdf",
-"confianca": "alta",
-"observacao": "World Population Prospects 2024; pico previsto ~10,3 bi nos anos 2080. Lido em trecho de busca; PDF não aberto."
-},
-{
-"id": "F2",
-"afirmacao": "Estimativa para meados de 2025",
-"valor": "~8,23 bilhões (1 jul 2025)",
-"fonte": "https://m.statisticstimes.com/demographics/world-population.php",
-"confianca": "media",
-"observacao": "Agregador baseado em dados da ONU. Usar 'cerca de 8 bilhões' ou '8,2 bilhões'."
-},
-{
-"id": "F3",
-"afirmacao": "Massa corporal média mundial de adultos",
-"valor": "62 kg",
-"fonte": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3408371/",
-"confianca": "alta",
-"observacao": "Walpole et al., BMC Public Health 2012 (dados de 2005, então provavelmente subestima hoje). Só adultos; crianças pesam menos, então 62 kg para todos é superestimativa leve."
-},
-{
-"id": "F4",
-"afirmacao": "Biomassa humana adulta total em 2005",
-"valor": "~287 milhões de toneladas",
-"fonte": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3408371/",
-"confianca": "media",
-"observacao": "Live Science cita 316 milhões (escopo diferente). Nossa conta própria (8,2 bi x 62 kg) dá ~508 milhões t; é só ordem de grandeza (~0,5 bilhão de toneladas)."
-},
-{
-"id": "F5",
-"afirmacao": "A América do Norte tem a maior massa média (80,7 kg) e 6% da população mas 34% da biomassa por obesidade",
-"valor": "80,7 kg",
-"fonte": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3408371/",
-"confianca": "media",
-"observacao": "Curiosidade; não necessária para as contas."
-},
-{
-"id": "F6",
-"afirmacao": "Densidade de multidão: ~4 pessoas/m² é o limite do confortável; ~6/m² já é risco alto",
-"valor": "4 a 6 pessoas/m²",
-"fonte": "https://interactive.guim.co.uk/uploader/embed/2015/10/hajj_risk-zip/giv-31114SO37WRcmf93V/",
-"confianca": "media",
-"observacao": "Gráfico de risco do Guardian (Hajj). Lido em trecho de busca. Faixa, não valor único."
-},
-{
-"id": "F7",
-"afirmacao": "Fruin: densidades de 7 ou mais pessoas/m² são consideradas muito perigosas",
-"valor": "7 pessoas/m²",
-"fonte": "https://www.academia.edu/32441586/Crowd_science_A_planning_approach_to_safety_at_mass_gatherings_and_events",
-"confianca": "media",
-"observacao": "Resumo de revisão (Crowd science). Limiares variam por contexto (multidão parada vs em movimento)."
-},
-{
-"id": "F8",
-"afirmacao": "Área da cidade de Los Angeles (EUA)",
-"valor": "469,49 mi² de terra = ~1.216 km²",
-"fonte": "https://census.gov/quickfacts/fact/table/losangelescitycalifornia,US/PST045222",
-"confianca": "alta",
-"observacao": "US Census QuickFacts 2020. Conversão 1 mi² = 2,58999 km² feita por nós."
-},
-{
-"id": "F9",
-"afirmacao": "Área do estado de Rhode Island (EUA)",
-"valor": "1.033,89 mi² de terra (~2.678 km²); ~1.545 mi² com água (~4.000 km²)",
-"fonte": "https://www.census.gov/quickfacts/fact/csv/RI/LND110220",
-"confianca": "media",
-"observacao": "Terra: Census 2020. Total com água (~1.545 mi²) vem de resumo de busca citando USGS (https://www.usgs.gov/media/images/rhode-island-landsat-state-mosaic), não confirmado na página. Munroe usou Rhode Island na versão dele."
-},
-{
-"id": "F10",
-"afirmacao": "Massa da Terra",
-"valor": "5,9722 x 10^24 kg",
-"fonte": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
-"confianca": "alta",
-"observacao": "NASA Earth Fact Sheet."
-},
-{
-"id": "F11",
-"afirmacao": "Velocidade orbital média da Terra",
-"valor": "29,78 km/s (~107.000 km/h)",
-"fonte": "https://space.com/33527-how-fast-is-earth-moving.html",
-"confianca": "media",
-"observacao": "Valor NASA reproduzido em página secundária; Space.com arredonda para 29,8 km/s. Fica entre ~29,3 e ~30,3 km/s ao longo do ano."
-},
-{
-"id": "F12",
-"afirmacao": "Munroe (xkcd What If #8): mesmo com todos num ponto e a Terra rígida, ela seria empurrada menos que a largura de um átomo",
-"valor": "< 1 átomo (~10^-10 m)",
-"fonte": "https://what-if.xkcd.com/8/",
-"confianca": "alta",
-"observacao": "Lido em trechos de busca; página não aberta. Nossa conta (Conta E) dá ~5 x 10^-14 m, mais de mil vezes menor que um átomo."
-},
-{
-"id": "F13",
-"afirmacao": "Munroe: a Terra pesa mais de dez trilhões de vezes o total da humanidade",
-"valor": "> 10 trilhões de vezes",
-"fonte": "https://what-if.xkcd.com/8/",
-"confianca": "alta",
-"observacao": "Nossa conta: 5,97e24 / 5,08e11 = 1,2e13 (12 trilhões). Consistente."
-},
-{
-"id": "F14",
-"afirmacao": "Um humano pula na vertical talvez meio metro 'num bom dia' (Munroe)",
-"valor": "~0,5 m",
-"fonte": "https://what-if.xkcd.com/8/",
-"confianca": "media",
-"observacao": "Munroe é generoso. Para a média mundial adotamos 0,3 m (F16 e premissa)."
-},
-{
-"id": "F15",
-"afirmacao": "Cálculo de Allain (Wired/Dot Physics): com todos num só lugar a Terra se moveria só ~2,6 x 10^-13 m/s",
-"valor": "~2,6 x 10^-13 m/s",
-"fonte": "https://www.futura-sciences.com/en/?p=36100",
-"confianca": "media",
-"observacao": "Reportado por Futura-Sciences/outros; Dot Physics não aberto. Nossa conta (Conta E) dá 2,1 x 10^-13 m/s, mesma ordem de grandeza."
-},
-{
-"id": "F16",
-"afirmacao": "Alturas medianas de pulo vertical: homens 18-19 anos 48,7 cm; mulheres 32,8 cm; homens 65-69 28,5 cm; mulheres 21,1 cm",
-"valor": "20 a 49 cm",
-"fonte": "https://www.bodyspec.com/blog/post/average_vertical_jump_by_age_sex_and_sport",
-"confianca": "media",
-"observacao": "Página não confirma o tipo de teste; são faixas por idade/sexo, não média da humanidade. Adotamos 0,3 m como valor ilustrativo médio (premissa)."
-},
-{
-"id": "F17",
-"afirmacao": "Homens pulam mais alto que mulheres de forma consistente (CMJ, estudos de plataforma de força)",
-"valor": "qualitativo",
-"fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8949185",
-"confianca": "media",
-"observacao": "Suporte para dizer 'em média, uns 30 cm'. Não usar número de atleta."
-},
-{
-"id": "F18",
-"afirmacao": "Tempo no ar de um pulo vertical: t = 2·raiz(2h/g)/... = 2v/g, com v = raiz(2gh)",
-"valor": "0,30 m -> ~0,49 s; 0,50 m -> ~0,64 s",
-"fonte": "https://en.wikipedia.org/wiki/Projectile_motion",
-"confianca": "alta",
-"observacao": "Física de ensino médio (g = 9,81 m/s²); Wikipedia só ponteiro. Conta mostrada na seção Contas B."
-},
-{
-"id": "F19",
-"afirmacao": "Energia de terremoto (USGS): log10 E = 5,24 + 1,44·Mw (E em joules); cada magnitude a mais = ~32x energia",
-"valor": "M5 ~2,8e12 J; M6 ~7,6e13 J; M7 ~2,1e15 J",
-"fonte": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
-"confianca": "alta",
-"observacao": "Fórmula lida em trecho de busca; valores calculados por nós. TNT-equivalente do USGS foi revisto (EarthScope), por isso preferir joules."
-},
-{
-"id": "F20",
-"afirmacao": "Energia do pulo de toda a humanidade (0,3 m)",
-"valor": "~1,5 x 10^12 J (~1,5 terajoules)",
-"fonte": "https://en.wikipedia.org/wiki/Potential_energy",
-"confianca": "media",
-"observacao": "Conta nossa: m·g·h = 5,08e11 kg x 9,81 x 0,3. Mínimo físico (ganho de energia potencial); o gasto muscular real é bem maior (~4x, eficiência ~25%), mas a mesma ordem de grandeza."
-},
-{
-"id": "F21",
-"afirmacao": "Energia equivalente em TNT (1 t TNT = 4,184 x 10^9 J, convenção)",
-"valor": "1,5e12 J = ~360 toneladas de TNT",
-"fonte": "https://en.wikipedia.org/wiki/TNT_equivalent",
-"confianca": "alta",
-"observacao": "Convenção definida; Wikipedia ponteiro. Comparar: a bomba de Hiroshima ~15 mil t."
-},
-{
-"id": "F22",
-"afirmacao": "Bomba de Hiroshima: ~15 quilotons de TNT",
-"valor": "~6,3 x 10^13 J",
-"fonte": "sem URL verificada nesta sessão",
-"confianca": "media",
-"observacao": "Valor de conhecimento geral (estimativas variam 13-18 kt); a busca não retornou fonte. Confirmar antes de usar no vídeo ou citar só 'dezenas de milhares de toneladas de TNT'."
-},
-{
-"id": "F23",
-"afirmacao": "O pulo total (~1,5e12 J) equivale a ~2% de um terremoto M6 (7,6e13 J) e a ~2,4% de Hiroshima",
-"valor": "~2%",
-"fonte": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
-"confianca": "media",
-"observacao": "Razão calculada por nós (F20, F22 e F19). Um M5 (2,8e12 J) tem ~2x a energia do pulo: o pulo está perto de um M5."
-},
-{
-"id": "F24",
-"afirmacao": "Consumo mundial de energia primária em 2023",
-"valor": "620 exajoules (6,2 x 10^20 J)",
-"fonte": "https://www.energyinst.org/statistical-review",
-"confianca": "alta",
-"observacao": "Energy Institute Statistical Review 2024. Lido em trecho de busca. O pulo = 2,4e-9 do consumo anual, ~0,08 s de consumo mundial (6,2e20 J / 3,15e7 s = 1,97e13 W)."
-},
-{
-"id": "F25",
-"afirmacao": "Multidões em shows de estádio são registradas em sismógrafos: no SoFi Stadium (Taylor Swift), o movimento da plateia, não a música, causou o sinal; 43 de 45 músicas identificadas",
-"valor": "43/45 músicas",
-"fonte": "https://www.eas.caltech.edu/news/swifities-shake-it-off-and-help-seismologists-solve-mystery-of-how-concertgoers-shake-things-up",
-"confianca": "alta",
-"observacao": "Caltech/UCLA. Lido em trecho de busca."
-},
-{
-"id": "F26",
-"afirmacao": "Show em estádio de Utah (Post Malone) deslocou o chão ~0,009 mm",
-"valor": "~0,009 mm",
-"fonte": "https://quake.utah.edu/news/postmalonequake/",
-"confianca": "media",
-"observacao": "Univ. de Utah Seismograph Stations; valor lido em resumo de busca."
-},
-{
-"id": "F27",
-"afirmacao": "Movimento sincronizado da multidão gera sinal sísmico de frequência única; não sincronizado gera ruído de banda larga",
-"valor": "qualitativo",
-"fonte": "https://www.geosociety.org/gsa-today/may-2024/beast-quake-taylors-version-analysis-of-seismic-signals-recorded-during-two",
-"confianca": "alta",
-"observacao": "GSA Today 2024. Sincronia é o que torna o pulo coletivo detectável."
-},
-{
-"id": "F28",
-"afirmacao": "Sismômetro a ~500 m do Camp Nou (Barcelona) registrou show do Springsteen em 2016, com espectro igual ao ritmo das músicas",
-"valor": "~500 m",
-"fonte": "https://physicsworld.com/?p=69748",
-"confianca": "media",
-"observacao": "Physics World / GSA Today. Lido em trecho de busca."
-},
-{
-"id": "F29",
-"afirmacao": "O 'gol do terremoto' (Argentina, 1992): sismógrafos já registravam torcedores pulando em jogos",
-"valor": "1992",
-"fonte": "https://www.egu.eu/72TKH1",
-"confianca": "media",
-"observacao": "EGU. Lido em trecho de busca."
-},
-{
-"id": "F30",
-"afirmacao": "A Terra gira 360° em ~24 h = 15° por hora; por isso 24 fusos de 15°",
-"valor": "15°/h; 24 fusos",
-"fonte": "https://manoa.hawaii.edu/exploringourfluidearth/physical/world-ocean/locating-points-globe/weird-science-prime-meridian-and-time-zones",
-"confianca": "alta",
-"observacao": "Na prática há fusos irregulares (políticos), mais de 24 em uso. Usar 'em fusos diferentes, é hora diferente'."
-},
-{
-"id": "F31",
-"afirmacao": "O equador mede ~24.902 mi (~40.075 km); um fuso no equador tem ~1.670 km (~1.038 mi)",
-"valor": "~1.670 km por fuso",
-"fonte": "https://journeynorth.org/tm/mclass/jr/LongNorthPoleAnimationAns.html",
-"confianca": "media",
-"observacao": "Fonte infantil, número secundário; 40.075 / 24 = 1.670 km (conta nossa)."
-},
-{
-"id": "F32",
-"afirmacao": "Se as pessoas ficam espalhadas pelo planeta, os pulos praticamente se cancelam (empurrões em direções opostas)",
-"valor": "qualitativo",
-"fonte": "https://www.futura-sciences.com/en/?p=36100",
-"confianca": "media",
-"observacao": "Futura-Sciences; vale para qualquer pulo vertical: cada pessoa empurra a Terra para longe do seu próprio ponto, que é ~radial; a soma vetorial tende a zero."
-},
-{
-"id": "F33",
-"afirmacao": "Depois do pouso, a Terra volta (momento total zero): não há deslocamento permanente",
-"valor": "0 m líquido",
-"fonte": "https://www.futura-sciences.com/en/?p=36100",
-"confianca": "media",
-"observacao": "Conservação do momento: o impulso do pouso cancela o do impulso de saída."
-},
-{
-"id": "F34",
-"afirmacao": "Densidade da multidão se todos coubessem em Los Angeles (1.216 km²)",
-"valor": "~6,7 pessoas/m²",
-"fonte": "https://census.gov/quickfacts/fact/table/losangelescitycalifornia,US/PST045222",
-"confianca": "media",
-"observacao": "Conta A: 8,2e9 / 1,216e9 m². Fica perto da faixa 'alto risco' (F6); a imagem de 'lado a lado' é aproximada. Em Rhode Island (terra) seria 3,1/m², confortável."
-},
-{
-"id": "F35",
-"afirmacao": "Risco de lesão: pessoas pulando e aterrissando em multidão densa; e quedas/trombadas em 6+ pessoas/m²",
-"valor": "qualitativo",
-"fonte": "sem URL verificada nesta sessão",
-"confianca": "baixa",
-"observacao": "Não achei fonte específica sobre lesões de pulo em massa. Argumento: densidade >6/m² já é perigosa (F6/F7) e pouso de 0,3 m de altura = ~2,4 m/s (~9 km/h), baixo para um pulo normal. Não afirmar taxas de lesão."
-},
-{
-"id": "F36",
-"afirmacao": "Distribuição geográfica: a população mundial se espalha por todos os continentes e fusos; mais da metade vive na Ásia",
-"valor": "'mais da metade na Ásia'",
-"fonte": "sem URL verificada nesta sessão",
-"confianca": "baixa",
-"observacao": "Conhecimento geral (~59% na Ásia segundo dados da ONU), não confirmado por busca. Se usar, citar só 'espalhada pelo planeta todo'."
-}
+ {
+  "id": "F1",
+  "afirmacao": "População mundial em 2024 (ONU)",
+  "valor": "~8,2 bilhões de pessoas",
+  "fonte": "https://population.un.org/WPP/Publications/Files/WPP2024_Key-Messages.pdf",
+  "confianca": "alta",
+  "observacao": "World Population Prospects 2024; pico previsto ~10,3 bi nos anos 2080. Lido em trecho de busca; PDF não aberto."
+ },
+ {
+  "id": "F2",
+  "afirmacao": "Estimativa para meados de 2025",
+  "valor": "~8,23 bilhões (1 jul 2025)",
+  "fonte": "https://m.statisticstimes.com/demographics/world-population.php",
+  "confianca": "media",
+  "observacao": "Agregador baseado em dados da ONU. Usar 'cerca de 8 bilhões' ou '8,2 bilhões'."
+ },
+ {
+  "id": "F3",
+  "afirmacao": "Massa corporal média mundial de adultos",
+  "valor": "62 kg",
+  "fonte": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3408371/",
+  "confianca": "alta",
+  "observacao": "Walpole et al., BMC Public Health 2012 (dados de 2005, então provavelmente subestima hoje). Só adultos; crianças pesam menos, então 62 kg para todos é superestimativa leve."
+ },
+ {
+  "id": "F4",
+  "afirmacao": "Biomassa humana adulta total em 2005",
+  "valor": "~287 milhões de toneladas",
+  "fonte": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3408371/",
+  "confianca": "media",
+  "observacao": "Live Science cita 316 milhões (escopo diferente). Nossa conta própria (8,2 bi x 62 kg) dá ~508 milhões t; é só ordem de grandeza (~0,5 bilhão de toneladas)."
+ },
+ {
+  "id": "F5",
+  "afirmacao": "A América do Norte tem a maior massa média (80,7 kg) e 6% da população mas 34% da biomassa por obesidade",
+  "valor": "80,7 kg",
+  "fonte": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3408371/",
+  "confianca": "media",
+  "observacao": "Curiosidade; não necessária para as contas."
+ },
+ {
+  "id": "F6",
+  "afirmacao": "Densidade de multidão: ~4 pessoas/m² é o limite do confortável; ~6/m² já é risco alto",
+  "valor": "4 a 6 pessoas/m²",
+  "fonte": "https://interactive.guim.co.uk/uploader/embed/2015/10/hajj_risk-zip/giv-31114SO37WRcmf93V/",
+  "confianca": "media",
+  "observacao": "Gráfico de risco do Guardian (Hajj). Lido em trecho de busca. Faixa, não valor único."
+ },
+ {
+  "id": "F7",
+  "afirmacao": "Fruin: densidades de 7 ou mais pessoas/m² são consideradas muito perigosas",
+  "valor": "7 pessoas/m²",
+  "fonte": "https://www.academia.edu/32441586/Crowd_science_A_planning_approach_to_safety_at_mass_gatherings_and_events",
+  "confianca": "media",
+  "observacao": "Resumo de revisão (Crowd science). Limiares variam por contexto (multidão parada vs em movimento)."
+ },
+ {
+  "id": "F8",
+  "afirmacao": "Área da cidade de Los Angeles (EUA)",
+  "valor": "469,49 mi² de terra = ~1.216 km²",
+  "fonte": "https://census.gov/quickfacts/fact/table/losangelescitycalifornia,US/PST045222",
+  "confianca": "alta",
+  "observacao": "US Census QuickFacts 2020. Conversão 1 mi² = 2,58999 km² feita por nós."
+ },
+ {
+  "id": "F9",
+  "afirmacao": "Área do estado de Rhode Island (EUA)",
+  "valor": "1.033,89 mi² de terra (~2.678 km²); ~1.545 mi² com água (~4.000 km²)",
+  "fonte": "https://www.census.gov/quickfacts/fact/csv/RI/LND110220",
+  "confianca": "media",
+  "observacao": "Terra: Census 2020. Total com água (~1.545 mi²) vem de resumo de busca citando USGS (https://www.usgs.gov/media/images/rhode-island-landsat-state-mosaic), não confirmado na página. Munroe usou Rhode Island na versão dele."
+ },
+ {
+  "id": "F10",
+  "afirmacao": "Massa da Terra",
+  "valor": "5,9722 x 10^24 kg",
+  "fonte": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+  "confianca": "alta",
+  "observacao": "NASA Earth Fact Sheet."
+ },
+ {
+  "id": "F11",
+  "afirmacao": "Velocidade orbital média da Terra",
+  "valor": "29,78 km/s (~107.000 km/h)",
+  "fonte": "https://space.com/33527-how-fast-is-earth-moving.html",
+  "confianca": "media",
+  "observacao": "Valor NASA reproduzido em página secundária; Space.com arredonda para 29,8 km/s. Fica entre ~29,3 e ~30,3 km/s ao longo do ano."
+ },
+ {
+  "id": "F12",
+  "afirmacao": "Munroe (xkcd What If #8): mesmo com todos num ponto e a Terra rígida, ela seria empurrada menos que a largura de um átomo",
+  "valor": "< 1 átomo (~10^-10 m)",
+  "fonte": "https://what-if.xkcd.com/8/",
+  "confianca": "alta",
+  "observacao": "Lido em trechos de busca; página não aberta. Nossa conta (Conta E) dá ~5 x 10^-14 m, mais de mil vezes menor que um átomo."
+ },
+ {
+  "id": "F13",
+  "afirmacao": "Munroe: a Terra pesa mais de dez trilhões de vezes o total da humanidade",
+  "valor": "> 10 trilhões de vezes",
+  "fonte": "https://what-if.xkcd.com/8/",
+  "confianca": "alta",
+  "observacao": "Nossa conta: 5,97e24 / 5,08e11 = 1,2e13 (12 trilhões). Consistente."
+ },
+ {
+  "id": "F14",
+  "afirmacao": "Um humano pula na vertical talvez meio metro 'num bom dia' (Munroe)",
+  "valor": "~0,5 m",
+  "fonte": "https://what-if.xkcd.com/8/",
+  "confianca": "media",
+  "observacao": "Munroe é generoso. Para a média mundial adotamos 0,3 m (F16 e premissa)."
+ },
+ {
+  "id": "F15",
+  "afirmacao": "Cálculo de Allain (Wired/Dot Physics): com todos num só lugar a Terra se moveria só ~2,6 x 10^-13 m/s",
+  "valor": "~2,6 x 10^-13 m/s",
+  "fonte": "https://www.futura-sciences.com/en/?p=36100",
+  "confianca": "media",
+  "observacao": "Reportado por Futura-Sciences/outros; Dot Physics não aberto. Nossa conta (Conta E) dá 2,1 x 10^-13 m/s, mesma ordem de grandeza."
+ },
+ {
+  "id": "F16",
+  "afirmacao": "Alturas medianas de pulo vertical: homens 18-19 anos 48,7 cm; mulheres 32,8 cm; homens 65-69 28,5 cm; mulheres 21,1 cm",
+  "valor": "20 a 49 cm",
+  "fonte": "https://www.bodyspec.com/blog/post/average_vertical_jump_by_age_sex_and_sport",
+  "confianca": "media",
+  "observacao": "Página não confirma o tipo de teste; são faixas por idade/sexo, não média da humanidade. Adotamos 0,3 m como valor ilustrativo médio (premissa)."
+ },
+ {
+  "id": "F17",
+  "afirmacao": "Homens pulam mais alto que mulheres de forma consistente (CMJ, estudos de plataforma de força)",
+  "valor": "qualitativo",
+  "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8949185",
+  "confianca": "media",
+  "observacao": "Suporte para dizer 'em média, uns 30 cm'. Não usar número de atleta."
+ },
+ {
+  "id": "F18",
+  "afirmacao": "Tempo no ar de um pulo vertical: t = 2·raiz(2h/g)/... = 2v/g, com v = raiz(2gh)",
+  "valor": "0,30 m -> ~0,49 s; 0,50 m -> ~0,64 s",
+  "fonte": "https://en.wikipedia.org/wiki/Projectile_motion",
+  "confianca": "alta",
+  "observacao": "Física de ensino médio (g = 9,81 m/s²); Wikipedia só ponteiro. Conta mostrada na seção Contas B."
+ },
+ {
+  "id": "F19",
+  "afirmacao": "Energia de terremoto (USGS): log10 E = 5,24 + 1,44·Mw (E em joules); cada magnitude a mais = ~32x energia",
+  "valor": "M5 ~2,8e12 J; M6 ~7,6e13 J; M7 ~2,1e15 J",
+  "fonte": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+  "confianca": "alta",
+  "observacao": "Fórmula lida em trecho de busca; valores calculados por nós. TNT-equivalente do USGS foi revisto (EarthScope), por isso preferir joules."
+ },
+ {
+  "id": "F20",
+  "afirmacao": "Energia do pulo de toda a humanidade (0,3 m)",
+  "valor": "~1,5 x 10^12 J (~1,5 terajoules)",
+  "fonte": "https://en.wikipedia.org/wiki/Potential_energy",
+  "confianca": "media",
+  "observacao": "Conta nossa: m·g·h = 5,08e11 kg x 9,81 x 0,3. Mínimo físico (ganho de energia potencial); o gasto muscular real é bem maior (~4x, eficiência ~25%), mas a mesma ordem de grandeza."
+ },
+ {
+  "id": "F21",
+  "afirmacao": "Energia equivalente em TNT (1 t TNT = 4,184 x 10^9 J, convenção)",
+  "valor": "1,5e12 J = ~360 toneladas de TNT",
+  "fonte": "https://en.wikipedia.org/wiki/TNT_equivalent",
+  "confianca": "alta",
+  "observacao": "Convenção definida; Wikipedia ponteiro. Comparar: a bomba de Hiroshima ~15 mil t."
+ },
+ {
+  "id": "F22",
+  "afirmacao": "Bomba de Hiroshima: ~15 quilotons de TNT",
+  "valor": "~6,3 x 10^13 J",
+  "fonte": "sem URL verificada nesta sessão",
+  "confianca": "media",
+  "observacao": "Valor de conhecimento geral (estimativas variam 13-18 kt); a busca não retornou fonte. Confirmar antes de usar no vídeo ou citar só 'dezenas de milhares de toneladas de TNT'."
+ },
+ {
+  "id": "F23",
+  "afirmacao": "O pulo total (~1,5e12 J) equivale a ~2% de um terremoto M6 (7,6e13 J) e a ~2,4% de Hiroshima",
+  "valor": "~2%",
+  "fonte": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+  "confianca": "media",
+  "observacao": "Razão calculada por nós (F20, F22 e F19). Um M5 (2,8e12 J) tem ~2x a energia do pulo: o pulo está perto de um M5."
+ },
+ {
+  "id": "F24",
+  "afirmacao": "Consumo mundial de energia primária em 2023",
+  "valor": "620 exajoules (6,2 x 10^20 J)",
+  "fonte": "https://www.energyinst.org/statistical-review",
+  "confianca": "alta",
+  "observacao": "Energy Institute Statistical Review 2024. Lido em trecho de busca. O pulo = 2,4e-9 do consumo anual, ~0,08 s de consumo mundial (6,2e20 J / 3,15e7 s = 1,97e13 W)."
+ },
+ {
+  "id": "F25",
+  "afirmacao": "Multidões em shows de estádio são registradas em sismógrafos: no SoFi Stadium (Taylor Swift), o movimento da plateia, não a música, causou o sinal; 43 de 45 músicas identificadas",
+  "valor": "43/45 músicas",
+  "fonte": "https://www.eas.caltech.edu/news/swifities-shake-it-off-and-help-seismologists-solve-mystery-of-how-concertgoers-shake-things-up",
+  "confianca": "alta",
+  "observacao": "Caltech/UCLA. Lido em trecho de busca."
+ },
+ {
+  "id": "F26",
+  "afirmacao": "Show em estádio de Utah (Post Malone) deslocou o chão ~0,009 mm",
+  "valor": "~0,009 mm",
+  "fonte": "https://quake.utah.edu/news/postmalonequake/",
+  "confianca": "media",
+  "observacao": "Univ. de Utah Seismograph Stations; valor lido em resumo de busca."
+ },
+ {
+  "id": "F27",
+  "afirmacao": "Movimento sincronizado da multidão gera sinal sísmico de frequência única; não sincronizado gera ruído de banda larga",
+  "valor": "qualitativo",
+  "fonte": "https://www.geosociety.org/gsa-today/may-2024/beast-quake-taylors-version-analysis-of-seismic-signals-recorded-during-two",
+  "confianca": "alta",
+  "observacao": "GSA Today 2024. Sincronia é o que torna o pulo coletivo detectável."
+ },
+ {
+  "id": "F28",
+  "afirmacao": "Sismômetro a ~500 m do Camp Nou (Barcelona) registrou show do Springsteen em 2016, com espectro igual ao ritmo das músicas",
+  "valor": "~500 m",
+  "fonte": "https://physicsworld.com/?p=69748",
+  "confianca": "media",
+  "observacao": "Physics World / GSA Today. Lido em trecho de busca."
+ },
+ {
+  "id": "F29",
+  "afirmacao": "O 'gol do terremoto' (Argentina, 1992): sismógrafos já registravam torcedores pulando em jogos",
+  "valor": "1992",
+  "fonte": "https://www.egu.eu/72TKH1",
+  "confianca": "media",
+  "observacao": "EGU. Lido em trecho de busca."
+ },
+ {
+  "id": "F30",
+  "afirmacao": "A Terra gira 360° em ~24 h = 15° por hora; por isso 24 fusos de 15°",
+  "valor": "15°/h; 24 fusos",
+  "fonte": "https://manoa.hawaii.edu/exploringourfluidearth/physical/world-ocean/locating-points-globe/weird-science-prime-meridian-and-time-zones",
+  "confianca": "alta",
+  "observacao": "Na prática há fusos irregulares (políticos), mais de 24 em uso. Usar 'em fusos diferentes, é hora diferente'."
+ },
+ {
+  "id": "F31",
+  "afirmacao": "O equador mede ~24.902 mi (~40.075 km); um fuso no equador tem ~1.670 km (~1.038 mi)",
+  "valor": "~1.670 km por fuso",
+  "fonte": "https://journeynorth.org/tm/mclass/jr/LongNorthPoleAnimationAns.html",
+  "confianca": "media",
+  "observacao": "Fonte infantil, número secundário; 40.075 / 24 = 1.670 km (conta nossa)."
+ },
+ {
+  "id": "F32",
+  "afirmacao": "Se as pessoas ficam espalhadas pelo planeta, os pulos praticamente se cancelam (empurrões em direções opostas)",
+  "valor": "qualitativo",
+  "fonte": "https://www.futura-sciences.com/en/?p=36100",
+  "confianca": "media",
+  "observacao": "Futura-Sciences; vale para qualquer pulo vertical: cada pessoa empurra a Terra para longe do seu próprio ponto, que é ~radial; a soma vetorial tende a zero."
+ },
+ {
+  "id": "F33",
+  "afirmacao": "Depois do pouso, a Terra volta (momento total zero): não há deslocamento permanente",
+  "valor": "0 m líquido",
+  "fonte": "https://www.futura-sciences.com/en/?p=36100",
+  "confianca": "media",
+  "observacao": "Conservação do momento: o impulso do pouso cancela o do impulso de saída."
+ },
+ {
+  "id": "F34",
+  "afirmacao": "Densidade da multidão se todos coubessem em Los Angeles (1.216 km²)",
+  "valor": "~6,7 pessoas/m²",
+  "fonte": "https://census.gov/quickfacts/fact/table/losangelescitycalifornia,US/PST045222",
+  "confianca": "media",
+  "observacao": "Conta A: 8,2e9 / 1,216e9 m². Fica perto da faixa 'alto risco' (F6); a imagem de 'lado a lado' é aproximada. Em Rhode Island (terra) seria 3,1/m², confortável."
+ },
+ {
+  "id": "F35",
+  "afirmacao": "Risco de lesão: pessoas pulando e aterrissando em multidão densa; e quedas/trombadas em 6+ pessoas/m²",
+  "valor": "qualitativo",
+  "fonte": "sem URL verificada nesta sessão",
+  "confianca": "baixa",
+  "observacao": "Não achei fonte específica sobre lesões de pulo em massa. Argumento: densidade >6/m² já é perigosa (F6/F7) e pouso de 0,3 m de altura = ~2,4 m/s (~9 km/h), baixo para um pulo normal. Não afirmar taxas de lesão."
+ },
+ {
+  "id": "F36",
+  "afirmacao": "Distribuição geográfica: a população mundial se espalha por todos os continentes e fusos; mais da metade vive na Ásia",
+  "valor": "'mais da metade na Ásia'",
+  "fonte": "sem URL verificada nesta sessão",
+  "confianca": "baixa",
+  "observacao": "Conhecimento geral (~59% na Ásia segundo dados da ONU), não confirmado por busca. Se usar, citar só 'espalhada pelo planeta todo'."
+ },
+ {
+  "id": "F37",
+  "afirmacao": "Recuo da Terra (~5e-14 m) comparado ao diâmetro de um átomo (~1e-10 m): cerca de 2.000 vezes menor",
+  "valor": "1e-10 / 5e-14 = 2000",
+  "fonte": "conta derivada de F12/F15 (momento linear) e diâmetro atômico típico ~1e-10 m",
+  "confianca": "media",
+  "observacao": "Derivado, ordem de grandeza; ver conta no pesquisa.md"
+ },
+ {
+  "id": "F38",
+  "afirmacao": "Velocidade de pouso ~2,43 m/s = ~8,7 km/h (~9 km/h)",
+  "valor": "2,43 m/s x 3,6",
+  "fonte": "conta derivada de F18 (v = sqrt(2 g h), h=0,30 m)",
+  "confianca": "media",
+  "observacao": "Depende da premissa de 30 cm"
+ },
+ {
+  "id": "F39",
+  "afirmacao": "Energia total do pulo ~1,5e12 J, equivalente a ~360 t de TNT",
+  "valor": "1,5e12 J / 4,184e9 J por t",
+  "fonte": "conta derivada de F10/F13 (m·g·h) e equivalente padrão do TNT 4,184 GJ/t",
+  "confianca": "media",
+  "observacao": "Premissa 8,2 bi x 62 kg x 0,30 m"
+ }
 ]
