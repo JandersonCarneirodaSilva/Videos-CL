@@ -1,0 +1,62 @@
+  2.079 adesiv         Metrô alagado          palavra "alagaria" [York alagaria em cerca]  vs whisper: -21 ms
+  3.129 numero         2 dias                 palavra "dois" [de dois dias. E]  vs whisper: -51 ms
+  6.178 numero         1000 anos              palavra "mil" [por mil anos e]  vs whisper: -22 ms
+  9.050 adesiv         Premissa               palavra "Premissa:" [lugar? Premissa: os humanos]  vs whisper: 50 ms
+ 10.089 adesiv         Sem humanos            palavra "humanos" [os humanos somem. O]  vs whisper: 29 ms
+ 12.109 adesiv         Tudo fica              palavra "prédios," [fica: prédios, usinas, bichos]  vs whisper: -411 ms
+ 14.168 adesiv         Bichos ficam           palavra "bichos" [usinas, bichos e lixo.]  vs whisper: 28 ms
+ 15.653 adesiv         Sem manutenção         palavra "Ninguém" [lixo. Ninguém faz manutenção.]  vs whisper: 13 ms
+ 17.327 adesiv         Primeiro dia           palavra "Primeiro" [manutenção. Primeiro dia. A]  vs whisper: -73 ms
+ 18.554 adesiv         Rede elétrica cai      palavra "A" [dia. A rede elétrica]  vs whisper: -26 ms
+ 20.228 adesiv         Luzes apagam           palavra "luzes" [as luzes se apagam.]  vs whisper: 28 ms
+ 22.317 numero         400+                   palavra "quatrocentos" [de quatrocentos reatores nucleares]  vs whisper: None ms
+ 24.297 adesiv         Reatores desligam      palavra "desligam" [nucleares desligam sozinhos, como]  vs whisper: -43 ms
+ 26.406 adesiv         Apagão                 palavra "apagão" [num apagão de dois]  vs whisper: 46 ms
+ 26.970 numero         2003                   palavra "dois" [de dois mil e]  vs whisper: None ms
+ 28.317 adesiv         Bombas param           palavra "bombas," [Sem bombas, o metrô]  vs whisper: -63 ms
+ 31.406 numero         ~20 piscinas           palavra "vinte" [quase vinte piscinas de]  vs whisper: None ms
+ 33.505 adesiv         Só Nova York           palavra "só" [dia, só em Nova]  vs whisper: -195 ms
+ 35.505 adesiv         Um ano                 palavra "Um" [York. Um ano. Os]  vs whisper: -115 ms
+ 36.535 adesiv         Ratos sem lixo         palavra "ratos" [Os ratos perdem o]  vs whisper: -5 ms
+ 39.545 adesiv         Criação solta          palavra "Bichos" [fome. Bichos de estimação]  vs whisper: 45 ms
+ 43.644 adesiv         Raízes racham          palavra "raízes" [anos, raízes racham o]  vs whisper: -36 ms
+ 45.535 adesiv         Telhados caem          palavra "Telhados" [asfalto. Telhados caem, e]  vs whisper: 35 ms
+ 48.069 adesiv         Raio vira incêndio     palavra "raio" [um raio vira incêndio,]  vs whisper: 9 ms
+ 50.228 adesiv         Décadas depois         palavra "Décadas" [estimam. Décadas depois, a]  vs whisper: -32 ms
+ 51.564 adesiv         Floresta entra         palavra "floresta" [a floresta entra na]  vs whisper: 4 ms
+ 53.584 adesiv         Pripyat                palavra "Pripyat" [cidade. Pripyat foi abandonada]  vs whisper: 424 ms
+ 55.149 numero         1986                   palavra "mil" [em mil novecentos e]  vs whisper: None ms
+ 57.693 numero         <40 anos               palavra "quarenta" [de quarenta anos, já]  vs whisper: None ms
+ 59.386 adesiv         Árvores nos prédios    palavra "árvores" [havia árvores entre os]  vs whisper: -34 ms
+ 62.238 adesiv         Lobos e cavalos        palavra "lobos" [Chernobyl, lobos e cavalos]  vs whisper: -2 ms
+ 64.366 adesiv         Concreto armado        palavra "Concreto" [selvagens. Concreto armado à]  vs whisper: -54 ms
+ 66.871 numero         100 anos               palavra "cem" [de cem anos, com]  vs whisper: None ms
+ 69.505 adesiv         Pontes cedem           palavra "pontes" [ela, pontes e prédios]  vs whisper: -335 ms
+ 72.248 numero         300 anos               palavra "Trezentos" [ceder. Trezentos anos. A]  vs whisper: None ms
+ 73.950 adesiv         Maioria caiu           palavra "maioria" [A maioria das construções]  vs whisper: 50 ms
+ 76.079 adesiv         Estimativa             palavra "estimam" [caiu, estimam os cientistas.]  vs whisper: 39 ms
+ 77.802 adesiv         Césio e estrôncio      palavra "césio" [o césio e o]  vs whisper: None ms
+ 81.158 numero         0,1%                   palavra "zero" [de zero vírgula um]  vs whisper: None ms
+ 83.069 adesiv         Séculos depois         palavra "Séculos" [cento. Séculos depois, só]  vs whisper: 29 ms
+ 84.921 adesiv         Só estruturas grossas  palavra "resistem" [só resistem estruturas muito]  vs whisper: 21 ms
+ 87.723 adesiv         Rios mudam de curso    palavra "rios" [Os rios mudam de]  vs whisper: 3 ms
+ 89.356 adesiv         Mil anos depois        palavra "Mil" [curso. Mil anos. O]  vs whisper: 36 ms
+ 91.139 adesiv         Pedra, bronze, vidro   palavra "Pedra," [sobra? Pedra, bronze e]  vs whisper: -21 ms
+ 94.069 adesiv         Monte Rushmore         palavra "Monte" [O Monte Rushmore perdeu]  vs whisper: 49 ms
+ 95.396 numero         2,5 mm                 palavra "dois" [só dois milímetros e]  vs whisper: -44 ms
+ 97.535 adesiv         Plástico vira pó       palavra "plástico" [O plástico virou pó,]  vs whisper: -5 ms
+100.485 numero         97%                    palavra "noventa" [E noventa e sete]  vs whisper: None ms
+102.000 adesiv         Plutônio               palavra "plutônio" [do plutônio ainda existe.]  vs whisper: -40 ms
+104.050 adesiv         Oceano absorve gás     palavra "oceano" [O oceano absorve o]  vs whisper: 10 ms
+107.248 adesiv         Ainda sobra            palavra "ainda" [mas ainda sobra mais]  vs whisper: 48 ms
+111.842 adesiv         Via Láctea             palavra "Via" [a Via Láctea brilha.]  vs whisper: 42 ms
+113.614 numero         1/3                    palavra "um" [Hoje, um terço da]  vs whisper: None ms
+116.832 adesiv         Imagina voltar         palavra "imagina" [Agora imagina voltar. Não]  vs whisper: -88 ms
+119.871 adesiv         Mata fechada           palavra "mata" [é mata fechada e]  vs whisper: -49 ms
+121.059 adesiv         Bichos                 palavra "bicho" [e bicho por todo]  vs whisper: -41 ms
+123.129 adesiv         Cuidado!               palavra "cuidado:" [Mas cuidado: sobram lixo]  vs whisper: -11 ms
+124.119 adesiv         Lixo perigoso          palavra "lixo" [sobram lixo perigoso e]  vs whisper: 39 ms
+125.297 adesiv         Prédios inseguros      palavra "prédios" [e prédios inseguros. Qual]  vs whisper: -83 ms
+129.099 adesiv         Muito calor            palavra "fizesse" [se fizesse muito calor?]  vs whisper: -21 ms
+131.178 adesiv         Terra parar de girar   palavra "Terra" [a Terra parasse de]  vs whisper: -22 ms
+132.960 adesiv         Comenta aqui!          palavra "Comenta" [girar? Comenta aqui!]  vs whisper: 420 ms

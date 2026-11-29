@@ -1,0 +1,8 @@
+gestos 107 media 1.25 s/gesto, max 2.40, >2.4: 0; cobertura 0.0 -> 134.0
+mesma pose seguida (corridas) max 2.40 s [(2.4, 'pensando', 90.5), (2.4, 'pensando', 4.4), (2.4, 'pare', 122.6), (2.4, 'encolhe_ombros', 106.5), (2.4, 'encolhe_ombros', 39.5)]
+lacunas/sobreposicao na timeline: []
+poses distintas: 17 ['apontando_camera', 'apresentando', 'bracos_cruzados_a', 'bracos_cruzados_b', 'continencia', 'corpo_inteiro', 'encolhe_ombros', 'hang_loose', 'ideia', 'indicador_cima', 'joinha', 'maos_abertas', 'oculos_escuros', 'pare', 'pensando', 'punhos_a', 'punhos_b']
+variacao mediana frame-a-frame 5.28 ; media nos 5 quadros apos troca 41.56
+trocas com pico < 2x mediana (troca "invisivel"?): [(62.9, 9.14), (75.8, 4.91)]
+maior intervalo entre picos de variacao (>15.8): 2.37 s em 106.6
+top intervalos [(np.float64(106.6), np.float64(2.37)), (np.float64(4.5), np.float64(2.37)), (np.float64(39.6), np.float64(2.37)), (np.float64(109.3), np.float64(2.27)), (np.float64(90.7), np.float64(2.27)), (np.float64(36.6), np.float64(2.27))]

@@ -1,0 +1,16 @@
+quadros 4020
+RENDER: palavras 308 transicao detectada 308 mediana 0 p10 -166 p90 33 min -200 max 266 ms
+  fora de +-80ms: 92   fora de +-100: 77
+legendas.json vs words.json: n 293 de 308 max |dif| 0 ms
+grupos 121 sobreposicao: [] largura max 841.4
+destaque y de 1100 a 1288 (faixa 1118-1268) x de 0 a 1078
+  x min dos destaques por quadro: 0 ; x max: 1078 (1080)
+  maior grupo Ninguém faz manutenção 841.4
+ENERGIA (voz_n.wav): palavras 327
+  todas                      n=327  |dif|<=80ms: 42.5%  <=150ms: 70.6%  mediana -30 ms
+  apos pausa (onset limpo)   n=228  |dif|<=80ms: 40.8%  <=150ms: 67.5%  mediana -65 ms
+  onset forte (>3 dB/10ms)   n=298  |dif|<=80ms: 41.9%  <=150ms: 71.1%  mediana -40 ms
+WHISPER (MP4) vs words.json: casadas 294/327  |dif|<=80: 89.8%  <=150: 92.9%  <=250: 93.9%  mediana 5 p10 -46 p90 63 ms
+  piores (>200ms): [('o', 0.63, 0.98), ('O', 10.94, 11.38), ('prédios,', 12.11, 12.52), ('usinas,', 12.96, 13.28), ('um', 47.48, 47.88), ('Pripyat', 53.58, 53.16), ('já', 58.69, 59.02), ('pontes', 69.5, 69.84), ('bronze', 91.9, 92.26), ('mas', 98.66, 98.96), ('mas', 106.58, 106.96), ('À', 109.26, 109.84), ('sem', 110.29, 110.6), ('Agora', 116.23, 116.68), ('é', 119.55, 119.84), ('Mas', 122.59, 122.98), ('E', 128.47, 128.86), ('Comenta', 132.96, 132.54)]
+CUES: cue.t - t0 da palavra mais proxima (ms) [adesivo/numero]
+  n 62 |dif|<=80ms: 62  <=150ms: 62 max 0

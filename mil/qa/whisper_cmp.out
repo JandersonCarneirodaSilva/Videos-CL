@@ -1,0 +1,7 @@
+palavras roteiro 327 whisper 328 similaridade 0.983
+replace ROTEIRO: se a | WHISPER: sua
+replace ROTEIRO: cavalos | WHISPER: cavalo
+replace ROTEIRO: beiramar | WHISPER: beira mar
+replace ROTEIRO: cesio | WHISPER: sesio
+insert ROTEIRO:  | WHISPER: em
+WER aprox (sem normalizar sinonimos) 2.1%

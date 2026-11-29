@@ -1,0 +1,5 @@
+quadros amarelo esperado 2833 obs 3198 | azul esp 628 obs 1037
+amarelo melhor atraso obs-esp: 33 ms; concordancia 0.904 (lag0 0.893)
+azul melhor atraso obs-esp: 0 ms; concordancia 0.898 (lag0 0.898)
+qualquer melhor atraso obs-esp: 33 ms; concordancia 0.906 (lag0 0.899)
+onset do destaque - t0 (centroide/aparicao): n=299 mediana 0 p10 -200 p90 47 min -200 max 266; |x|>80ms: 166 (55.5%)

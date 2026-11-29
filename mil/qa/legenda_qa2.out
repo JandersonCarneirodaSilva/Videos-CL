@@ -1,0 +1,6 @@
+piso -84.2 dB, p90 -11.4 dB, limiar -66.0 dB
+(a) ONSET apos pausa: n=63 |dif|<=80ms: 61.9% <=50: 54.0% <=150: 98.4% mediana -40 ms p10 -134 p90 48
+    piores: [('O', 97.28, 165), ('Primeiro', 17.33, 145), ('E', 4.42, 140), ('se', 4.69, -140), ('maioria', 73.95, -140), ('O', 90.45, 140), ('e', 100.53, -140), ('terço', 114.11, -140), ('imagina', 116.83, -140), ('bichos', 14.17, -135), ('são', 118.27, -135), ('voltasse', 7.4, -130)]
+(b) FRONTEIRA t0 vs vale de energia mais proximo: n=326 |dif|<=80: 83.7% <=150: 97.5% mediana -30
+(c) palavras cujo t0+50ms ainda e silencio (energia<piso+6dB): 9 [('E', 4.416), ('Primeiro', 17.327), ('Concreto', 64.366), ('A', 73.723), ('cento.', 83.03), ('Séculos', 83.069), ('O', 90.446), ('O', 97.277), ('ainda', 102.644)]
+pausas>250ms em words.json: 34

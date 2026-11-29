@@ -1,0 +1,10 @@
+N 4020 env len 4011 env max 1.0
+boca y1460           corr(std,env)=+0.37 corr(|dstd|,env)=+0.26
+boca y1478           corr(std,env)=+0.40 corr(|dstd|,env)=+0.31
+boca y1495           corr(std,env)=+0.19 corr(|dstd|,env)=+0.23
+olhos (300,1400)     corr(std,env)=+0.02 corr(|dstd|,env)=+0.13
+peito (300,1700)     corr(std,env)=+0.03 corr(|dstd|,env)=+0.03
+fundo (500,1400)     corr(std,env)=+0.02 corr(|dstd|,env)=+0.00
+poses (>=12 quadros) 74: mediana corr boca 0.67 | controle peito 0.04 | corr>=0.3: 63 (85%) | <0: 6
+fracos (<0.3): [(41.9, 'punhos_a', -0.79), (45.5, 'punhos_a', -0.18), (48.8, 'encolhe_ombros', -0.18), (62.9, 'maos_abertas', 0.02), (72.2, 'apontando_camera', -0.35), (73.6, 'bracos_cruzados_a', 0.18), (75.8, 'encolhe_ombros', -0.19), (77.0, 'hang_loose', -0.61), (106.5, 'encolhe_ombros', 0.27), (114.8, 'maos_abertas', 0.03), (128.7, 'oculos_escuros', 0.12)]
+std boca fala 63.7 silencio 60.1 | controle fala 30.5 silencio 28.7
