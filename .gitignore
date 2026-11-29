@@ -14,3 +14,6 @@ neve/*.png
 neve/render_*.log
 neve/package-lock.json
 neve/r_*.log
+neve/test2/
+neve/*_v1.json
+neve/*_v1.html
