@@ -27,3 +27,5 @@ neve/scene_v2.html
 __pycache__/
 *.wav
 *.m4a
+chuva/frames/
+chuva/render_*.log
