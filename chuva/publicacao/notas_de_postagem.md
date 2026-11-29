@@ -5,7 +5,7 @@ Formato: **vertical 1080x1920, 30 fps, 57,2 s** (`export/e-se-chovesse-por-um-an
 > **Leia antes de postar**
 > - **Sem dados do canal.** O "por que engaja" é avaliação minha a partir do conteúdo, não métrica. Nenhum número de alcance, retenção ou CTR foi medido ou estimado.
 > - **Hashtags não foram validadas por ferramenta** de palavras-chave: são sugestões.
-> - **Pendências do QA** (`chuva/qa/relatorio_qa.md`) afetam a publicação: voz mascarada por trovão/chuva em 4 trechos (P1), "26x" e "27x" na mesma fala (P2), barra "1 m" cortada no gráfico do mês 12 (P3). Veja "Riscos".
+> - **Pendências do QA** (`chuva/qa/relatorio_qa.md`): a voz mascarada (P1) foi corrigida com um remix (Whisper no MP4 final transcreve o roteiro; -14,0 LUFS, pico -2,9 dBFS). Seguem abertos "26x" e "27x" na mesma fala (P2) e a barra "1 m" cortada no mês 12 (P3). Veja "Riscos".
 > - Placeholders: `[CANAL]` = seu @. Substitua antes de publicar.
 
 ## Títulos (≤ 60 caracteres)
@@ -43,5 +43,5 @@ Fala L0: "Já choveu vinte e seis metros em um ano. Num lugar só." Na tela: med
 - **Razão 26x x 27x (QA P2):** é a mesma razão (26,5–26,7; F32/F34): 26x aos ~34 s (26 m ÷ chuva média ~1 m/ano) e 27x aos ~40,8 s (chover no planeta inteiro vs. ciclo real). Quem comentar "são dois números diferentes" tem razão aparente. Não repita só um deles na legenda sem o contexto; peça ao roteirista unificar ("quase 27 vezes") se for regravar.
 - **Recorde de 1860-61 (F4):** pluviômetro da época; NOAA diz que nem todos os dados foram verificados; o ano não é citado no vídeo (só no pin/legenda acima). Valor é lâmina de chuva caída, não nível da água (QA P10).
 - **Frases a checar:** "metade da safra" é "até" (F23: trigo -20 a -50%, soja até -50%); doenças são risco, não certeza (F20/F21); mês 3 (deslizamento) e mês 6 (lavoura) são narrativa ilustrativa, sem fonte de calendário; "5x a luz do Sol" é conservador (F35 dá ~6,2x) e depende de 340 W/m² não verificado.
-- **Qualidade técnica (QA):** voz mascarada em trechos (P1, ALTA): considere só publicar após remix; pico real -2,3 dBTP (folga 0,8 dB).
+- **Qualidade técnica (QA):** a voz mascarada (P1) foi corrigida no remix; reconferida por transcrição do MP4 final (-14,0 LUFS, pico -2,9 dBFS).
 - Sem termos sensíveis nem políticos; os dados de enchentes (RS 2024, Paquistão 2022) não aparecem no vídeo. Se citar nos comentários, use "mais de 170 mortes" (F30) com fonte.
