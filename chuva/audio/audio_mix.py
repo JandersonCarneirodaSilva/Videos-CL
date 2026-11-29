@@ -222,8 +222,10 @@ if __name__ == "__main__":
     m = measure(vin, -16)
     sh(["ffmpeg", "-y", "-i", vin, "-af", ln(-16, -2, m) + f",aresample={SR},pan=stereo|c0=c0|c1=c0,apad=whole_dur={DUR},atrim=0:{DUR}", OUT / "voz_n.wav"])
     side = "sidechaincompress=threshold=0.02:ratio=9:attack=20:release=500:makeup=1"
-    fc = (f"[0:a]asplit=2[vo][key];[1:a]volume=0.5,afade=t=in:d=0.8[mus];[mus][key]{side}[duck];"
-          f"[2:a]volume=0.55[rain];[3:a]volume=1.0[sfx];"
+    sider = "sidechaincompress=threshold=0.02:ratio=5:attack=15:release=350:makeup=1"
+    sidef = "sidechaincompress=threshold=0.02:ratio=3.5:attack=10:release=250:makeup=1"
+    fc = (f"[0:a]asplit=4[vo][key][key2][key3];[1:a]volume=0.5,afade=t=in:d=0.8[mus];[mus][key]{side}[duck];"
+          f"[2:a]volume=0.30[r0];[r0][key2]{sider}[rain];[3:a]volume=0.7[s0];[s0][key3]{sidef}[sfx];"
           f"[vo][duck][rain][sfx]amix=inputs=4:duration=longest:normalize=0,atrim=0:{DUR},apad=whole_dur={DUR}[mix]")
     sh(["ffmpeg", "-y", "-i", OUT / "voz_n.wav", "-i", OUT / "musica.wav", "-i", OUT / "chuva.wav", "-i", OUT / "sfx.wav",
         "-filter_complex", fc, "-map", "[mix]", "-ac", "2", "-ar", SR, OUT / "mix.wav"])

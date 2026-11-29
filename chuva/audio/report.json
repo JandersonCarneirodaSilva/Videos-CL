@@ -5,16 +5,16 @@
    "comp_ratio": 2.0,
    "folga_tp": -2.4,
    "limit": 0.708,
-   "lufs_aac": -14.1,
-   "lra_aac": 5.1,
-   "pico_aac_dbtp": -2.3,
+   "lufs_aac": -14.0,
+   "lra_aac": 1.7,
+   "pico_aac_dbtp": -2.9,
    "ok": true
   }
  ],
  "final_wav": {
   "lufs": -14.0,
-  "lra": 5.3,
-  "pico_amostra_db": -2.9,
+  "lra": 1.8,
+  "pico_amostra_db": -3.0,
   "dur": 57.2
  },
  "ducking": {
