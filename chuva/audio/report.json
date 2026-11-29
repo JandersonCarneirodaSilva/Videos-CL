@@ -1,0 +1,281 @@
+{
+ "tentativas": [
+  {
+   "comp_thr": 0.18,
+   "comp_ratio": 2.0,
+   "folga_tp": -2.4,
+   "limit": 0.708,
+   "lufs_aac": -14.1,
+   "lra_aac": 5.1,
+   "pico_aac_dbtp": -2.3,
+   "ok": true
+  }
+ ],
+ "final_wav": {
+  "lufs": -14.0,
+  "lra": 5.3,
+  "pico_amostra_db": -2.9,
+  "dur": 57.2
+ },
+ "ducking": {
+  "media_db_na_fala": 21.081584273496187,
+  "media_db_total": 19.801300800938403,
+  "frac_quadros_fala": 0.8061879743140689
+ },
+ "voz_antes": {
+  "input_i": "-16.24",
+  "input_tp": "-1.62",
+  "input_lra": "1.80",
+  "input_thresh": "-26.60",
+  "output_i": "-16.07",
+  "output_tp": "-2.00",
+  "output_lra": "1.70",
+  "output_thresh": "-26.40",
+  "normalization_type": "dynamic",
+  "target_offset": "0.07"
+ },
+ "cenas": [
+  {
+   "id": "hook",
+   "t0": 0,
+   "t1": 4.182,
+   "chuva": 0.15,
+   "agua_m": 0,
+   "rms_db_camada_chuva": -32.25328815964967
+  },
+  {
+   "id": "pedido",
+   "t0": 4.182,
+   "t1": 10.599,
+   "chuva": 0.45,
+   "agua_m": 0,
+   "rms_db_camada_chuva": -25.248194913311185
+  },
+  {
+   "id": "mes1",
+   "t0": 10.599,
+   "t1": 16.643,
+   "chuva": 0.8,
+   "agua_m": 0.4,
+   "rms_db_camada_chuva": -18.22114995796258
+  },
+  {
+   "id": "mes3",
+   "t0": 16.643,
+   "t1": 23.399,
+   "chuva": 0.9,
+   "agua_m": 0.8,
+   "rms_db_camada_chuva": -16.405420454123785
+  },
+  {
+   "id": "mes6",
+   "t0": 23.399,
+   "t1": 30.948,
+   "chuva": 0.75,
+   "agua_m": 2.0,
+   "rms_db_camada_chuva": -16.629663752890373
+  },
+  {
+   "id": "mes12",
+   "t0": 30.948,
+   "t1": 37.384,
+   "chuva": 1.0,
+   "agua_m": 4.0,
+   "rms_db_camada_chuva": -12.746610956273605
+  },
+  {
+   "id": "realidade_a",
+   "t0": 37.384,
+   "t1": 43.282,
+   "chuva": 0,
+   "agua_m": 0,
+   "rms_db_camada_chuva": -29.26281547769396
+  },
+  {
+   "id": "realidade_b",
+   "t0": 43.282,
+   "t1": 50.351,
+   "chuva": 0,
+   "agua_m": 0,
+   "rms_db_camada_chuva": -26.913585289834437
+  },
+  {
+   "id": "gatilho",
+   "t0": 50.351,
+   "t1": 57.2,
+   "chuva": 0,
+   "agua_m": 0,
+   "rms_db_camada_chuva": -29.68111334646101
+  }
+ ],
+ "cues": [
+  {
+   "tipo": "trovao (estalo+grave)",
+   "t": 0.1
+  },
+  {
+   "tipo": "pop",
+   "t": 0.66
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 3.1
+  },
+  {
+   "tipo": "whoosh",
+   "t": 4.2
+  },
+  {
+   "tipo": "gota",
+   "t": 4.432
+  },
+  {
+   "tipo": "pop",
+   "t": 5.142
+  },
+  {
+   "tipo": "pop",
+   "t": 8.782
+  },
+  {
+   "tipo": "whoosh",
+   "t": 10.5
+  },
+  {
+   "tipo": "gota",
+   "t": 11.869
+  },
+  {
+   "tipo": "pop",
+   "t": 12.209
+  },
+  {
+   "tipo": "whoosh",
+   "t": 15.709
+  },
+  {
+   "tipo": "whoosh",
+   "t": 16.55
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 18.263
+  },
+  {
+   "tipo": "relampago (estalo do flash)",
+   "t": 20.9
+  },
+  {
+   "tipo": "trovao (estalo+grave)",
+   "t": 20.9
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 20.963
+  },
+  {
+   "tipo": "pop",
+   "t": 22.103
+  },
+  {
+   "tipo": "whoosh",
+   "t": 23.3
+  },
+  {
+   "tipo": "pop",
+   "t": 26.409
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 28.329
+  },
+  {
+   "tipo": "sino",
+   "t": 29.849
+  },
+  {
+   "tipo": "whoosh",
+   "t": 30.9
+  },
+  {
+   "tipo": "relampago (estalo do flash)",
+   "t": 31.3
+  },
+  {
+   "tipo": "trovao (estalo+grave)",
+   "t": 31.3
+  },
+  {
+   "tipo": "pop",
+   "t": 32.298
+  },
+  {
+   "tipo": "pop",
+   "t": 34.278
+  },
+  {
+   "tipo": "relampago (estalo do flash)",
+   "t": 35.2
+  },
+  {
+   "tipo": "trovao grave (flash+0,5 s)",
+   "t": 35.7
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 35.778
+  },
+  {
+   "tipo": "whoosh",
+   "t": 37.3
+  },
+  {
+   "tipo": "sino",
+   "t": 39.264
+  },
+  {
+   "tipo": "pop",
+   "t": 40.844
+  },
+  {
+   "tipo": "whoosh",
+   "t": 43.2
+  },
+  {
+   "tipo": "pop",
+   "t": 44.522
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 46.502
+  },
+  {
+   "tipo": "pop",
+   "t": 48.382
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 49.582
+  },
+  {
+   "tipo": "whoosh",
+   "t": 50.3
+  },
+  {
+   "tipo": "sino",
+   "t": 50.601
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 52.521
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 54.561
+  },
+  {
+   "tipo": "pop",
+   "t": 55.881
+  }
+ ]
+}
