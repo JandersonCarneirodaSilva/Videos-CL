@@ -1,2 +1,14 @@
 work/
 *.mp4
+ref/
+neve/node_modules/
+neve/models/
+neve/frames/
+neve/test/
+neve/speed/
+neve/audio/
+neve/*.mp4
+neve/*.png
+!neve/boneco.png
+neve/render_*.log
+neve/package-lock.json
