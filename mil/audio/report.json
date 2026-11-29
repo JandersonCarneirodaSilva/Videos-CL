@@ -7,7 +7,7 @@
    "limit": 0.708,
    "lufs_aac": -14.0,
    "lra_aac": 1.9,
-   "pico_aac_dbtp": -2.8,
+   "pico_aac_dbtp": -2.7,
    "ok": true
   }
  ],
@@ -18,14 +18,14 @@
   "dur": 134.0
  },
  "ducking": {
-  "media_db_na_fala": 28.212387928957153,
-  "media_db_total": 26.728126451895946,
+  "media_db_na_fala": 28.212469152309342,
+  "media_db_total": 26.728243195323913,
   "frac_quadros_fala": 0.7929833291863647
  },
  "voz_sobre_resto_300_3400": {
-  "mediana_db": 42.72173306898469,
-  "p5_db": 27.0441025269481,
-  "minimo_db": 17.45896401636387,
+  "mediana_db": 42.69242203438498,
+  "p5_db": 26.88142724052198,
+  "minimo_db": 17.45474052529728,
   "janelas": 931,
   "piores": [
    [
@@ -34,19 +34,19 @@
    ],
    [
     4.5,
-    19.2
+    17.6
+   ],
+   [
+    103.9,
+    18.5
    ],
    [
     30.6,
-    19.5
+    19.6
    ],
    [
     64.4,
     20.1
-   ],
-   [
-    126.4,
-    20.9
    ]
   ]
  },
@@ -71,7 +71,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -31.849278945123466
+   "rms_db_ambiente": -31.838438785911798
   },
   {
    "id": "premissa",
@@ -81,7 +81,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -32.864936957240865
+   "rms_db_ambiente": -32.85409679803357
   },
   {
    "id": "somem",
@@ -91,7 +91,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -31.157654928330413
+   "rms_db_ambiente": -31.146814769116304
   },
   {
    "id": "resto",
@@ -101,7 +101,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -32.33816435053648
+   "rms_db_ambiente": -32.327324191326795
   },
   {
    "id": "dia1",
@@ -111,27 +111,27 @@
     0,
     0
    ],
-   "rms_db_ambiente": -30.251205683306907
+   "rms_db_ambiente": -30.240365524090137
   },
   {
    "id": "usina",
    "t0": 21.25,
-   "t1": 27.23,
+   "t1": 27.79,
    "chuva": [
     0,
     0
    ],
-   "rms_db_ambiente": -48.79322826669561
+   "rms_db_ambiente": -49.3269324687526
   },
   {
    "id": "metro",
-   "t0": 27.23,
+   "t0": 27.79,
    "t1": 30.26,
    "chuva": [
     0,
     0
    ],
-   "rms_db_ambiente": -32.17344045633243
+   "rms_db_ambiente": -34.16026932093032
   },
   {
    "id": "piscinas",
@@ -141,7 +141,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -24.637687916115834
+   "rms_db_ambiente": -24.626757649213044
   },
   {
    "id": "ratos",
@@ -151,7 +151,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -25.65514348909496
+   "rms_db_ambiente": -25.644357538037866
   },
   {
    "id": "bichos",
@@ -161,7 +161,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -40.84929351968248
+   "rms_db_ambiente": -40.83796858107959
   },
   {
    "id": "raizes",
@@ -171,7 +171,7 @@
     0.5,
     0.5
    ],
-   "rms_db_ambiente": -35.11975386476757
+   "rms_db_ambiente": -35.11003632190923
   },
   {
    "id": "incendio",
@@ -181,7 +181,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -40.01422299408917
+   "rms_db_ambiente": -40.453266901877136
   },
   {
    "id": "floresta",
@@ -191,7 +191,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -44.76876912777804
+   "rms_db_ambiente": -44.6489972825878
   },
   {
    "id": "pripyat",
@@ -201,7 +201,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -43.370076251695224
+   "rms_db_ambiente": -43.36123532872658
   },
   {
    "id": "arvores",
@@ -211,7 +211,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -52.011433258031005
+   "rms_db_ambiente": -52.002006701629654
   },
   {
    "id": "lobos",
@@ -221,7 +221,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -46.30940879985189
+   "rms_db_ambiente": -46.297621844787756
   },
   {
    "id": "concreto",
@@ -231,7 +231,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -36.3568275763084
+   "rms_db_ambiente": -36.34598741712695
   },
   {
    "id": "pontes",
@@ -241,7 +241,7 @@
     0.6,
     0.6
    ],
-   "rms_db_ambiente": -32.58539263066302
+   "rms_db_ambiente": -32.57438579451205
   },
   {
    "id": "ano300",
@@ -251,7 +251,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -48.96520159977995
+   "rms_db_ambiente": -48.95182854859884
   },
   {
    "id": "radio",
@@ -261,7 +261,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -59.54680367303277
+   "rms_db_ambiente": -59.52996564563462
   },
   {
    "id": "seculos",
@@ -271,7 +271,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -47.8079618064817
+   "rms_db_ambiente": -47.752467110644105
   },
   {
    "id": "ano1000",
@@ -281,7 +281,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -43.79283327678224
+   "rms_db_ambiente": -43.766886950954635
   },
   {
    "id": "rushmore",
@@ -291,7 +291,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -38.09922170089105
+   "rms_db_ambiente": -38.0918458201321
   },
   {
    "id": "plastico",
@@ -301,57 +301,57 @@
     0,
     0
    ],
-   "rms_db_ambiente": -36.125019990331985
+   "rms_db_ambiente": -36.11417983114811
   },
   {
    "id": "plutonio",
    "t0": 100.17,
-   "t1": 103.29,
+   "t1": 103.72,
    "chuva": [
     0,
     0
    ],
-   "rms_db_ambiente": -32.71099749948442
+   "rms_db_ambiente": -33.060756809752064
   },
   {
    "id": "oceano",
-   "t0": 103.29,
-   "t1": 109.0,
+   "t0": 103.72,
+   "t1": 109.62,
    "chuva": [
     0,
     0
    ],
-   "rms_db_ambiente": -36.104620693714566
+   "rms_db_ambiente": -35.65896753169131
   },
   {
    "id": "ceu",
-   "t0": 109.0,
-   "t1": 115.98,
+   "t0": 109.62,
+   "t1": 116.445,
    "chuva": [
     0,
     0
    ],
-   "rms_db_ambiente": -55.240485803578466
+   "rms_db_ambiente": -40.72436304453816
   },
   {
    "id": "reencontro",
-   "t0": 115.98,
-   "t1": 122.35,
+   "t0": 116.445,
+   "t1": 122.74,
    "chuva": [
     0,
     0
    ],
-   "rms_db_ambiente": -50.128723977730196
+   "rms_db_ambiente": -50.56014319953066
   },
   {
    "id": "aviso",
-   "t0": 122.35,
+   "t0": 122.74,
    "t1": 126.6,
    "chuva": [
     0,
     0
    ],
-   "rms_db_ambiente": -49.19778257316516
+   "rms_db_ambiente": -48.76934712033855
   },
   {
    "id": "gatilho",
@@ -361,7 +361,7 @@
     0,
     0
    ],
-   "rms_db_ambiente": -38.13400205135531
+   "rms_db_ambiente": -38.123173106522394
   }
  ],
  "cues": [
@@ -391,7 +391,7 @@
   },
   {
    "tipo": "pop leve (adesivo)",
-   "t": 12.109
+   "t": 12.55
   },
   {
    "tipo": "pop leve (adesivo)",
@@ -451,7 +451,7 @@
   },
   {
    "tipo": "pop leve (adesivo)",
-   "t": 33.505
+   "t": 33.745
   },
   {
    "tipo": "whoosh",
@@ -531,7 +531,7 @@
   },
   {
    "tipo": "pop leve (adesivo)",
-   "t": 69.505
+   "t": 69.84
   },
   {
    "tipo": "desmoronar",
@@ -591,7 +591,7 @@
   },
   {
    "tipo": "pop leve (adesivo)",
-   "t": 91.139
+   "t": 91.6
   },
   {
    "tipo": "pop leve (adesivo)",
@@ -627,7 +627,7 @@
   },
   {
    "tipo": "grilos",
-   "t": 109.257
+   "t": 109.87
   },
   {
    "tipo": "estrelas",
@@ -635,7 +635,7 @@
   },
   {
    "tipo": "pop",
-   "t": 113.614
+   "t": 113.98
   },
   {
    "tipo": "whoosh",
@@ -643,7 +643,7 @@
   },
   {
    "tipo": "pop leve (adesivo)",
-   "t": 116.832
+   "t": 117.06
   },
   {
    "tipo": "passaros",

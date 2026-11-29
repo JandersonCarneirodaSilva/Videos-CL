@@ -10,7 +10,7 @@ const ROOT=path.resolve(__dirname,'../..'); const MIME={'.html':'text/html','.js
   p.on('console',m=>{const t=m.text(); if(!/GPU stall|ReadPixels/.test(t))console.log('[page]',t.slice(0,300))}); p.on('pageerror',e=>console.log('[erro]',e.message.slice(0,600)));
   await p.route('http://render.local/**',r=>{const u=new URL(r.request().url()); const f=path.join(ROOT,decodeURIComponent(u.pathname));
     if(fs.existsSync(f)&&fs.statSync(f).isFile())r.fulfill({body:fs.readFileSync(f),contentType:MIME[path.extname(f)]||'application/octet-stream'}); else r.fulfill({status:404,body:'nf'})});
-  await p.goto('http://render.local/mil/modules/world_test.html'+(process.argv[3]||'')); await p.waitForFunction(()=>window.__ready||window.__err,null,{timeout:180000});
+  await p.goto('http://render.local/mil/modules/world_test.html'+((process.argv[3]&&process.argv[3][0]==='?'?process.argv[3]:''))); await p.waitForFunction(()=>window.__ready||window.__err,null,{timeout:180000});
   const nm=t=>`t_${String(t).replace('.','_')}.jpg`;
   const shot=async(t,name)=>{await p.evaluate(t=>window.renderAt(t),t); await p.screenshot({path:`${out}/${name}`,type:'jpeg',quality:86})};
   const mids=tl.cenas.map(c=>+(c.t0+(c.t1-c.t0)*0.55).toFixed(2));

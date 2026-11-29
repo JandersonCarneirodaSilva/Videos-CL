@@ -14,3 +14,12 @@ Da timeline (de/para suave + deriva), `setViewOffset(W,H,0,0.2H,W,H)`. Adicionei
 - Cenas de rua (ratos, raizes, bichos, lobos, concreto, aviso) ficam muito proximas; vegetacao ainda tapa parte em concreto/ano1000/plastico/aviso.
 - Chamas sao cones (parecem chapeus), fumaca escura; "usina" e "plutonio" mostram so parte da usina; ponte pouco visivel em "pontes".
 - Zona do boneco/legenda nao foi verificada quantitativamente; assunto no terco superior. Sem texto 3D alem de "M" e "CO2".
+
+## Revisao pos-QA (A2, M2, M5, M6, Rushmore)
+- Cameras por id (CAMFIX) com assunto legivel: raizes (plano medio, rachaduras grandes no asfalto), pripyat (roda-gigante e predios nevados, sinal "M" oculto), lobos (rua, mato baixo), concreto (fachada com rachaduras e manchas de ferrugem de armadura), ano1000 (base de pedra, estatua verde-azulada, cacos de vidro), plastico (garrafas/sacolas virando po colorido, sem lixo/animais), oceano (mar, moleculas de CO2 caindo, medidor), aviso.
+- Densidade de arvores/mato/arbustos por cena (DENS) para tirar primeiro plano; animais e nuvens ocultos onde atrapalham.
+- Medidor: cena radio cai a ~3% (quase vazio) em ~66% da cena (no "zero virgula um por cento"); cena plutonio mostra 97% (barra roxa); topo do medidor fica abaixo de y600.
+- Gancho: poca/inundacao na rua sobe com agua_metro e agua visivel na boca do metro desde o inicio; camera desce do alto ate a entrada com o corte do subsolo.
+- Ultimos 45 s: luz/tom variados (ano1000 dourado/outonal, rushmore dourado, plastico nublado, aviso poeirento outonal, ceu noite, gatilho quente), 3 tipos de enquadramento (aerea, detalhe, plano medio).
+- Rushmore: 4 rostos inteiros em y ~450-680, nuvem removida.
+- Medicao: ~435 ms/quadro medio (max 563, sem o 1o), determinismo 25/25.
