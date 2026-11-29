@@ -691,7 +691,7 @@
    "nome": "pulo"
   },
   {
-   "t": 22.02,
+   "t": 22.66,
    "tipo": "adesivo",
    "emoji": "⚡",
    "texto": "Energia do pulo",
@@ -701,18 +701,18 @@
    "dur": 1.8
   },
   {
-   "t": 22.98,
+   "t": 23.36,
    "tipo": "numero_grande",
    "texto": "360 t",
    "dur": 2.4
   },
   {
-   "t": 22.98,
+   "t": 23.36,
    "tipo": "sfx",
    "nome": "pop"
   },
   {
-   "t": 26.09,
+   "t": 26.16,
    "tipo": "adesivo",
    "emoji": "🧨",
    "texto": "TNT",
@@ -788,18 +788,18 @@
    "nome": "thump"
   },
   {
-   "t": 33.82,
+   "t": 34.13,
    "tipo": "numero_grande",
    "texto": "9 km/h",
    "dur": 2.2
   },
   {
-   "t": 33.82,
+   "t": 34.13,
    "tipo": "sfx",
    "nome": "pop"
   },
   {
-   "t": 35.77,
+   "t": 36.2,
    "tipo": "adesivo",
    "emoji": "🪜",
    "texto": "Como descer um degrau",
