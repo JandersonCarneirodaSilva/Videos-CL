@@ -1,0 +1,13 @@
+{
+ "duracao_s": 19.55,
+ "capa_texto": "E SE A HUMANIDADE SUMISSE POR 1000 ANOS?",
+ "trechos": [[0, 4.17], [17.08, 21.25], [61.0, 64.12], [109.0, 113.15], [126.85, 130.8]],
+ "estrutura": [
+  "gancho (metro de Nova York alagaria em cerca de 2 dias)",
+  "fato 1: primeiro dia, a rede cai e as luzes se apagam",
+  "fato 2: lobos e cavalos selvagens em Chernobyl",
+  "visual: ano 1000, a Via Lactea sem luzes",
+  "convite: Qual e o proximo 'e se'? Muito calor?"
+ ],
+ "fonte": "mil/timeline.json (tempos do video final; cada trecho comeca e termina em fronteira de cena ou fala)"
+}

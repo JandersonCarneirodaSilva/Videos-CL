@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#000;overflow:hidden}
+  #stage{position:absolute;left:0;top:0}
+  #ui{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;pointer-events:none;font-family:'Inter',sans-serif;font-weight:900;color:#fff}
+  #layer-overlay,#layer-host,#layer-caps{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style></head>
+<body>
+<canvas id="stage"></canvas>
+<div id="ui"><div id="layer-host"></div><div id="layer-overlay"></div><div id="layer-caps"></div></div>
+<script type="importmap">{"imports":{"three":"/neve/node_modules/three/build/three.module.js","three/addons/":"/neve/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Integrador do diretor: liga world.js (3D), host.js (boneco), captions.js (legendas) e overlay.js (HUD/adesivos/numeros).
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const Q = new URLSearchParams(location.search), W = +Q.get('w') || 1080, H = +Q.get('h') || 1920;
+document.getElementById('ui').style.transform = `scale(${W / 1080})`;
+const j = u => fetch(u).then(r => r.json());
+const [timeline, words] = await Promise.all([j('/mil/timeline.json'), j('/mil/voz/words.json')]);
+const canvas = document.getElementById('stage');
+const [{ createWorld }, { createHost }, { createCaptions }, { createOverlay }] = await Promise.all(
+  ['world', 'host', 'captions', 'overlay'].map(m => import(`/mil/modules/${m}.js`)));
+const world = await createWorld({ THREE, RoundedBoxGeometry, canvas, W, H, timeline });
+const host = await createHost({ root: document.getElementById('layer-host'), posesUrl: '/assets/personagem/poses.json', envUrl: '/mil/voz/env.json', timeline, W: 1080, H: 1920 });
+const caps = createCaptions({ root: document.getElementById('layer-caps'), words, timeline });
+const overlay = createOverlay({ root: document.getElementById('layer-overlay'), timeline });
+await document.fonts.ready;
+window.renderAt = t => { world.render(t); host.update(t); overlay.update(t); caps.update(t); return true; };
+window.__dur = timeline.duracao; window.__ready = true;
+</script></body></html>

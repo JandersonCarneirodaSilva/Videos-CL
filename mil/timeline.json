@@ -1,0 +1,3236 @@
+{
+ "duracao": 134.0,
+ "fps": 30,
+ "cenas": [
+  {
+   "id": "hook",
+   "t0": 0,
+   "t1": 4.17,
+   "mes": 0,
+   "camera": {
+    "de": {
+     "pos": [
+      46,
+      30,
+      56
+     ],
+     "olhar": [
+      0,
+      6,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      10,
+      5,
+      26
+     ],
+     "olhar": [
+      0,
+      1,
+      10
+     ],
+     "fov": 42
+    }
+   },
+   "luz": {
+    "hora": "nublado",
+    "ceu": "#b9c6d2",
+    "hemi": 1.0,
+    "sol": 1.2,
+    "neblina": [
+     50,
+     120
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 0,
+    "luzes": 1,
+    "gente": 0.8,
+    "agua_metro": {
+     "de": 0,
+     "para": 0.5
+    },
+    "corte_subsolo": {
+     "de": 0.3,
+     "para": 0.9
+    },
+    "vegetacao": 0.05,
+    "ruina": 0,
+    "animais": 0.05
+   },
+   "hud": {
+    "pilula": "E SE...?",
+    "medidores": false
+   }
+  },
+  {
+   "id": "premissa",
+   "t0": 4.17,
+   "t1": 8.8,
+   "mes": 0,
+   "camera": {
+    "de": {
+     "pos": [
+      34,
+      14,
+      46
+     ],
+     "olhar": [
+      0,
+      12,
+      0
+     ],
+     "fov": 48
+    },
+    "para": {
+     "pos": [
+      26,
+      11,
+      38
+     ],
+     "olhar": [
+      0,
+      12,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 0,
+    "luzes": 1,
+    "gente": 0.8,
+    "vegetacao": 0.05,
+    "ruina": 0,
+    "animais": 0.05
+   },
+   "hud": {
+    "pilula": "A PREMISSA",
+    "medidores": false
+   }
+  },
+  {
+   "id": "somem",
+   "t0": 8.8,
+   "t1": 13.92,
+   "mes": 0,
+   "camera": {
+    "de": {
+     "pos": [
+      8,
+      4,
+      30
+     ],
+     "olhar": [
+      0,
+      6,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      14,
+      6,
+      24
+     ],
+     "olhar": [
+      0,
+      7,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 0,
+    "luzes": 1,
+    "gente": {
+     "de": 0.8,
+     "para": 0
+    },
+    "vegetacao": 0.05,
+    "ruina": 0,
+    "animais": 0.05
+   },
+   "hud": {
+    "pilula": "A PREMISSA",
+    "medidores": false
+   }
+  },
+  {
+   "id": "resto",
+   "t0": 13.92,
+   "t1": 17.08,
+   "mes": 0,
+   "camera": {
+    "de": {
+     "pos": [
+      -40,
+      22,
+      40
+     ],
+     "olhar": [
+      0,
+      10,
+      0
+     ],
+     "fov": 48
+    },
+    "para": {
+     "pos": [
+      -20,
+      16,
+      50
+     ],
+     "olhar": [
+      0,
+      10,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 0,
+    "luzes": 1,
+    "gente": 0,
+    "vegetacao": 0.05,
+    "ruina": 0,
+    "animais": {
+     "de": 0.05,
+     "para": 0.15
+    },
+    "lixo": 1
+   },
+   "hud": {
+    "pilula": "A PREMISSA",
+    "medidores": false
+   }
+  },
+  {
+   "id": "dia1",
+   "t0": 17.08,
+   "t1": 21.25,
+   "mes": 1,
+   "camera": {
+    "de": {
+     "pos": [
+      30,
+      18,
+      40
+     ],
+     "olhar": [
+      0,
+      12,
+      0
+     ],
+     "fov": 46
+    },
+    "para": {
+     "pos": [
+      26,
+      16,
+      34
+     ],
+     "olhar": [
+      0,
+      10,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ],
+    "para": {
+     "ceu": "#ff9f6e",
+     "hemi": 0.75,
+     "sol": 1.2,
+     "neblina": [
+      60,
+      140
+     ]
+    }
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 0.003,
+    "luzes": {
+     "de": 1,
+     "para": 0
+    },
+    "gente": 0,
+    "vegetacao": 0.05,
+    "ruina": 0
+   },
+   "hud": {
+    "pilula": "DIA 1",
+    "medidores": false
+   }
+  },
+  {
+   "id": "usina",
+   "t0": 21.25,
+   "t1": 27.23,
+   "mes": 1,
+   "camera": {
+    "de": {
+     "pos": [
+      96,
+      14,
+      -4
+     ],
+     "olhar": [
+      70,
+      10,
+      -30
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      84,
+      10,
+      -12
+     ],
+     "olhar": [
+      70,
+      9,
+      -30
+     ],
+     "fov": 44
+    }
+   },
+   "luz": {
+    "hora": "noite",
+    "ceu": "#0a1030",
+    "hemi": 0.4,
+    "sol": 0.3,
+    "neblina": [
+     60,
+     140
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 0.003,
+    "luzes": 0,
+    "noite": 1,
+    "estrelas": 0.2,
+    "reator": {
+     "de": 1,
+     "para": 0
+    },
+    "vegetacao": 0.05,
+    "ruina": 0
+   },
+   "hud": {
+    "pilula": "DIA 1",
+    "medidores": false
+   }
+  },
+  {
+   "id": "metro",
+   "t0": 27.23,
+   "t1": 30.26,
+   "mes": 1,
+   "camera": {
+    "de": {
+     "pos": [
+      0,
+      -2,
+      30
+     ],
+     "olhar": [
+      0,
+      -4,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      0,
+      -4,
+      20
+     ],
+     "olhar": [
+      0,
+      -5,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "noite",
+    "ceu": "#0a1030",
+    "hemi": 0.4,
+    "sol": 0.3,
+    "neblina": [
+     60,
+     140
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 0.004,
+    "luzes": 0,
+    "noite": 1,
+    "corte_subsolo": 1,
+    "agua_metro": {
+     "de": 0,
+     "para": 0.4
+    },
+    "ruina": 0
+   },
+   "hud": {
+    "pilula": "DIA 1",
+    "medidores": false
+   }
+  },
+  {
+   "id": "piscinas",
+   "t0": 30.26,
+   "t1": 35.25,
+   "mes": 1,
+   "camera": {
+    "de": {
+     "pos": [
+      -14,
+      -3,
+      18
+     ],
+     "olhar": [
+      0,
+      -5,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      -6,
+      -4,
+      10
+     ],
+     "olhar": [
+      0,
+      -4.5,
+      2
+     ],
+     "fov": 42
+    }
+   },
+   "luz": {
+    "hora": "noite",
+    "ceu": "#0a1030",
+    "hemi": 0.4,
+    "sol": 0.3,
+    "neblina": [
+     60,
+     140
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 0.005,
+    "luzes": 0,
+    "noite": 1,
+    "corte_subsolo": 1,
+    "agua_metro": {
+     "de": 0.4,
+     "para": 1
+    },
+    "ruina": 0
+   },
+   "hud": {
+    "pilula": "DIA 1",
+    "medidores": false
+   }
+  },
+  {
+   "id": "ratos",
+   "t0": 35.25,
+   "t1": 39.3,
+   "mes": 2,
+   "camera": {
+    "de": {
+     "pos": [
+      6,
+      2,
+      22
+     ],
+     "olhar": [
+      0,
+      3,
+      10
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      3,
+      1.5,
+      16
+     ],
+     "olhar": [
+      0,
+      2,
+      10
+     ],
+     "fov": 44
+    }
+   },
+   "luz": {
+    "hora": "nublado",
+    "ceu": "#b9c6d2",
+    "hemi": 1.0,
+    "sol": 1.2,
+    "neblina": [
+     50,
+     120
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1,
+    "luzes": 0,
+    "lixo": {
+     "de": 1,
+     "para": 0.7
+    },
+    "animais": {
+     "de": 0.1,
+     "para": 0.2
+    },
+    "vegetacao": 0.15,
+    "ruina": 0.05,
+    "agua_metro": 1
+   },
+   "hud": {
+    "pilula": "ANO 1",
+    "medidores": false
+   }
+  },
+  {
+   "id": "bichos",
+   "t0": 39.3,
+   "t1": 42.45,
+   "mes": 2,
+   "camera": {
+    "de": {
+     "pos": [
+      -12,
+      5,
+      28
+     ],
+     "olhar": [
+      0,
+      4,
+      6
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      -6,
+      4,
+      20
+     ],
+     "olhar": [
+      0,
+      4,
+      6
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1,
+    "luzes": 0,
+    "animais": {
+     "de": 0.2,
+     "para": 0.4
+    },
+    "vegetacao": 0.2,
+    "mato": 0.2,
+    "ruina": 0.05
+   },
+   "hud": {
+    "pilula": "ANO 1",
+    "medidores": false
+   }
+  },
+  {
+   "id": "raizes",
+   "t0": 42.45,
+   "t1": 46.55,
+   "mes": 3,
+   "camera": {
+    "de": {
+     "pos": [
+      4,
+      1.5,
+      16
+     ],
+     "olhar": [
+      0,
+      0.5,
+      10
+     ],
+     "fov": 40
+    },
+    "para": {
+     "pos": [
+      3,
+      3,
+      14
+     ],
+     "olhar": [
+      0,
+      1,
+      10
+     ],
+     "fov": 40
+    }
+   },
+   "luz": {
+    "hora": "chuva",
+    "ceu": "#7d8fa3",
+    "hemi": 0.8,
+    "sol": 0.7,
+    "neblina": [
+     30,
+     90
+    ]
+   },
+   "clima": {
+    "chuva": 0.5,
+    "relampago": false,
+    "ano": {
+     "de": 5,
+     "para": 15
+    },
+    "vegetacao": {
+     "de": 0.2,
+     "para": 0.4
+    },
+    "mato": {
+     "de": 0.3,
+     "para": 0.5
+    },
+    "rachaduras": {
+     "de": 0.2,
+     "para": 0.8
+    },
+    "ruina": {
+     "de": 0.1,
+     "para": 0.2
+    },
+    "animais": 0.4
+   },
+   "hud": {
+    "pilula": "ANOS",
+    "medidores": false
+   }
+  },
+  {
+   "id": "incendio",
+   "t0": 46.55,
+   "t1": 49.98,
+   "mes": 3,
+   "camera": {
+    "de": {
+     "pos": [
+      26,
+      12,
+      30
+     ],
+     "olhar": [
+      0,
+      10,
+      0
+     ],
+     "fov": 48
+    },
+    "para": {
+     "pos": [
+      20,
+      10,
+      24
+     ],
+     "olhar": [
+      0,
+      12,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "anoitecer",
+    "ceu": "#ff9f6e",
+    "hemi": 0.75,
+    "sol": 1.2,
+    "neblina": [
+     60,
+     140
+    ],
+    "para": {
+     "ceu": "#0a1030",
+     "hemi": 0.4,
+     "sol": 0.3,
+     "neblina": [
+      60,
+      140
+     ]
+    }
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": true,
+    "ano": {
+     "de": 15,
+     "para": 20
+    },
+    "fogo": {
+     "de": 0,
+     "para": 1
+    },
+    "noite": {
+     "de": 0.3,
+     "para": 0.7
+    },
+    "vegetacao": 0.4,
+    "ruina": {
+     "de": 0.2,
+     "para": 0.3
+    },
+    "animais": 0.4
+   },
+   "hud": {
+    "pilula": "ANOS",
+    "medidores": false
+   }
+  },
+  {
+   "id": "floresta",
+   "t0": 49.98,
+   "t1": 53.33,
+   "mes": 4,
+   "camera": {
+    "de": {
+     "pos": [
+      40,
+      40,
+      50
+     ],
+     "olhar": [
+      0,
+      8,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      24,
+      16,
+      34
+     ],
+     "olhar": [
+      0,
+      10,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": {
+     "de": 20,
+     "para": 35
+    },
+    "fogo": 0.1,
+    "vegetacao": {
+     "de": 0.5,
+     "para": 0.75
+    },
+    "mato": {
+     "de": 0.5,
+     "para": 0.8
+    },
+    "ruina": {
+     "de": 0.3,
+     "para": 0.4
+    },
+    "animais": 0.5
+   },
+   "hud": {
+    "pilula": "DÉCADAS",
+    "medidores": false
+   }
+  },
+  {
+   "id": "pripyat",
+   "t0": 53.33,
+   "t1": 56.94,
+   "mes": 4,
+   "camera": {
+    "de": {
+     "pos": [
+      -18,
+      6,
+      30
+     ],
+     "olhar": [
+      0,
+      12,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      -10,
+      8,
+      22
+     ],
+     "olhar": [
+      0,
+      13,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "neve",
+    "ceu": "#dfe8f2",
+    "hemi": 1.1,
+    "sol": 1.0,
+    "neblina": [
+     40,
+     100
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": {
+     "de": 33,
+     "para": 36
+    },
+    "neve": 0.5,
+    "vegetacao": 0.75,
+    "mato": 0.8,
+    "ruina": 0.4,
+    "animais": 0.5
+   },
+   "hud": {
+    "pilula": "DÉCADAS",
+    "medidores": false
+   }
+  },
+  {
+   "id": "arvores",
+   "t0": 56.94,
+   "t1": 61.0,
+   "mes": 4,
+   "camera": {
+    "de": {
+     "pos": [
+      10,
+      3,
+      26
+     ],
+     "olhar": [
+      0,
+      10,
+      2
+     ],
+     "fov": 56
+    },
+    "para": {
+     "pos": [
+      6,
+      4,
+      18
+     ],
+     "olhar": [
+      0,
+      12,
+      2
+     ],
+     "fov": 52
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": {
+     "de": 36,
+     "para": 40
+    },
+    "vegetacao": {
+     "de": 0.8,
+     "para": 0.9
+    },
+    "mato": 0.9,
+    "ruina": 0.45,
+    "animais": 0.5
+   },
+   "hud": {
+    "pilula": "DÉCADAS",
+    "medidores": false
+   }
+  },
+  {
+   "id": "lobos",
+   "t0": 61.0,
+   "t1": 64.12,
+   "mes": 4,
+   "camera": {
+    "de": {
+     "pos": [
+      -6,
+      2,
+      24
+     ],
+     "olhar": [
+      0,
+      3,
+      8
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      -2,
+      2,
+      18
+     ],
+     "olhar": [
+      0,
+      3,
+      8
+     ],
+     "fov": 44
+    }
+   },
+   "luz": {
+    "hora": "anoitecer",
+    "ceu": "#ff9f6e",
+    "hemi": 0.75,
+    "sol": 1.2,
+    "neblina": [
+     60,
+     140
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": {
+     "de": 40,
+     "para": 50
+    },
+    "vegetacao": 0.9,
+    "mato": 0.9,
+    "ruina": 0.5,
+    "animais": {
+     "de": 0.6,
+     "para": 0.9
+    },
+    "noite": 0.4
+   },
+   "hud": {
+    "pilula": "DÉCADAS",
+    "medidores": false
+   }
+  },
+  {
+   "id": "concreto",
+   "t0": 64.12,
+   "t1": 68.75,
+   "mes": 4,
+   "camera": {
+    "de": {
+     "pos": [
+      18,
+      6,
+      22
+     ],
+     "olhar": [
+      0,
+      8,
+      0
+     ],
+     "fov": 42
+    },
+    "para": {
+     "pos": [
+      12,
+      5,
+      16
+     ],
+     "olhar": [
+      0,
+      9,
+      0
+     ],
+     "fov": 40
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": {
+     "de": 50,
+     "para": 100
+    },
+    "vegetacao": 0.9,
+    "ruina": {
+     "de": 0.4,
+     "para": 0.55
+    },
+    "ferrugem": {
+     "de": 0.3,
+     "para": 0.8
+    },
+    "rachaduras": {
+     "de": 0.5,
+     "para": 0.9
+    },
+    "animais": 0.7
+   },
+   "hud": {
+    "pilula": "DÉCADAS",
+    "medidores": false
+   }
+  },
+  {
+   "id": "pontes",
+   "t0": 68.75,
+   "t1": 72.0,
+   "mes": 4,
+   "camera": {
+    "de": {
+     "pos": [
+      -40,
+      12,
+      30
+     ],
+     "olhar": [
+      0,
+      6,
+      0
+     ],
+     "fov": 48
+    },
+    "para": {
+     "pos": [
+      -30,
+      10,
+      22
+     ],
+     "olhar": [
+      0,
+      6,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "chuva",
+    "ceu": "#7d8fa3",
+    "hemi": 0.8,
+    "sol": 0.7,
+    "neblina": [
+     30,
+     90
+    ]
+   },
+   "clima": {
+    "chuva": 0.6,
+    "relampago": false,
+    "ano": {
+     "de": 100,
+     "para": 200
+    },
+    "vegetacao": 0.9,
+    "ruina": {
+     "de": 0.55,
+     "para": 0.75
+    },
+    "ferrugem": 0.9,
+    "animais": 0.7
+   },
+   "hud": {
+    "pilula": "DÉCADAS",
+    "medidores": false
+   }
+  },
+  {
+   "id": "ano300",
+   "t0": 72.0,
+   "t1": 76.84,
+   "mes": 5,
+   "camera": {
+    "de": {
+     "pos": [
+      60,
+      50,
+      70
+     ],
+     "olhar": [
+      0,
+      8,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      40,
+      28,
+      52
+     ],
+     "olhar": [
+      0,
+      8,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": {
+     "de": 250,
+     "para": 300
+    },
+    "vegetacao": 0.95,
+    "mato": 0.95,
+    "ruina": {
+     "de": 0.75,
+     "para": 0.88
+    },
+    "animais": 0.8,
+    "rios": 0.3
+   },
+   "hud": {
+    "pilula": "ANO 300",
+    "medidores": false
+   }
+  },
+  {
+   "id": "radio",
+   "t0": 76.84,
+   "t1": 82.82,
+   "mes": 5,
+   "camera": {
+    "de": {
+     "pos": [
+      30,
+      12,
+      40
+     ],
+     "olhar": [
+      0,
+      10,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      30,
+      6,
+      34
+     ],
+     "olhar": [
+      0,
+      10,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "noite",
+    "ceu": "#0a1030",
+    "hemi": 0.4,
+    "sol": 0.3,
+    "neblina": [
+     60,
+     140
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 300,
+    "vegetacao": 0.95,
+    "ruina": 0.88,
+    "animais": 0.8,
+    "noite": 1,
+    "estrelas": 0.5,
+    "radioatividade": {
+     "de": 1,
+     "para": 0.001
+    }
+   },
+   "hud": {
+    "pilula": "ANO 300",
+    "medidores": false
+   }
+  },
+  {
+   "id": "seculos",
+   "t0": 82.82,
+   "t1": 89.11,
+   "mes": 6,
+   "camera": {
+    "de": {
+     "pos": [
+      0,
+      60,
+      60
+     ],
+     "olhar": [
+      0,
+      0,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      0,
+      34,
+      48
+     ],
+     "olhar": [
+      0,
+      6,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": {
+     "de": 300,
+     "para": 600
+    },
+    "vegetacao": 1,
+    "mato": 1,
+    "ruina": {
+     "de": 0.9,
+     "para": 0.97
+    },
+    "animais": 0.9,
+    "rios": {
+     "de": 0.3,
+     "para": 1
+    }
+   },
+   "hud": {
+    "pilula": "SÉCULOS",
+    "medidores": false
+   }
+  },
+  {
+   "id": "ano1000",
+   "t0": 89.11,
+   "t1": 93.72,
+   "mes": 7,
+   "camera": {
+    "de": {
+     "pos": [
+      24,
+      10,
+      30
+     ],
+     "olhar": [
+      0,
+      6,
+      0
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      18,
+      6,
+      22
+     ],
+     "olhar": [
+      0,
+      8,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": {
+     "de": 900,
+     "para": 1000
+    },
+    "vegetacao": 1,
+    "mato": 1,
+    "ruina": 0.97,
+    "animais": 1,
+    "rios": 1
+   },
+   "hud": {
+    "pilula": "ANO 1000",
+    "medidores": false
+   }
+  },
+  {
+   "id": "rushmore",
+   "t0": 93.72,
+   "t1": 97.03,
+   "mes": 7,
+   "camera": {
+    "de": {
+     "pos": [
+      -60,
+      10,
+      10
+     ],
+     "olhar": [
+      -90,
+      22,
+      -40
+     ],
+     "fov": 52
+    },
+    "para": {
+     "pos": [
+      -74,
+      12,
+      -14
+     ],
+     "olhar": [
+      -90,
+      24,
+      -40
+     ],
+     "fov": 44
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1000,
+    "vegetacao": 1,
+    "ruina": 0.97,
+    "animais": 1
+   },
+   "hud": {
+    "pilula": "ANO 1000",
+    "medidores": false
+   }
+  },
+  {
+   "id": "plastico",
+   "t0": 97.03,
+   "t1": 100.17,
+   "mes": 7,
+   "camera": {
+    "de": {
+     "pos": [
+      6,
+      2,
+      16
+     ],
+     "olhar": [
+      0,
+      0.5,
+      8
+     ],
+     "fov": 38
+    },
+    "para": {
+     "pos": [
+      3,
+      1,
+      12
+     ],
+     "olhar": [
+      0,
+      0.5,
+      8
+     ],
+     "fov": 36
+    }
+   },
+   "luz": {
+    "hora": "nublado",
+    "ceu": "#b9c6d2",
+    "hemi": 1.0,
+    "sol": 1.2,
+    "neblina": [
+     50,
+     120
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1000,
+    "vegetacao": 1,
+    "ruina": 0.97,
+    "plastico_po": {
+     "de": 0,
+     "para": 1
+    },
+    "animais": 1
+   },
+   "hud": {
+    "pilula": "ANO 1000",
+    "medidores": false
+   }
+  },
+  {
+   "id": "plutonio",
+   "t0": 100.17,
+   "t1": 103.29,
+   "mes": 7,
+   "camera": {
+    "de": {
+     "pos": [
+      90,
+      12,
+      -6
+     ],
+     "olhar": [
+      70,
+      6,
+      -30
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      80,
+      8,
+      -18
+     ],
+     "olhar": [
+      70,
+      6,
+      -30
+     ],
+     "fov": 42
+    }
+   },
+   "luz": {
+    "hora": "anoitecer",
+    "ceu": "#ff9f6e",
+    "hemi": 0.75,
+    "sol": 1.2,
+    "neblina": [
+     60,
+     140
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1000,
+    "vegetacao": 1,
+    "ruina": 0.95,
+    "radioatividade": 0.03,
+    "animais": 1
+   },
+   "hud": {
+    "pilula": "ANO 1000",
+    "medidores": false
+   }
+  },
+  {
+   "id": "oceano",
+   "t0": 103.29,
+   "t1": 109.0,
+   "mes": 7,
+   "camera": {
+    "de": {
+     "pos": [
+      0,
+      6,
+      90
+     ],
+     "olhar": [
+      0,
+      2,
+      40
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      0,
+      4,
+      70
+     ],
+     "olhar": [
+      0,
+      2,
+      40
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1000,
+    "vegetacao": 1,
+    "ruina": 0.97,
+    "co2": {
+     "de": 1,
+     "para": 0.6
+    },
+    "animais": 1
+   },
+   "hud": {
+    "pilula": "ANO 1000",
+    "medidores": false
+   }
+  },
+  {
+   "id": "ceu",
+   "t0": 109.0,
+   "t1": 115.98,
+   "mes": 7,
+   "camera": {
+    "de": {
+     "pos": [
+      10,
+      3,
+      26
+     ],
+     "olhar": [
+      0,
+      40,
+      -30
+     ],
+     "fov": 60
+    },
+    "para": {
+     "pos": [
+      6,
+      3,
+      20
+     ],
+     "olhar": [
+      0,
+      46,
+      -40
+     ],
+     "fov": 56
+    }
+   },
+   "luz": {
+    "hora": "noite_estrelada",
+    "ceu": "#04061a",
+    "hemi": 0.3,
+    "sol": 0.15,
+    "neblina": [
+     200,
+     400
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1000,
+    "vegetacao": 1,
+    "ruina": 0.97,
+    "noite": 1,
+    "estrelas": 1,
+    "via_lactea": {
+     "de": 0.2,
+     "para": 1
+    },
+    "luzes": 0,
+    "animais": 1
+   },
+   "hud": {
+    "pilula": "ANO 1000",
+    "medidores": false
+   }
+  },
+  {
+   "id": "reencontro",
+   "t0": 115.98,
+   "t1": 122.35,
+   "mes": 8,
+   "camera": {
+    "de": {
+     "pos": [
+      0,
+      2,
+      40
+     ],
+     "olhar": [
+      0,
+      10,
+      0
+     ],
+     "fov": 52
+    },
+    "para": {
+     "pos": [
+      0,
+      2.5,
+      30
+     ],
+     "olhar": [
+      0,
+      11,
+      0
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "dia",
+    "ceu": "#a9dcff",
+    "hemi": 1.1,
+    "sol": 2.3,
+    "neblina": [
+     70,
+     150
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1000,
+    "vegetacao": 1,
+    "mato": 1,
+    "ruina": 0.97,
+    "animais": 1,
+    "gente": {
+     "de": 0,
+     "para": 0.15
+    }
+   },
+   "hud": {
+    "pilula": "O REENCONTRO",
+    "medidores": false
+   }
+  },
+  {
+   "id": "aviso",
+   "t0": 122.35,
+   "t1": 126.6,
+   "mes": 8,
+   "camera": {
+    "de": {
+     "pos": [
+      10,
+      4,
+      26
+     ],
+     "olhar": [
+      0,
+      6,
+      6
+     ],
+     "fov": 50
+    },
+    "para": {
+     "pos": [
+      6,
+      4,
+      20
+     ],
+     "olhar": [
+      0,
+      7,
+      6
+     ],
+     "fov": 46
+    }
+   },
+   "luz": {
+    "hora": "nublado",
+    "ceu": "#b9c6d2",
+    "hemi": 1.0,
+    "sol": 1.2,
+    "neblina": [
+     50,
+     120
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1000,
+    "vegetacao": 1,
+    "ruina": 0.97,
+    "lixo": 0.5,
+    "plastico_po": 1,
+    "rachaduras": 1
+   },
+   "hud": {
+    "pilula": "O REENCONTRO",
+    "medidores": false
+   }
+  },
+  {
+   "id": "gatilho",
+   "t0": 126.6,
+   "t1": 134.0,
+   "mes": 8,
+   "camera": {
+    "de": {
+     "pos": [
+      34,
+      14,
+      46
+     ],
+     "olhar": [
+      0,
+      12,
+      0
+     ],
+     "fov": 46
+    },
+    "para": {
+     "pos": [
+      26,
+      11,
+      38
+     ],
+     "olhar": [
+      0,
+      12,
+      0
+     ],
+     "fov": 44
+    }
+   },
+   "luz": {
+    "hora": "dia_quente",
+    "ceu": "#ffe9a8",
+    "hemi": 1.2,
+    "sol": 2.8,
+    "neblina": [
+     90,
+     190
+    ]
+   },
+   "clima": {
+    "chuva": 0,
+    "relampago": false,
+    "ano": 1000,
+    "vegetacao": 1,
+    "ruina": 0.9,
+    "calor": {
+     "de": 0,
+     "para": 1
+    },
+    "animais": 1
+   },
+   "hud": {
+    "pilula": "PRÓXIMO \"E SE\"",
+    "medidores": false
+   }
+  }
+ ],
+ "cues": [
+  {
+   "t": 2.079,
+   "tipo": "adesivo",
+   "emoji": "🚇",
+   "texto": "Metrô alagado",
+   "cor": "blue",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.7
+  },
+  {
+   "t": 2.079,
+   "tipo": "sfx",
+   "nome": "agua"
+  },
+  {
+   "t": 3.129,
+   "tipo": "numero_grande",
+   "texto": "2 dias",
+   "dur": 1.0
+  },
+  {
+   "t": 3.129,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 4.07,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 6.178,
+   "tipo": "numero_grande",
+   "texto": "1000 anos",
+   "dur": 1.8
+  },
+  {
+   "t": 6.178,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 9.05,
+   "tipo": "adesivo",
+   "emoji": "📌",
+   "texto": "Premissa",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.0
+  },
+  {
+   "t": 10.089,
+   "tipo": "adesivo",
+   "emoji": "🚫",
+   "texto": "Sem humanos",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.5
+  },
+  {
+   "t": 12.109,
+   "tipo": "adesivo",
+   "emoji": "🏢",
+   "texto": "Tudo fica",
+   "cor": "white",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.7
+  },
+  {
+   "t": 14.168,
+   "tipo": "adesivo",
+   "emoji": "🐕",
+   "texto": "Bichos ficam",
+   "cor": "green",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.4
+  },
+  {
+   "t": 15.653,
+   "tipo": "adesivo",
+   "emoji": "🔧",
+   "texto": "Sem manutenção",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.4
+  },
+  {
+   "t": 16.98,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 17.327,
+   "tipo": "adesivo",
+   "emoji": "🌆",
+   "texto": "Primeiro dia",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.1
+  },
+  {
+   "t": 18.554,
+   "tipo": "adesivo",
+   "emoji": "⚡",
+   "texto": "Rede elétrica cai",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.6
+  },
+  {
+   "t": 20.228,
+   "tipo": "adesivo",
+   "emoji": "💡",
+   "texto": "Luzes apagam",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.5
+  },
+  {
+   "t": 20.228,
+   "tipo": "sfx",
+   "nome": "apagao"
+  },
+  {
+   "t": 21.15,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 22.317,
+   "tipo": "numero_grande",
+   "texto": "400+",
+   "dur": 1.9
+  },
+  {
+   "t": 22.317,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 24.297,
+   "tipo": "adesivo",
+   "emoji": "⚛️",
+   "texto": "Reatores desligam",
+   "cor": "green",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.8
+  },
+  {
+   "t": 26.406,
+   "tipo": "adesivo",
+   "emoji": "🔌",
+   "texto": "Apagão",
+   "cor": "white",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.3
+  },
+  {
+   "t": 26.97,
+   "tipo": "numero_grande",
+   "texto": "2003",
+   "dur": 1.5
+  },
+  {
+   "t": 26.97,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 28.317,
+   "tipo": "adesivo",
+   "emoji": "🚰",
+   "texto": "Bombas param",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.6
+  },
+  {
+   "t": 29.535,
+   "tipo": "sfx",
+   "nome": "agua"
+  },
+  {
+   "t": 31.406,
+   "tipo": "numero_grande",
+   "texto": "~20 piscinas",
+   "dur": 2.0
+  },
+  {
+   "t": 31.406,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 33.505,
+   "tipo": "adesivo",
+   "emoji": "🗽",
+   "texto": "Só Nova York",
+   "cor": "blue",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.7
+  },
+  {
+   "t": 35.15,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 35.505,
+   "tipo": "adesivo",
+   "emoji": "📅",
+   "texto": "Um ano",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.0
+  },
+  {
+   "t": 36.535,
+   "tipo": "adesivo",
+   "emoji": "🐀",
+   "texto": "Ratos sem lixo",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.8
+  },
+  {
+   "t": 39.545,
+   "tipo": "adesivo",
+   "emoji": "🐄",
+   "texto": "Criação solta",
+   "cor": "green",
+   "x": 840,
+   "y": 1500,
+   "dur": 2.0
+  },
+  {
+   "t": 43.644,
+   "tipo": "adesivo",
+   "emoji": "🌱",
+   "texto": "Raízes racham",
+   "cor": "green",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.7
+  },
+  {
+   "t": 45.535,
+   "tipo": "adesivo",
+   "emoji": "🏠",
+   "texto": "Telhados caem",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.5
+  },
+  {
+   "t": 45.851,
+   "tipo": "sfx",
+   "nome": "thump"
+  },
+  {
+   "t": 48.069,
+   "tipo": "adesivo",
+   "emoji": "⚡",
+   "texto": "Raio vira incêndio",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.7
+  },
+  {
+   "t": 48.782,
+   "tipo": "sfx",
+   "nome": "fogo"
+  },
+  {
+   "t": 49.88,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 50.228,
+   "tipo": "adesivo",
+   "emoji": "⏳",
+   "texto": "Décadas depois",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.3
+  },
+  {
+   "t": 51.564,
+   "tipo": "adesivo",
+   "emoji": "🌳",
+   "texto": "Floresta entra",
+   "cor": "green",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.6
+  },
+  {
+   "t": 51.564,
+   "tipo": "sfx",
+   "nome": "passaros"
+  },
+  {
+   "t": 53.584,
+   "tipo": "adesivo",
+   "emoji": "☢️",
+   "texto": "Pripyat",
+   "cor": "white",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.4
+  },
+  {
+   "t": 55.149,
+   "tipo": "numero_grande",
+   "texto": "1986",
+   "dur": 1.8
+  },
+  {
+   "t": 55.149,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 57.693,
+   "tipo": "numero_grande",
+   "texto": "<40 anos",
+   "dur": 1.8
+  },
+  {
+   "t": 57.693,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 59.386,
+   "tipo": "adesivo",
+   "emoji": "🌲",
+   "texto": "Árvores nos prédios",
+   "cor": "green",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.9
+  },
+  {
+   "t": 62.238,
+   "tipo": "adesivo",
+   "emoji": "🐺",
+   "texto": "Lobos e cavalos",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.9
+  },
+  {
+   "t": 62.238,
+   "tipo": "sfx",
+   "nome": "lobo"
+  },
+  {
+   "t": 64.366,
+   "tipo": "adesivo",
+   "emoji": "🏗️",
+   "texto": "Concreto armado",
+   "cor": "white",
+   "x": 840,
+   "y": 1500,
+   "dur": 2.0
+  },
+  {
+   "t": 66.871,
+   "tipo": "numero_grande",
+   "texto": "100 anos",
+   "dur": 1.8
+  },
+  {
+   "t": 66.871,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 69.505,
+   "tipo": "adesivo",
+   "emoji": "🌉",
+   "texto": "Pontes cedem",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.7
+  },
+  {
+   "t": 71.604,
+   "tipo": "sfx",
+   "nome": "desmoronar"
+  },
+  {
+   "t": 71.9,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 72.248,
+   "tipo": "numero_grande",
+   "texto": "300 anos",
+   "dur": 1.8
+  },
+  {
+   "t": 72.248,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 73.95,
+   "tipo": "adesivo",
+   "emoji": "🏚️",
+   "texto": "Maioria caiu",
+   "cor": "white",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.9
+  },
+  {
+   "t": 75.426,
+   "tipo": "sfx",
+   "nome": "desmoronar"
+  },
+  {
+   "t": 76.079,
+   "tipo": "adesivo",
+   "emoji": "🔬",
+   "texto": "Estimativa",
+   "cor": "blue",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.5
+  },
+  {
+   "t": 77.802,
+   "tipo": "adesivo",
+   "emoji": "☢️",
+   "texto": "Césio e estrôncio",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 2.0
+  },
+  {
+   "t": 81.158,
+   "tipo": "numero_grande",
+   "texto": "0,1%",
+   "dur": 1.6,
+   "y": 330
+  },
+  {
+   "t": 81.158,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 82.72,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 83.069,
+   "tipo": "adesivo",
+   "emoji": "⏳",
+   "texto": "Séculos depois",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.4
+  },
+  {
+   "t": 84.921,
+   "tipo": "adesivo",
+   "emoji": "🧱",
+   "texto": "Só estruturas grossas",
+   "cor": "white",
+   "x": 840,
+   "y": 1500,
+   "dur": 2.0
+  },
+  {
+   "t": 87.723,
+   "tipo": "adesivo",
+   "emoji": "🌊",
+   "texto": "Rios mudam de curso",
+   "cor": "blue",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.3
+  },
+  {
+   "t": 87.723,
+   "tipo": "sfx",
+   "nome": "agua"
+  },
+  {
+   "t": 89.01,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 89.356,
+   "tipo": "adesivo",
+   "emoji": "🕰️",
+   "texto": "Mil anos depois",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.4
+  },
+  {
+   "t": 91.139,
+   "tipo": "adesivo",
+   "emoji": "🪨",
+   "texto": "Pedra, bronze, vidro",
+   "cor": "white",
+   "x": 840,
+   "y": 1500,
+   "dur": 2.4
+  },
+  {
+   "t": 94.069,
+   "tipo": "adesivo",
+   "emoji": "🗿",
+   "texto": "Monte Rushmore",
+   "cor": "blue",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.6
+  },
+  {
+   "t": 95.396,
+   "tipo": "numero_grande",
+   "texto": "2,5 mm",
+   "dur": 1.6
+  },
+  {
+   "t": 95.396,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 97.535,
+   "tipo": "adesivo",
+   "emoji": "🛍️",
+   "texto": "Plástico vira pó",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 2.0
+  },
+  {
+   "t": 100.485,
+   "tipo": "numero_grande",
+   "texto": "97%",
+   "dur": 1.7
+  },
+  {
+   "t": 100.485,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 102.0,
+   "tipo": "adesivo",
+   "emoji": "☢️",
+   "texto": "Plutônio",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.1
+  },
+  {
+   "t": 104.05,
+   "tipo": "adesivo",
+   "emoji": "🌊",
+   "texto": "Oceano absorve gás",
+   "cor": "blue",
+   "x": 840,
+   "y": 1500,
+   "dur": 2.2
+  },
+  {
+   "t": 104.05,
+   "tipo": "sfx",
+   "nome": "vento"
+  },
+  {
+   "t": 107.248,
+   "tipo": "adesivo",
+   "emoji": "➕",
+   "texto": "Ainda sobra",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.7
+  },
+  {
+   "t": 108.9,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 109.257,
+   "tipo": "sfx",
+   "nome": "grilos"
+  },
+  {
+   "t": 111.842,
+   "tipo": "adesivo",
+   "emoji": "🌌",
+   "texto": "Via Láctea",
+   "cor": "blue",
+   "x": 840,
+   "y": 1500,
+   "dur": 2.0
+  },
+  {
+   "t": 111.842,
+   "tipo": "sfx",
+   "nome": "estrelas"
+  },
+  {
+   "t": 113.614,
+   "tipo": "numero_grande",
+   "texto": "1/3",
+   "dur": 1.8
+  },
+  {
+   "t": 113.614,
+   "tipo": "sfx",
+   "nome": "pop"
+  },
+  {
+   "t": 115.88,
+   "tipo": "sfx",
+   "nome": "whoosh"
+  },
+  {
+   "t": 116.832,
+   "tipo": "adesivo",
+   "emoji": "🕶️",
+   "texto": "Imagina voltar",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.5
+  },
+  {
+   "t": 119.871,
+   "tipo": "adesivo",
+   "emoji": "🌿",
+   "texto": "Mata fechada",
+   "cor": "green",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.1
+  },
+  {
+   "t": 119.871,
+   "tipo": "sfx",
+   "nome": "passaros"
+  },
+  {
+   "t": 121.059,
+   "tipo": "adesivo",
+   "emoji": "🦌",
+   "texto": "Bichos",
+   "cor": "green",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.2
+  },
+  {
+   "t": 123.129,
+   "tipo": "adesivo",
+   "emoji": "⚠️",
+   "texto": "Cuidado!",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 0.9
+  },
+  {
+   "t": 124.119,
+   "tipo": "adesivo",
+   "emoji": "🗑️",
+   "texto": "Lixo perigoso",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.1
+  },
+  {
+   "t": 125.297,
+   "tipo": "adesivo",
+   "emoji": "🏚️",
+   "texto": "Prédios inseguros",
+   "cor": "yellow",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.2
+  },
+  {
+   "t": 126.851,
+   "tipo": "sfx",
+   "nome": "sino"
+  },
+  {
+   "t": 129.099,
+   "tipo": "adesivo",
+   "emoji": "🔥",
+   "texto": "Muito calor",
+   "cor": "red",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.6
+  },
+  {
+   "t": 131.178,
+   "tipo": "adesivo",
+   "emoji": "🌍",
+   "texto": "Terra parar de girar",
+   "cor": "blue",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.7
+  },
+  {
+   "t": 132.96,
+   "tipo": "adesivo",
+   "emoji": "💬",
+   "texto": "Comenta aqui!",
+   "cor": "green",
+   "x": 840,
+   "y": 1500,
+   "dur": 1.0
+  }
+ ],
+ "gestos": [
+  {
+   "t0": 0,
+   "t1": 2.0,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 2.0,
+   "t1": 2.6,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 2.6,
+   "t1": 4.17,
+   "pose": "encolhe_ombros"
+  },
+  {
+   "t0": 4.17,
+   "t1": 4.4,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 4.4,
+   "t1": 6.8,
+   "pose": "pensando"
+  },
+  {
+   "t0": 6.8,
+   "t1": 8.8,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 8.8,
+   "t1": 9.05,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 9.05,
+   "t1": 10.9,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 10.9,
+   "t1": 13.0,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 13.0,
+   "t1": 15.0,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 15.0,
+   "t1": 15.65,
+   "pose": "punhos_a"
+  },
+  {
+   "t0": 15.65,
+   "t1": 17.1,
+   "pose": "bracos_cruzados_a"
+  },
+  {
+   "t0": 17.1,
+   "t1": 17.3,
+   "pose": "hang_loose"
+  },
+  {
+   "t0": 17.3,
+   "t1": 19.5,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 19.5,
+   "t1": 21.3,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 21.3,
+   "t1": 21.5,
+   "pose": "punhos_b"
+  },
+  {
+   "t0": 21.5,
+   "t1": 22.2,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 22.2,
+   "t1": 24.0,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 24.0,
+   "t1": 24.2,
+   "pose": "corpo_inteiro"
+  },
+  {
+   "t0": 24.2,
+   "t1": 26.2,
+   "pose": "ideia"
+  },
+  {
+   "t0": 26.2,
+   "t1": 26.3,
+   "pose": "continencia"
+  },
+  {
+   "t0": 26.3,
+   "t1": 27.4,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 27.4,
+   "t1": 27.5,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 27.5,
+   "t1": 29.5,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 29.5,
+   "t1": 30.8,
+   "pose": "pare"
+  },
+  {
+   "t0": 30.8,
+   "t1": 33.0,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 33.0,
+   "t1": 35.4,
+   "pose": "bracos_cruzados_b"
+  },
+  {
+   "t0": 35.4,
+   "t1": 35.5,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 35.5,
+   "t1": 36.5,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 36.5,
+   "t1": 38.8,
+   "pose": "pensando"
+  },
+  {
+   "t0": 38.8,
+   "t1": 39.5,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 39.5,
+   "t1": 41.9,
+   "pose": "encolhe_ombros"
+  },
+  {
+   "t0": 41.9,
+   "t1": 42.7,
+   "pose": "punhos_a"
+  },
+  {
+   "t0": 42.7,
+   "t1": 43.5,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 43.5,
+   "t1": 45.4,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 45.4,
+   "t1": 45.5,
+   "pose": "bracos_cruzados_a"
+  },
+  {
+   "t0": 45.5,
+   "t1": 46.7,
+   "pose": "punhos_a"
+  },
+  {
+   "t0": 46.7,
+   "t1": 46.8,
+   "pose": "hang_loose"
+  },
+  {
+   "t0": 46.8,
+   "t1": 48.7,
+   "pose": "pare"
+  },
+  {
+   "t0": 48.7,
+   "t1": 48.8,
+   "pose": "punhos_b"
+  },
+  {
+   "t0": 48.8,
+   "t1": 50.0,
+   "pose": "encolhe_ombros"
+  },
+  {
+   "t0": 50.0,
+   "t1": 50.2,
+   "pose": "corpo_inteiro"
+  },
+  {
+   "t0": 50.2,
+   "t1": 51.4,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 51.4,
+   "t1": 53.5,
+   "pose": "ideia"
+  },
+  {
+   "t0": 53.5,
+   "t1": 55.0,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 55.0,
+   "t1": 56.9,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 56.9,
+   "t1": 57.2,
+   "pose": "continencia"
+  },
+  {
+   "t0": 57.2,
+   "t1": 57.7,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 57.7,
+   "t1": 59.4,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 59.4,
+   "t1": 61.2,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 61.2,
+   "t1": 62.9,
+   "pose": "ideia"
+  },
+  {
+   "t0": 62.9,
+   "t1": 64.2,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 64.2,
+   "t1": 64.4,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 64.4,
+   "t1": 66.3,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 66.3,
+   "t1": 68.2,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 68.2,
+   "t1": 69.0,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 69.0,
+   "t1": 70.8,
+   "pose": "pare"
+  },
+  {
+   "t0": 70.8,
+   "t1": 72.1,
+   "pose": "punhos_b"
+  },
+  {
+   "t0": 72.1,
+   "t1": 72.2,
+   "pose": "punhos_a"
+  },
+  {
+   "t0": 72.2,
+   "t1": 73.6,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 73.6,
+   "t1": 75.8,
+   "pose": "bracos_cruzados_a"
+  },
+  {
+   "t0": 75.8,
+   "t1": 77.0,
+   "pose": "encolhe_ombros"
+  },
+  {
+   "t0": 77.0,
+   "t1": 77.8,
+   "pose": "hang_loose"
+  },
+  {
+   "t0": 77.8,
+   "t1": 79.8,
+   "pose": "pare"
+  },
+  {
+   "t0": 79.8,
+   "t1": 81.0,
+   "pose": "punhos_b"
+  },
+  {
+   "t0": 81.0,
+   "t1": 83.0,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 83.0,
+   "t1": 83.1,
+   "pose": "corpo_inteiro"
+  },
+  {
+   "t0": 83.1,
+   "t1": 84.6,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 84.6,
+   "t1": 86.0,
+   "pose": "ideia"
+  },
+  {
+   "t0": 86.0,
+   "t1": 88.0,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 88.0,
+   "t1": 89.3,
+   "pose": "continencia"
+  },
+  {
+   "t0": 89.3,
+   "t1": 90.5,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 90.5,
+   "t1": 92.9,
+   "pose": "pensando"
+  },
+  {
+   "t0": 92.9,
+   "t1": 94.0,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 94.0,
+   "t1": 95.3,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 95.3,
+   "t1": 97.2,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 97.2,
+   "t1": 97.3,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 97.3,
+   "t1": 99.5,
+   "pose": "encolhe_ombros"
+  },
+  {
+   "t0": 99.5,
+   "t1": 100.4,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 100.4,
+   "t1": 102.4,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 102.4,
+   "t1": 103.5,
+   "pose": "pare"
+  },
+  {
+   "t0": 103.5,
+   "t1": 103.6,
+   "pose": "punhos_a"
+  },
+  {
+   "t0": 103.6,
+   "t1": 105.8,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 105.8,
+   "t1": 106.5,
+   "pose": "bracos_cruzados_a"
+  },
+  {
+   "t0": 106.5,
+   "t1": 108.9,
+   "pose": "encolhe_ombros"
+  },
+  {
+   "t0": 108.9,
+   "t1": 109.2,
+   "pose": "hang_loose"
+  },
+  {
+   "t0": 109.2,
+   "t1": 111.5,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 111.5,
+   "t1": 111.7,
+   "pose": "punhos_b"
+  },
+  {
+   "t0": 111.7,
+   "t1": 113.3,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 113.3,
+   "t1": 113.4,
+   "pose": "corpo_inteiro"
+  },
+  {
+   "t0": 113.4,
+   "t1": 114.8,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 114.8,
+   "t1": 116.1,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 116.1,
+   "t1": 116.2,
+   "pose": "ideia"
+  },
+  {
+   "t0": 116.2,
+   "t1": 118.4,
+   "pose": "oculos_escuros"
+  },
+  {
+   "t0": 118.4,
+   "t1": 118.5,
+   "pose": "continencia"
+  },
+  {
+   "t0": 118.5,
+   "t1": 120.8,
+   "pose": "maos_abertas"
+  },
+  {
+   "t0": 120.8,
+   "t1": 121.0,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 121.0,
+   "t1": 122.5,
+   "pose": "apresentando"
+  },
+  {
+   "t0": 122.5,
+   "t1": 122.6,
+   "pose": "indicador_cima"
+  },
+  {
+   "t0": 122.6,
+   "t1": 125.0,
+   "pose": "pare"
+  },
+  {
+   "t0": 125.0,
+   "t1": 126.7,
+   "pose": "apontando_camera"
+  },
+  {
+   "t0": 126.7,
+   "t1": 126.85,
+   "pose": "punhos_a"
+  },
+  {
+   "t0": 126.85,
+   "t1": 128.7,
+   "pose": "pensando"
+  },
+  {
+   "t0": 128.7,
+   "t1": 130.7,
+   "pose": "oculos_escuros"
+  },
+  {
+   "t0": 130.7,
+   "t1": 130.8,
+   "pose": "bracos_cruzados_a"
+  },
+  {
+   "t0": 130.8,
+   "t1": 132.8,
+   "pose": "ideia"
+  },
+  {
+   "t0": 132.8,
+   "t1": 134.0,
+   "pose": "joinha"
+  }
+ ],
+ "transicoes": [
+  {
+   "t": 4.17,
+   "tipo": "flash"
+  },
+  {
+   "t": 17.08,
+   "tipo": "flash"
+  },
+  {
+   "t": 35.25,
+   "tipo": "flash"
+  },
+  {
+   "t": 49.98,
+   "tipo": "flash"
+  },
+  {
+   "t": 72.0,
+   "tipo": "flash"
+  },
+  {
+   "t": 82.82,
+   "tipo": "flash"
+  },
+  {
+   "t": 89.11,
+   "tipo": "flash"
+  },
+  {
+   "t": 115.98,
+   "tipo": "flash"
+  }
+ ]
+}
