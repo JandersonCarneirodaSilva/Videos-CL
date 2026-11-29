@@ -12,3 +12,4 @@ neve/*.png
 !neve/boneco.png
 neve/render_*.log
 neve/package-lock.json
+neve/r_*.log
