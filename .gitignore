@@ -17,3 +17,10 @@ neve/r_*.log
 neve/test2/
 neve/*_v1.json
 neve/*_v1.html
+!neve/corpo_casaco.png
+!neve/gorro.png
+neve/prev_roupa.png
+neve/grid_*.png
+neve/test4/
+neve/test5/
+neve/scene_v2.html

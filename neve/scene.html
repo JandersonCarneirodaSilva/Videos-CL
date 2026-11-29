@@ -60,7 +60,8 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[
 
 // ---------------------------------------------------------------- dados
 const [words,env,meta]=await Promise.all(['words_voz.json','voice_env.json','boneco_meta.json'].map(f=>fetch(f).then(r=>r.json())));
-const sprite=new Image(); sprite.src='boneco_corpo.png'; await sprite.decode(); await document.fonts.ready;
+const ld=src=>{const i=new Image(); i.src=src; return i.decode().then(()=>i)};
+const [sprite,casaco,gorro]=await Promise.all([ld('boneco_corpo.png'),ld('corpo_casaco.png'),ld('gorro.png')]); await document.fonts.ready;
 const DUR=61.5;
 const nw=words.map(w=>({...w,n:norm(w.w)}));
 const fw=(cands,after=0)=>{const w=nw.find(x=>x.t0>=after-0.01&&cands.includes(x.n));if(!w)console.warn('palavra nao achada',cands);return w?w.t0:after};
@@ -346,7 +347,7 @@ function updateWorld(t,cur,lk){
 const hc=document.getElementById('host'), hx=hc.getContext('2d');
 const PADX=240, PADT=70; hc.width=meta.w+PADX*2; hc.height=meta.h+PADT; hc.style.width=hc.width+'px'; hc.style.height=hc.height+'px';
 const HS=.7; // escala (blocos de 8px -> ~5.6px)
-document.getElementById('host').style.transform=`translate(${120-PADX*HS}px,${-PADT*HS+12}px) scale(${HS})`;
+document.getElementById('host').style.transform=`translate(${120-PADX*HS}px,${-PADT*HS+12+86}px) scale(${HS})`;
 const mo=meta.mouth;
 function snowCaps(c){ // gelinho no cabelo e ombros, em blocos de 8px
   const caps=[[100,2,6],[130,-6,7],[170,-2,7],[210,2,6],[240,10,5],[285,22,4],[88,18,4]];
@@ -355,7 +356,7 @@ function snowCaps(c){ // gelinho no cabelo e ombros, em blocos de 8px
   put(caps,clamp(c*1.6-.35,0,1)); put(sh,clamp(c*1.6-.2,0,1));
 }
 // ---- bracos procedurais em pixel-art (blocos de 8 px), cinematica de 2 ossos
-const BLK=8, loA=document.createElement('canvas'), loB=document.createElement('canvas');
+const BLK=5, loA=document.createElement('canvas'), loB=document.createElement('canvas');
 loA.width=loB.width=Math.ceil(hc.width/BLK); loA.height=loB.height=Math.ceil(hc.height/BLK);
 const cA=loA.getContext('2d',{willReadFrequently:true}), cB=loB.getContext('2d',{willReadFrequently:true});
 const L1=125,L2=125, PIV={L:[52,528],R:[438,528]};
@@ -384,24 +385,49 @@ function ik(side,dx,dy){const s=side==='L'?-1:1, P=PIV[side]; const vx=s*dx, vy=
   const e1=[P[0]+L1*Math.cos(ang+A),P[1]+L1*Math.sin(ang+A)], e2=[P[0]+L1*Math.cos(ang-A),P[1]+L1*Math.sin(ang-A)];
   return {P,E:e1[1]>e2[1]?e1:e2,W:[P[0]+Math.cos(ang)*dd,P[1]+Math.sin(ang)*dd]}}
 function bin(c){const w=c.canvas.width,h=c.canvas.height,id=c.getImageData(0,0,w,h),d=id.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]>110?255:0;c.putImageData(id,0,0)}
-function drawArms(t,ox,oy){const w=loA.width,h=loA.height; cA.clearRect(0,0,w,h); cB.clearRect(0,0,w,h);
-  for(const c of [cA,cB]){c.lineCap='round';c.lineJoin='round'}
-  for(const side of ['L','R']){const {dx,dy,point}=poseAt(side,t); const {P,E,W}=ik(side,dx,dy); const q=p=>[(p[0]+ox)/BLK,(p[1]+oy)/BLK]; const p0=q(P),e=q(E),wr=q(W);
-    cA.strokeStyle=cA.fillStyle='#120c0c'; cA.lineWidth=11.5; cA.beginPath(); cA.moveTo(p0[0],p0[1]); cA.lineTo(e[0],e[1]); cA.stroke();
-    cA.lineWidth=9.5; cA.beginPath(); cA.moveTo(e[0],e[1]); cA.lineTo(wr[0],wr[1]); cA.stroke(); cA.beginPath(); cA.arc(wr[0],wr[1],5.4,0,7); cA.fill();
-    cB.strokeStyle=cB.fillStyle='#fbaa78'; cB.lineWidth=9; cB.beginPath(); cB.moveTo(p0[0],p0[1]); cB.lineTo(e[0],e[1]); cB.stroke();
-    cB.lineWidth=7; cB.beginPath(); cB.moveTo(e[0],e[1]); cB.lineTo(wr[0],wr[1]); cB.stroke(); cB.beginPath(); cB.arc(wr[0],wr[1],3.7,0,7); cB.fill();
-    if(point){const ux=(wr[0]-e[0]),uy=(wr[1]-e[1]),n=Math.hypot(ux,uy)||1,fx=wr[0]+ux/n*4.4,fy=wr[1]+uy/n*4.4;
-      cA.lineWidth=5; cA.beginPath(); cA.moveTo(wr[0],wr[1]); cA.lineTo(fx,fy); cA.stroke(); cB.lineWidth=3; cB.beginPath(); cB.moveTo(wr[0],wr[1]); cB.lineTo(fx,fy); cB.stroke()}}
+const HSTYLE={POINT:'point',POINTD:'point',REST:'relaxed',CENTER:'relaxed',PRESS:'relaxed',DOWN:'relaxed',CROSS:'fist'};
+const rot=(dx,dy,a)=>{const c=Math.cos(a),s=Math.sin(a);return [dx*c-dy*s,dx*s+dy*c]};
+function handShapes(side,W,E,style){
+  let dx=W[0]-E[0],dy=W[1]-E[1]; const n=Math.hypot(dx,dy)||1; dx/=n; dy/=n; const px=-dy,py=dx, ts=side==='R'?1:-1;
+  const C=[W[0]+dx*20,W[1]+dy*20], shapes=[{k:'palm',c:C,r:[24,27],ang:Math.atan2(dy,dx)}];
+  const spread=style==='open'?.5:(style==='relaxed'?.14:.05), len=[30,37,35,27];
+  for(let i=0;i<4;i++){const lat=ts*(19.5-13*i), B=[C[0]+dx*16+px*lat,C[1]+dy*16+py*lat], [fx,fy]=rot(dx,dy,ts*spread*(1.5-i)/1.5);
+    let L=len[i]; if(style==='relaxed')L*=.7; else if(style==='fist')L*=.22; else if(style==='point')L*=(i===0?1.45:.26);
+    shapes.push({k:'f',a:B,b:[B[0]+fx*L,B[1]+fy*L],w:11})}
+  const T0=[C[0]+px*ts*22-dx*2,C[1]+py*ts*22-dy*2], [tx,ty]=rot(dx,dy,ts*(style==='fist'?1.4:.95)), TL=style==='fist'?14:(style==='point'?20:26);
+  shapes.push({k:'f',a:T0,b:[T0[0]+tx*TL,T0[1]+ty*TL],w:14});
+  return shapes}
+const seg=(c,a,b)=>{c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke()};
+function shapeDraw(c,sh,grow){for(const s of sh){if(s.k==='palm'){c.beginPath();c.ellipse(s.c[0],s.c[1],s.r[0]+grow/2,s.r[1]+grow/2,s.ang,0,6.2832);c.fill()}else{c.lineWidth=s.w+grow;seg(c,s.a,s.b)}}}
+function drawArms(t,ox,oy,coatOn,gloveOn){
+  const w=loA.width,h=loA.height;
+  for(const c of [cA,cB]){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h);c.setTransform(1/BLK,0,0,1/BLK,0,0);c.lineCap='round';c.lineJoin='round'}
+  const SK='#fbaa78',CO='#e4572e',COD='#a93a1c',GL='#f5b834',CR='#f2e7c9',OUTC='#120c0c', lerp2=(p,q,k)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k];
+  for(const side of ['L','R']){const {dx,dy}=poseAt(side,t); const {P,E,W}=ik(side,dx,dy); const pos=p=>[p[0]+ox,p[1]+oy]; const p0=pos(P),e=pos(E),wr=pos(W);
+    const style=HSTYLE[windowAt(side,t).pose]||'open', wu=coatOn?86:74, wf=coatOn?72:58, sh=handShapes(side,wr,e,style);
+    cA.strokeStyle=cA.fillStyle=OUTC; cA.lineWidth=wu+17; seg(cA,p0,e); cA.lineWidth=wf+17; seg(cA,e,wr); shapeDraw(cA,sh,10);
+    cB.strokeStyle=cB.fillStyle=coatOn?CO:SK; cB.lineWidth=wu; seg(cB,p0,e); cB.lineWidth=wf; seg(cB,e,wr);
+    if(coatOn){cB.strokeStyle=COD; cB.lineCap='butt'; cB.lineWidth=wf+2; seg(cB,lerp2(e,wr,.78),wr); cB.lineCap='round'}
+    cB.strokeStyle=cB.fillStyle=gloveOn?GL:SK; shapeDraw(cB,sh,0);
+    if(gloveOn){cB.strokeStyle=CR; cB.lineCap='butt'; cB.lineWidth=wf+6; seg(cB,lerp2(e,wr,.9),lerp2(wr,[wr[0]*2-e[0],wr[1]*2-e[1]],.18)); cB.lineCap='round'}}
   bin(cA); bin(cB); hx.imageSmoothingEnabled=false; hx.drawImage(loA,0,0,w*BLK,h*BLK); hx.drawImage(loB,0,0,w*BLK,h*BLK)}
+const CLK={gorro:14.4,casaco:19.6,luva:28.2,off:53.908};
+function poof(cx,cy,k){if(k<=0||k>=1)return;hx.fillStyle=`rgba(255,255,255,${1-k})`;for(let i=0;i<9;i++){const a=i/9*6.2832+k,r=30+k*95;hx.fillRect(cx+Math.cos(a)*r-9,cy+Math.sin(a)*r-9,18,18)}}
 function drawHost(t,cur){
   const id=cur[0]; const ci=Math.min(env.length-1,Math.max(0,Math.floor(t*30))); const ev=(env[ci]+env[Math.max(0,ci-1)]*.6+env[Math.min(env.length-1,ci+1)]*.6)/2.2;
   const o=t>DUR-.3?0:clamp((ev-.12)/.5);
   const c=cold(t), hot=id==='heat'?sm((t-SC[11][1])/1.5):0, shiver=clamp((c-.25)*3)*Math.sin(t*70)*3.2, bob=Math.sin(t*2.4)*5+(ev>.5?3:0);
+  const offK=clamp((t-CLK.off)/.35), vis=1-offK;
+  const gOn=clamp((t-CLK.gorro)/.5), cK=clamp((t-CLK.casaco)/.6)*vis, lK=clamp((t-CLK.luva)/.3)*vis, coatOn=cK>.4, gloveOn=lK>.4;
   hx.clearRect(0,0,hc.width,hc.height); hx.imageSmoothingEnabled=false;
   const ox=PADX+shiver, oy=PADT+bob;
-  hx.drawImage(sprite,ox,oy); drawArms(t,ox,oy);
-  hx.drawImage(sprite,0,430,115,115,ox,oy+430,115,115); hx.drawImage(sprite,375,430,155,115,ox+375,oy+430,155,115); // mangas por cima da raiz dos bracos
+  hx.drawImage(sprite,ox,oy);
+  if(cK>0){hx.save();hx.beginPath();hx.rect(ox,oy+285,530,520*eo(cK));hx.clip();hx.drawImage(casaco,ox,oy);hx.restore()}
+  drawArms(t,ox,oy,coatOn,gloveOn);
+  const bodyImg=cK>.4?casaco:sprite;
+  hx.drawImage(bodyImg,0,430,115,115,ox,oy+430,115,115); hx.drawImage(bodyImg,375,430,155,115,ox+375,oy+430,155,115); // mangas por cima da raiz dos bracos
+  if(gOn>0&&offK<1){const yoff=-(1-eb(gOn))*115-offK*150; hx.globalAlpha=vis; hx.drawImage(gorro,ox+80,oy-48+yoff); hx.globalAlpha=1}
+  poof(ox+215,oy+40,(t-CLK.gorro)/.4); poof(ox+245,oy+520,(t-CLK.casaco)/.5); poof(ox+245,oy+420,(t-CLK.off)/.45);
   const lvl=Math.round(o*4); if(lvl>0){const [tx0,ty0,tx1,ty1]=mo.teeth; const h=lvl*7; hx.save(); hx.translate(shiver,bob);
     hx.fillStyle='#5a1a1a'; hx.fillRect(PADX+tx0-2,PADT+ty0-2,(tx1-tx0)+6,h+4);
     if(lvl>=3){hx.fillStyle='#c94b4b';hx.fillRect(PADX+tx0+10,PADT+ty0+h-7,(tx1-tx0)-16,9)}
@@ -416,7 +442,7 @@ function drawHost(t,cur){
 // ---------------------------------------------------------------- UI: balao de emocao
 const BUB={hook:'😱',rew:'😅',m1:'😄',m3:'😬',m5:'🤓',m6:'😢',m9:'🥶',m12:'🥶',rel:'😌',ask:'🤔',rain:'☔',heat:'🥵',cta:'👇'};
 function drawBubble(t,cur){const b=document.getElementById('bubble'); const p=eb((t-cur[1]-.35)/.35); const wob=Math.sin(t*5)*4;
-  b.textContent=BUB[cur[0]]; b.style.left='385px'; b.style.top=(1210-wob)+'px'; b.style.transform=`scale(${p}) rotate(${Math.sin(t*3)*6}deg)`; b.style.opacity=clamp(1-(t-(cur[2]-.25))/.25)*1}
+  b.textContent=BUB[cur[0]]; b.style.left='385px'; b.style.top=(1296-wob)+'px'; b.style.transform=`scale(${p}) rotate(${Math.sin(t*3)*6}deg)`; b.style.opacity=clamp(1-(t-(cur[2]-.25))/.25)*1}
 // ---------------------------------------------------------------- UI: HUD, legendas, adesivos
 const pill=document.getElementById('monthPill'), tf=document.getElementById('tempFill'), sf=document.getElementById('snowFill');
 function drawHUD(t,cur){const id=cur[0]; const m=monthAt(t);

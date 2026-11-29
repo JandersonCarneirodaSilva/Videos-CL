@@ -128,6 +128,15 @@ def shimmer(dur=3.0):
     return x * .5
 
 
+def zipper(dur=.6):
+    n = int(dur * SR); x = np.zeros(n)
+    for i in range(20):
+        t0 = int((i * 0.026 * (1 - i / 60)) * SR); m = int(.006 * SR)
+        if t0 + m < n:
+            x[t0:t0 + m] += rng.normal(size=m) * np.exp(-np.arange(m) / (.0015 * SR)) * (0.5 + i / 30)
+    return lp(x, .6) * 2.2 * np.hanning(n) ** .3
+
+
 def powerdown(dur=.9):
     n = int(dur * SR); t = np.arange(n) / SR
     f = 320 * np.exp(-t * 3.2) + 40
@@ -144,6 +153,10 @@ def make_sfx():
     put(tr, T["mar"] - .1, shimmer(3.2), .55)
     put(tr, T["bola"] - .05, bell(659, 1.6), .45)
     put(tr, T["ener"] + .35, powerdown(), .6)
+    put(tr, 14.4 - .02, pop(520, .11), .6)                 # gorro
+    put(tr, 19.6, zipper(), .55)                           # casaco
+    put(tr, 28.2 - .02, pop(430, .11), .6)                 # luvas
+    put(tr, 53.9 - .05, whoosh(.4, up=False), .45)         # tira tudo
     put(tr, T["coment"] - .1, bell(988, 1.3), .5)
     for tt, f in [(T["fech"], 700), (T["colh"], 560), (T["cob"], 640), (T["m700"], 840), (T["nev"], 700), (T["qual"], 700), (T["chov"], 560), (T["fiz"], 640)]:
         put(tr, tt - .05, pop(f), .5)
