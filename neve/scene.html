@@ -207,7 +207,7 @@ const snowDepth=t=>{ // metros de neve no chao da cidade
   if(t<SC[1][2]) return 7.4*(1-eo((t-SC[1][1])/1.6));
   if(t<SC[3][1]) return lerp(.1,.55,sm((t-SC[2][1])/5.4));
   if(t<SC[4][1]) return lerp(1.0,2.5,sm((t-SC[3][1])/5.5));
-  if(t<SC[5][1]) return lerp(3.6,4.4,sm((t-SC[4][1])/8.8));
+  if(t<SC[5][1]) return lerp(2.6,3.2,sm((t-SC[4][1])/8.8));
   if(t<SC[6][1]) return lerp(2.4,2.8,sm((t-SC[5][1])/5));
   if(t<SC[7][1]) return 5.6;
   return t<SC[8][1]?6.4:(t<SC[9][1]?0.5:0.3);
@@ -225,9 +225,9 @@ const CP={
   rew:{p0:[38,20,43],p1:[46,26,52],l0:[0,5,-3],l1:[0,4,-3],fov:46},
   m1:{p0:[32,14,42],p1:[26,11,35],l0:[0,2,-2],l1:[-1,2.5,-1],fov:46},
   m3:{p0:[-7,8,30],p1:[-7,7,25],l0:[-7,6.2,-4],l1:[-7,6.4,-4],fov:46},
-  m5:{p0:[22,9,27],p1:[18,8,23],l0:[3,8,-4],l1:[2,8.4,-4],fov:52},
+  m5:{p0:[22,8,27],p1:[18,7.2,23],l0:[3,7.6,-4],l1:[2,8,-4],fov:52},
   m6:{p0:[150+22,12,24],p1:[150+17,10,19],l0:[150,2,0],l1:[150,2,0],fov:48},
-  m9:{p0:[24,10,19],p1:[19,9,16],l0:[6.5,6.2,-5],l1:[6.5,6.6,-5],fov:46},
+  m9:{p0:[17,9,15],p1:[13.5,8.2,12.5],l0:[7,5.8,-5],l1:[7,6.2,-5],fov:44},
   m12:{p0:[0,2,-170+64],p1:[0,1,-170+55],l0:[0,0,-170],l1:[0,0,-170],fov:50},
   rel:{p0:[0,7,170+47],p1:[0,6.5,170+43],l0:[0,5,170],l1:[0,5,170],fov:50},
   cta:{p0:[28,10,32],p1:[23,9,27],l0:[6,3,2],l1:[7,3.4,2],fov:48},
@@ -377,14 +377,14 @@ const stk=document.getElementById('stickers'), bigs=document.getElementById('big
 const STK=[
  [T.fech-.1,T.fech+2.4,'🏫','Escolas fechadas','white',760,1500,-4],
  [T.telh-.05,T.telh+2.6,'💥','Telhados cedem','red',760,1500,3],
- [T.calor-.05,SC[4][2]-.2,'☀️','Menos calor','yellow',770,1360,-3],
- [T.frio-.05,SC[4][2]-.2,'🥶','Mais frio','blue',770,1545,3],
- [T.neve2-.05,SC[4][2]-.2,'❄️','Mais neve','white',770,1730,-3],
+ [T.calor-.05,SC[4][2]-.2,'☀️','Menos calor','yellow',770,1310,-3,.8],
+ [T.frio-.05,SC[4][2]-.2,'🥶','Mais frio','blue',770,1525,3,.8],
+ [T.neve2-.05,SC[4][2]-.2,'❄️','Mais neve','white',770,1740,-3,.8],
  [T.colh-.2,SC[5][2]-.15,'🌾','Sem colheita','red',760,1500,3],
  [T.ener-.1,SC[6][2]-.2,'🔌','Sem energia','red',760,1500,-3],
  [T.bola-.1,T.m700+.3,'⚪','Bola de neve','blue',760,1500,3],
- [T.m700-.05,SC[7][2]-.2,'🦖','Há 700 milhões de anos','white',760,1500,-3],
- [T.nev-.1,SC[8][2]-.1,'💨','Nevasca perde força','blue',760,1500,3],
+ [T.m700-.05,SC[7][2]-.2,'🦖','Há 700 milhões de anos','white',690,1500,-3,.78],
+ [T.nev-.1,SC[8][2]-.1,'💨','Nevasca perde força','blue',690,1500,3,.8],
  [T.coment-.3,DUR,'💬','Comenta aqui','green',760,1500,-3],
  [SC[8][1]+.3,SC[8][2]-.2,'🔥','Ar quente','red',270,520,-3],
  [T.relaxa+.1,SC[8][2]-.2,'🧊','Ar frio','blue',810,520,3],
@@ -398,7 +398,7 @@ const bigEls=BIG.map(b=>{const d=document.createElement('div');d.className='abs 
 function drawStickers(t){
   STK.forEach((s,i)=>{const el=stkEls[i];const a=eb((t-s[0])/.32), o=clamp(1-(t-(s[1]-.22))/.22); const vis=t>=s[0]&&t<s[1];
     el.style.opacity=vis?1:0; if(!vis)return; el.style.left=(s[5]-el.offsetWidth/2)+'px'; el.style.top=(s[6]-el.offsetHeight/2)+'px';
-    el.style.transform=`scale(${a*(.6+.4*o)}) rotate(${s[7]+Math.sin(t*4+i)*1.5}deg)`});
+    el.style.transform=`scale(${a*(.6+.4*o)*(s[8]||1)}) rotate(${s[7]+Math.sin(t*4+i)*1.5}deg)`});
   BIG.forEach((b,i)=>{const el=bigEls[i];const vis=t>=b[0]&&t<b[1];el.style.opacity=vis?1:0;if(!vis)return;
     const a=eb((t-b[0])/.3),o=clamp(1-(t-(b[1]-.25))/.25);el.style.left=(b[3]-el.offsetWidth/2)+'px';el.style.top=(b[4]-el.offsetHeight/2)+'px';el.style.transform=`scale(${a*(.7+.3*o)}) rotate(${-3+Math.sin(t*3)*1.5}deg)`})}
 function drawFlash(t){let m=9;for(const s of SC)if(s[1]>0)m=Math.min(m,Math.abs(t-s[1])); const f=clamp(1-m/.16)*.85; document.getElementById('flash').style.opacity=f}
