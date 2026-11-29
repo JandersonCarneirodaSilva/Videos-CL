@@ -29,3 +29,6 @@ __pycache__/
 *.m4a
 chuva/frames/
 chuva/render_*.log
+pulo/frames/
+pulo/render_*.log
+pulo/amostras/

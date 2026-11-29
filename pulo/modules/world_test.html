@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>world_test</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"/neve/node_modules/three/build/three.module.js","three/addons/":"/neve/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {createWorld} from './world.js';
+const q=new URLSearchParams(location.search), W=+q.get('w')||1080, H=+q.get('h')||1920;
+let tl; try{tl=await (await fetch('/pulo/timeline.json')).json()}catch(e){tl={}}
+const world=await createWorld({THREE,RoundedBoxGeometry,canvas:document.getElementById('c'),W,H,timeline:tl});
+window.world=world; window.renderAt=t=>world.render(t); window.__dur=tl.duracao; window.__ready=true;
+</script></body></html>
