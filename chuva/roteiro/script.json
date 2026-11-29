@@ -1,0 +1,94 @@
+{
+ "titulo": "E se chovesse por um ano?",
+ "duracao_alvo_s": 60,
+ "gancho": "Já choveu vinte e seis metros em um ano. Num lugar só.",
+ "linhas": [
+  {
+   "id": "L0",
+   "cena": "hook",
+   "mes": 0,
+   "texto": "Já choveu vinte e seis metros em um ano. Num lugar só.",
+   "fatos": [
+    "F4"
+   ]
+  },
+  {
+   "id": "L1",
+   "cena": "pedido",
+   "mes": 0,
+   "texto": "Vocês pediram chuva sem parar. Então vamos: nesse ritmo recorde, numa região.",
+   "fatos": [
+    "F4",
+    "F31"
+   ]
+  },
+  {
+   "id": "L2",
+   "cena": "mes1",
+   "mes": 1,
+   "texto": "No primeiro mês, caem mais de dois metros. O solo encharca e os rios enchem.",
+   "fatos": [
+    "F31",
+    "F17"
+   ]
+  },
+  {
+   "id": "L3",
+   "cena": "mes3",
+   "mes": 3,
+   "texto": "No terceiro, o solo saturado perde força, as encostas deslizam e as estradas afundam.",
+   "fatos": [
+    "F17",
+    "F26"
+   ]
+  },
+  {
+   "id": "L4",
+   "cena": "mes6",
+   "mes": 6,
+   "texto": "No sexto, lavouras alagadas perdem até metade da safra, e a água suja aumenta o risco de doenças.",
+   "fatos": [
+    "F23",
+    "F20"
+   ]
+  },
+  {
+   "id": "L5",
+   "cena": "mes12",
+   "mes": 12,
+   "texto": "No fim do ano, são vinte e seis metros: vinte e seis vezes a chuva média do planeta.",
+   "fatos": [
+    "F4",
+    "F32"
+   ]
+  },
+  {
+   "id": "L6",
+   "cena": "pratica",
+   "mes": 12,
+   "texto": "Mas no mundo todo seria impossível. Seria vinte e sete vezes a chuva real.",
+   "fatos": [
+    "F34"
+   ]
+  },
+  {
+   "id": "L7",
+   "cena": "pratica",
+   "mes": 12,
+   "texto": "O ar guarda só nove dias de chuva, e evaporar tudo pediria mais de cinco vezes a luz do Sol.",
+   "fatos": [
+    "F11",
+    "F35"
+   ]
+  },
+  {
+   "id": "L8",
+   "cena": "gatilho",
+   "mes": 12,
+   "texto": "Qual e se agora? E se fizesse muito calor? Ou se parasse de chover? Comenta aqui!",
+   "fatos": []
+  }
+ ],
+ "gatilho_final": "Qual e se agora? E se fizesse muito calor? Ou se parasse de chover? Comenta aqui!",
+ "revisao_diretor": "L4: 'traz doencas' -> 'aumenta o risco de doencas' (F20/F21: risco, nao certeza). L5: explicita os 26 metros."
+}
