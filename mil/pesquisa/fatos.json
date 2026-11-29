@@ -1,0 +1,570 @@
+[
+ {
+  "id": "F1",
+  "afirmacao": "Reatores nucleares de potência operáveis no mundo (fim de 2024)",
+  "valor": "440 (WNA, 'operable'); 416 operando em 31 países, 376 GW (EIA, 2025)",
+  "fonte": "https://world-nuclear.org/our-association/publications/global-trends-reports/world-nuclear-performance-report.aspx",
+  "confianca": "media",
+  "observacao": "[FATO] Contagens variam por fonte/data (413-440). Dizer 'mais de 400 reatores'. EIA: https://www.eia.gov/todayinenergy/detail.php?id=65904"
+ },
+ {
+  "id": "F2",
+  "afirmacao": "Reatores operando em 31 países, capacidade líquida",
+  "valor": "416 reatores, 376 GW",
+  "fonte": "https://www.eia.gov/todayinenergy/detail.php?id=65904",
+  "confianca": "media",
+  "observacao": "[FATO] Lido em trecho de busca."
+ },
+ {
+  "id": "F3",
+  "afirmacao": "No apagão de 2003 (Nordeste dos EUA) os reatores desligaram sozinhos por circuitos de proteção e geradores a diesel alimentaram sistemas de segurança",
+  "valor": "reator desliga (scram) automaticamente sem rede",
+  "fonte": "https://www.nrc.gov/facilities-safety/operating-reactors/8-14-03-power-outage",
+  "confianca": "alta",
+  "observacao": "[FATO] Fonte institucional (NRC). Quanto tempo o diesel dura sem reabastecimento NÃO foi achado: lacuna."
+ },
+ {
+  "id": "F4",
+  "afirmacao": "Se o resfriamento da piscina de combustível usado é perdido, ela leva mais de 2 dias para ferver e pelo menos mais 2 dias para o nível cair ao topo do combustível (carga de projeto)",
+  "valor": "> 2 dias + >= 2 dias",
+  "fonte": "https://www.nrc.gov/sr0933/section-3-new-generic-issues/issue-82-beyond-design-basis-accidents-spent-fuel-pools",
+  "confianca": "media",
+  "observacao": "[FATO] NUREG-0933 Issue 82; relatório antigo. Vale para piscinas com combustível recente."
+ },
+ {
+  "id": "F5",
+  "afirmacao": "Calor residual cai com o tempo: após poucos meses uma bomba e um trocador bastam; o combustível das duas últimas recargas é o que ainda pode fundir se a piscina secar",
+  "valor": "meses (queda do calor residual)",
+  "fonte": "https://www.nrc.gov/sr0933/section-3-new-generic-issues/issue-82-beyond-design-basis-accidents-spent-fuel-pools",
+  "confianca": "media",
+  "observacao": "[FATO] Mesma página NRC. Implica: sem humanos por anos, piscinas ferveriam e secariam, mas o combustível mais velho esquenta pouco."
+ },
+ {
+  "id": "F6",
+  "afirmacao": "NRC descreve perda de resfriamento em reatores permanentemente desligados como sem risco indevido ao público porque o calor residual é baixo e o tempo de recuperação é longo",
+  "valor": "calor residual baixo em reatores desligados há tempo",
+  "fonte": "https://www.nrc.gov/sr0933/Section%203.%20New%20Generic%20Issues/173r4.html",
+  "confianca": "media",
+  "observacao": "[FATO] Contexto: reator desligado há muito tempo, com operador. Não prova o cenário 'sem ninguém'."
+ },
+ {
+  "id": "F7",
+  "afirmacao": "Weisman (via NPR): após 1 ano, toda usina nuclear da Terra teria falhado ou derretido",
+  "valor": "1 ano (Weisman)",
+  "fonte": "https://www.npr.org/2007/09/07/14241572/imagining-a-world-without-humans",
+  "confianca": "media",
+  "observacao": "[ESPECULACAO do livro] Cenário pessimista; reatores desligam sozinhos (F3), mas piscina/diesel podem falhar. Falar 'muitas usinas sofreriam acidentes', não 'todas explodem'."
+ },
+ {
+  "id": "F8",
+  "afirmacao": "Uma fusão de reator não é explosão atômica de bomba: não há material suficiente; derrete as barras e libera fumaça com partículas radioativas",
+  "valor": "fusão != explosão nuclear",
+  "fonte": "https://www.popsci.com/science/earth-without-humans/",
+  "confianca": "baixa",
+  "observacao": "[ESTIMATIVA] Lido via resumo de busca (página não aberta). PopSci também diz 'explosões nucleares' em outro trecho: não repetir."
+ },
+ {
+  "id": "F9",
+  "afirmacao": "Chernobyl liberou cerca de 400 vezes mais material radioativo que a bomba de Hiroshima",
+  "valor": "~400x Hiroshima",
+  "fonte": "https://www.popsci.com/science/earth-without-humans/",
+  "confianca": "baixa",
+  "observacao": "[FATO citado] Comparação popular; fonte secundária; não usar como número falado sem checar com UNSCEAR/IAEA."
+ },
+ {
+  "id": "F10",
+  "afirmacao": "Usinas a carvão e nucleares têm chaves automáticas de segurança; sem energia as bombas param",
+  "valor": "fail-safe automático",
+  "fonte": "https://www.scientificamerican.com/article/an-earth-without-people/",
+  "confianca": "media",
+  "observacao": "[FATO/ESTIMATIVA] Trecho de abertura do artigo (Weisman)."
+ },
+ {
+  "id": "F11",
+  "afirmacao": "A frequência da rede pode sair dos limites em menos de 10 segundos (Reino Unido, agosto de 2019); corte automático de carga é a última defesa",
+  "valor": "<10 s para reagir",
+  "fonte": "https://hackaday.com/2019/09/07/anatomy-of-a-power-outage-explaining-the-august-outage-affecting-5-of-britain",
+  "confianca": "media",
+  "observacao": "[FATO] Fonte secundária (blog técnico). Uso: a rede cai em segundos/minutos, não em semanas."
+ },
+ {
+  "id": "F12",
+  "afirmacao": "A operação e a religação da rede dependem de operadores, computadores e planejamento; religar é decisão humana",
+  "valor": "operadores necessários",
+  "fonte": "https://spectrum.ieee.org/improving-grid-behavior",
+  "confianca": "media",
+  "observacao": "[FATO] Conclusão: sem gente a rede não volta sozinha. Não achei estudo de 'rede 100% sem operadores': lacuna."
+ },
+ {
+  "id": "F13",
+  "afirmacao": "A MTA de NY tem 286 salas de bombas que tiram ~13 milhões de galões por dia seco do metrô",
+  "valor": "13 milhões de galões/dia (~49 mil m3, ~20 piscinas olímpicas)",
+  "fonte": "https://ny1.com/nyc/all-boroughs/traffic_and_transit/2026/07/21/mta-prepares-for-new-round-of-storms",
+  "confianca": "media",
+  "observacao": "[FATO] Fontes divergem: MTA diz 14 milhões; presidente da MTA disse ~10 milhões em jul/2026. Dizer 'cerca de 13 milhões'. Conversão e piscinas = conta nossa (galão=3,785 L; piscina olímpica 2.500 m3)."
+ },
+ {
+  "id": "F14",
+  "afirmacao": "Guia oficial da MTA: em um dia típico a equipe bombeia ~14 milhões de galões",
+  "valor": "14 milhões de galões/dia",
+  "fonte": "https://www.mta.info/guides/weather-service-guide/storm-flood-hurricane-service",
+  "confianca": "media",
+  "observacao": "[FATO] Lido em trecho de busca; página não aberta. Usar para mostrar a faixa 10-14 milhões."
+ },
+ {
+  "id": "F15",
+  "afirmacao": "Em tempestades a MTA bombeia 15-16 milhões de galões; o esgoto de 100 anos aguenta ~1,75 polegada de chuva por hora",
+  "valor": "15-16 milhões gal; 1,75 pol/h",
+  "fonte": "https://www.amny.com/nyc-transit/mta-lieber-severe-rainfall-subway-flooding-07212026/",
+  "confianca": "media",
+  "observacao": "[FATO] Notícia de jornal (2026)."
+ },
+ {
+  "id": "F16",
+  "afirmacao": "Weisman: sem bombas, o metrô de NY alagaria em cerca de 2 dias (NPR); outra fonte diz ~36 horas",
+  "valor": "~36 h a 2 dias",
+  "fonte": "https://archives-new.honoluluadvertiser.com/article/2007/Aug/19/il/hawaii708190327.html",
+  "confianca": "media",
+  "observacao": "[ESTIMATIVA/ESPECULACAO] Estimativa de livro, não medição. Falar 'em cerca de dois dias'. NPR: https://www.npr.org/2007/09/07/14241572/imagining-a-world-without-humans"
+ },
+ {
+  "id": "F17",
+  "afirmacao": "Weisman: em ~20 anos a Lexington Avenue viraria um rio, com o chão cedendo sobre túneis alagados",
+  "valor": "~20 anos",
+  "fonte": "https://archives-new.honoluluadvertiser.com/article/2007/Aug/19/il/hawaii708190327.html",
+  "confianca": "media",
+  "observacao": "[ESPECULACAO] Resumo de imprensa do livro."
+ },
+ {
+  "id": "F18",
+  "afirmacao": "Erosão do granito do Monte Rushmore: ~1/10 de polegada por mil anos",
+  "valor": "~2,5 mm por 1.000 anos (0,1 pol)",
+  "fonte": "https://www.nps.gov/moru/learn/nature/geologicactivity.htm",
+  "confianca": "alta",
+  "observacao": "[FATO] NPS. Em 1.000 anos = ~2,5 mm: as faces ficam praticamente iguais."
+ },
+ {
+  "id": "F19",
+  "afirmacao": "Weisman: Rushmore e esculturas de bronze duram milhões de anos (7,2 milhões de anos)",
+  "valor": "7,2 milhões de anos (Weisman)",
+  "fonte": "https://kirkusreviews.com/book-reviews/alan-weisman/the-world-without-us/print",
+  "confianca": "media",
+  "observacao": "[ESTIMATIVA] Outra fonte secundária deriva ~2,4 milhões de anos do mesmo taxa do NPS; fontes divergem. Dizer 'milhões de anos'."
+ },
+ {
+  "id": "F20",
+  "afirmacao": "Calcário da Grande Pirâmide perde ~2-3 mm por século em áreas expostas",
+  "valor": "2-3 mm/século",
+  "fonte": "https://historyrise.com/article/the-environmental-factors-that-have-affected-khufus-pyramid-over-millennia/",
+  "confianca": "baixa",
+  "observacao": "[ESTIMATIVA] Fonte de qualidade duvidosa; só ordem de grandeza (calcário erode bem mais que granito)."
+ },
+ {
+  "id": "F21",
+  "afirmacao": "O aço da Golden Gate foi superdimensionado para prever corrosão; pintar é a manutenção principal contra o ar salgado",
+  "valor": "pintura contínua",
+  "fonte": "https://www.goldengate.org/bridge/bridge-maintenance/painting-the-bridge/",
+  "confianca": "alta",
+  "observacao": "[FATO] Fonte oficial. NÃO existe estimativa publicada de 'quanto dura sem manutenção': lacuna."
+ },
+ {
+  "id": "F22",
+  "afirmacao": "Engenheiro-chefe Strauss respondeu 'para sempre', mas o distrito diz que durar exige manutenção contínua",
+  "valor": "manutenção contínua",
+  "fonte": "https://www.goldengate.org/exhibits/a-lasting-monument/",
+  "confianca": "alta",
+  "observacao": "[FATO]"
+ },
+ {
+  "id": "F23",
+  "afirmacao": "Corrosão e ferrugem da Golden Gate já são visíveis a olho nu; o cabo principal teria só retoques de pintura desde a abertura",
+  "valor": "ferrugem visível",
+  "fonte": "https://www.constructiondive.com/news/losing-its-luster-golden-gate-bridge-turns-to-surface-plate-replacement/437675/",
+  "confianca": "media",
+  "observacao": "[FATO] Notícia; 'reportedly'."
+ },
+ {
+  "id": "F24",
+  "afirmacao": "Para pontes de aço em ambiente costeiro corrosivo, o DOT do Oregon recomenda remover tinta e repintar a cada 15-20 anos",
+  "valor": "15-20 anos",
+  "fonte": "https://www.oregon.gov/odot/Bridge/Documents/BN-SteelPaint.pdf",
+  "confianca": "media",
+  "observacao": "[FATO] Referência de outra região; serve como ordem de grandeza do ciclo de pintura."
+ },
+ {
+  "id": "F25",
+  "afirmacao": "Cimento Portland reforçado pode durar cerca de 100 anos em ambiente marinho",
+  "valor": "~100 anos",
+  "fonte": "https://www.asme.org/engineering-topics/articles/technology-and-society/ancient-roman-concrete-stands-test-time",
+  "confianca": "media",
+  "observacao": "[ESTIMATIVA] Vale 'com manutenção'; sem manutenção, vida útil costuma ser menor."
+ },
+ {
+  "id": "F26",
+  "afirmacao": "Pavimentos de concreto modernos duram tipicamente 30-40 anos antes de recapeamento",
+  "valor": "30-40 anos",
+  "fonte": "https://connectsci.au/news/news-parent/6615/All-sustainable-roads-lead-to-Roman-concrete",
+  "confianca": "media",
+  "observacao": "[FATO] Cita-se 'tipicamente'."
+ },
+ {
+  "id": "F27",
+  "afirmacao": "CO2 e umidade reduzem a alcalinidade do concreto; o aço enferruja, expande e racha o concreto: corrosão da armadura é a principal causa de degradação",
+  "valor": "carbonatação -> corrosão -> trincas",
+  "fonte": "https://asce.org/publications-and-news/civil-engineering-source/civil-engineering-magazine/article/2023/03/roman-concrete-offers-lessons-in-longevity",
+  "confianca": "media",
+  "observacao": "[FATO] Mecanismo bem estabelecido; prazo depende do cobrimento e do clima."
+ },
+ {
+  "id": "F28",
+  "afirmacao": "Estruturas portuárias romanas de concreto (sem aço) seguem de pé após mais de 2.000 anos, mesmo na água salgada",
+  "valor": "> 2.000 anos",
+  "fonte": "https://www.smithsonianmag.com/smart-news/how-has-roman-concrete-lasted-for-millennia-a-1900-year-old-latrine-offers-new-clues-about-the-materials-impressive-durability-180989115/",
+  "confianca": "media",
+  "observacao": "[FATO] Concreto romano não é armado, então não sofre o problema da ferrugem."
+ },
+ {
+  "id": "F29",
+  "afirmacao": "Hashima: Mitsubishi fechou a mina em jan. 1974 e a ilha foi esvaziada em 20 de abril; o concreto armado deteriora há décadas",
+  "valor": "1974 (51 anos até 2025)",
+  "fonte": "https://www.nationalgeographic.com/science/article/japan-hashima-battleship-island-abandoned-ghost-town-one-strange-rock-science-spd",
+  "confianca": "media",
+  "observacao": "[FATO] Lido em resumo de busca."
+ },
+ {
+  "id": "F30",
+  "afirmacao": "Hashima foi inscrita como Patrimônio Mundial da UNESCO em 2015 (Sítios da Revolução Industrial Meiji)",
+  "valor": "2015",
+  "fonte": "https://en.wikipedia.com/wiki/Hashima_Island",
+  "confianca": "media",
+  "observacao": "[FATO] Wikipedia como ponteiro. Há disputa sobre trabalho forçado: não citar sem cuidado."
+ },
+ {
+  "id": "F31",
+  "afirmacao": "Pripyat (~50 mil habitantes) foi evacuada em 1986; árvores preencheram os espaços entre prédios, a escola nº 1 perdeu uma parede externa e mudas furaram o asfalto",
+  "valor": "1986; ~50.000 pessoas; 33 anos (em 2019)",
+  "fonte": "https://www.atlasobscura.com/articles/pripyat-before-after",
+  "confianca": "media",
+  "observacao": "[FATO] Texto de 2019."
+ },
+ {
+  "id": "F32",
+  "afirmacao": "IAEA: bosques rompem fundações e tomam prédios em ritmo constante em Pripyat",
+  "valor": "—",
+  "fonte": "https://www.iaea.org/node/9859",
+  "confianca": "media",
+  "observacao": "[FATO] Lido em resumo de busca."
+ },
+ {
+  "id": "F33",
+  "afirmacao": "Varosha (Chipre) está vazia desde 1974; vegetação cobriu o pavimento e muitos prédios estão ruindo",
+  "valor": "1974",
+  "fonte": "https://cyprus-mail.com/divided-island/special-reports/famagusta-varosha/varosha-ghost-town-cyprus",
+  "confianca": "media",
+  "observacao": "[FATO] Parte foi reaberta em 2020 (disputa política): não afirmar 'fechada até hoje'."
+ },
+ {
+  "id": "F34",
+  "afirmacao": "Tartarugas marinhas (cabeçuda e verde) passaram a desovar nas praias de Varosha por volta de 2014",
+  "valor": "~2014",
+  "fonte": "https://www.aol.com/lifestyle/varosha-glamorous-mediterranean-resort-time-110704180.html",
+  "confianca": "media",
+  "observacao": "[FATO] BBC citada via AOL."
+ },
+ {
+  "id": "F35",
+  "afirmacao": "Zona de exclusão de Chernobyl: ~2.600 km2 no lado ucraniano e área parecida na Bielorrússia",
+  "valor": "~2.600 km2",
+  "fonte": "https://pure.port.ac.uk/ws/portalfiles/portal/43344126/Wildfires_in_the_Chornobyl_Exclusion_Zone_FINAL_published.pdf",
+  "confianca": "alta",
+  "observacao": "[FATO] Artigo acadêmico (Univ. Portsmouth)."
+ },
+ {
+  "id": "F36",
+  "afirmacao": "Incêndios de abril de 2020 queimaram ~365 km2 da zona de Chernobyl (estudo); estimativas vão de ~110 a ~570 km2 conforme a fonte",
+  "valor": "~365 km2 (faixa 110-570)",
+  "fonte": "https://link.springer.com/article/10.1007/s11069-021-04902-7",
+  "confianca": "media",
+  "observacao": "[FATO] Estimativas divergem muito (Zelensky 110 km2, Greenpeace 570). Exemplo de incêndio em área sem manejo."
+ },
+ {
+  "id": "F37",
+  "afirmacao": "BfS (Alemanha): incêndios florestais em áreas contaminadas liberariam muito menos radioatividade que o acidente de 1986",
+  "valor": "muito menos que 1986",
+  "fonte": "https://bfs.de/EN/topics/ion/accident-management/emergency/chornobyl/forest-fire.html",
+  "confianca": "alta",
+  "observacao": "[FATO]"
+ },
+ {
+  "id": "F38",
+  "afirmacao": "36 cavalos de Przewalski foram soltos na zona de Chernobyl entre 1998 e 2004; a população se espalhou para a Bielorrússia",
+  "valor": "36 cavalos (1998-2004)",
+  "fonte": "https://srel.uga.edu/chernobyl-shocker-as-endangered-wild-horses-take-up-residence-in-the-exclusion-zone/",
+  "confianca": "media",
+  "observacao": "[FATO] Foram soltos por humanos (não 'voltaram sozinhos')."
+ },
+ {
+  "id": "F39",
+  "afirmacao": "Lobos, alces, javalis e até ursos-pardos voltaram à zona; censo de longo prazo mostra muitas espécies abundantes independentemente do nível de radiação",
+  "valor": "lobos presentes",
+  "fonte": "https://www.pbs.org/newshour/science/chernobyl-full-of-life-as-wildlife-reoccupies-a-radioactive-landscape",
+  "confianca": "media",
+  "observacao": "[FATO] Cientistas discordam sobre efeitos da radiação."
+ },
+ {
+  "id": "F40",
+  "afirmacao": "Reanálise: animais são mais escassos em áreas mais contaminadas; a ciência diverge sobre efeitos da radiação nas populações",
+  "valor": "disputa científica",
+  "fonte": "https://www.scientificamerican.com/article/chernobyl-exclusion-zone-radiation-doses-reanalyzed/",
+  "confianca": "media",
+  "observacao": "[FATO] Evitar 'radiação não faz mal'; dizer 'a vida volta mesmo assim'."
+ },
+ {
+  "id": "F41",
+  "afirmacao": "DMZ coreana: mais de 5.000 espécies, mais de 100 protegidas (Ministério do Meio Ambiente, 2019)",
+  "valor": "> 5.000 espécies",
+  "fonte": "https://www.npr.org/2019/04/20/710054899/in-korean-dmz-wildlife-thrives-some-conservationists-worry-peace-could-disrupt-i",
+  "confianca": "media",
+  "observacao": "[FATO] Outra fonte diz 6.168 espécies (INE): faixa 5.000-6.200."
+ },
+ {
+  "id": "F42",
+  "afirmacao": "Das 267 espécies ameaçadas da Coreia do Sul, 102 (38%) vivem na DMZ; 6.168 espécies registradas",
+  "valor": "102 de 267 (38%)",
+  "fonte": "https://earth.org/a-symbol-of-hope-how-the-korean-demilitarized-zone-turned-into-a-wildlife-sanctuary/",
+  "confianca": "media",
+  "observacao": "[FATO] Fonte secundária; zona criada em 1953 (armistício)."
+ },
+ {
+  "id": "F43",
+  "afirmacao": "Bacia de Cheorwon abriga ~1/3 dos grous-de-coroa-vermelha e metade dos grous-de-nuca-branca do mundo (dado de 2010)",
+  "valor": "~1/3 e ~1/2",
+  "fonte": "https://www.nwf.org/Magazines/National-Wildlife/2010/Birds-of-Peace-in-a-Place-of-Danger",
+  "confianca": "media",
+  "observacao": "[FATO] Dado antigo (2010)."
+ },
+ {
+  "id": "F44",
+  "afirmacao": "Fukushima: javalis, macacos e cachorros-guaxinim são mais abundantes na zona abandonada; javalis 3-4 vezes mais prováveis; 26.000 imagens vs 7.000 na zona habitada",
+  "valor": "3-4x; 26 mil vs 7 mil",
+  "fonte": "https://news.uga.edu/?p=70261",
+  "confianca": "media",
+  "observacao": "[FATO] Estudo de 2020 (UGA); evacuação 2011."
+ },
+ {
+  "id": "F45",
+  "afirmacao": "Javalis passaram a morar (cavar tocas) em casas abandonadas e a circular de dia",
+  "valor": "tocas em casas",
+  "fonte": "https://news.uga.edu/?p=70261",
+  "confianca": "media",
+  "observacao": "[FATO]"
+ },
+ {
+  "id": "F46",
+  "afirmacao": "Raízes engrossam (crescimento secundário) e é isso que racha calçadas e pavimento; solo que expande e contrai também",
+  "valor": "raízes quebram calçadas",
+  "fonte": "https://yardandgarden.extension.iastate.edu/how-to/how-manage-trees-near-sidewalks",
+  "confianca": "media",
+  "observacao": "[FATO] Não achei prazo (anos) até asfalto virar floresta: lacuna; usar Pripyat (33 anos) como exemplo observado."
+ },
+ {
+  "id": "F47",
+  "afirmacao": "Manhattan em 1609 (Mannahatta/WCS): ~70 tipos de árvores, ~627 plantas, 233 aves, 24 mamíferos, 66 milhas de rios e riachos",
+  "valor": "70 / 627 / 233 / 24",
+  "fonte": "https://en.wikipedia.org/wiki/Mannahatta_Project",
+  "confianca": "media",
+  "observacao": "[ESTIMATIVA] Reconstrução ecológica de Sanderson (2009), sem registros diretos. Ponteiro Wikipedia."
+ },
+ {
+  "id": "F48",
+  "afirmacao": "Uma proposta de arquitetura prevê que Manhattan vire floresta inteira em ~400 anos",
+  "valor": "~400 anos",
+  "fonte": "https://archinect.com/deurban/project/from-central-park-of-manhattan-to-central-city-of-mannahatta",
+  "confianca": "baixa",
+  "observacao": "[ESPECULACAO] Projeto de arquitetura, não estudo científico."
+ },
+ {
+  "id": "F49",
+  "afirmacao": "Estudo PLoS ONE 2024 (Santa Cruz, EUA): atividade de ratos caiu quando o lixo humano sumiu na quarentena; pequenos mamíferos nativos não mudaram",
+  "valor": "ratos dependem do lixo",
+  "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11784805/",
+  "confianca": "media",
+  "observacao": "[FATO] Base para 'ratos urbanos encolhem sem lixo'; pombos e baratas: lacuna (nada achado)."
+ },
+ {
+  "id": "F50",
+  "afirmacao": "Gatos ferais matam ~316 milhões de aves por ano na Austrália (domésticos ~61 milhões); >99% nativas; registros de 338 espécies nativas",
+  "valor": "316 milhões/ano (Austrália)",
+  "fonte": "https://www.nespthreatenedspecies.edu.au/news-and-media/media-releases/new-research-cats-kill-more-than-one-million-australian-birds-per-day",
+  "confianca": "media",
+  "observacao": "[FATO] Só Austrália; estimativas de predação variam muito entre estudos. Cães, gado e galinhas: lacuna."
+ },
+ {
+  "id": "F51",
+  "afirmacao": "~75% das culturas alimentares dependem, ao menos em parte, de polinização animal; cerca de 90% das flores silvestres",
+  "valor": "75% das culturas",
+  "fonte": "https://www.cam.ac.uk/node/194612",
+  "confianca": "media",
+  "observacao": "[FATO] Lido em resumo de busca."
+ },
+ {
+  "id": "F52",
+  "afirmacao": "Em 41 sistemas, insetos silvestres aumentaram a frutificação em todos; abelhas de mel só em 14%; silvestres ~2x mais eficazes por visita",
+  "valor": "14% vs 100%",
+  "fonte": "https://pubmed.ncbi.nlm.nih.gov/23449997/",
+  "confianca": "alta",
+  "observacao": "[FATO] Garibaldi et al., Science 2013."
+ },
+ {
+  "id": "F53",
+  "afirmacao": "~81 milhões de colmeias de abelha-de-mel manejadas no mundo",
+  "valor": "~81 milhões",
+  "fonte": "https://www.cbd.int/doc/meetings/sbstta/sbstta-20/information/sbstta-20-inf-70-en.pdf",
+  "confianca": "media",
+  "observacao": "[FATO] Relatório da CBD; sem manejo, colônias dependem de cavidades e inverno: lacuna em dados sobre colônias selvagens."
+ },
+ {
+  "id": "F54",
+  "afirmacao": "O oceano absorve 70-80% do CO2 emitido na escala de várias centenas de anos",
+  "valor": "70-80% em séculos",
+  "fonte": "https://courses.seas.harvard.edu/climate/seminars/pdfs/Archer_et_al_1997.pdf",
+  "confianca": "alta",
+  "observacao": "[FATO] Refere-se a pulso de CO2 fóssil. Quando as emissões param, o CO2 já no ar cai devagar."
+ },
+ {
+  "id": "F55",
+  "afirmacao": "Depois do equilíbrio com o oceano (2-20 séculos) restam 20-35% do CO2 no ar; a neutralização por carbonatos deixa 7,5-8% por milênios",
+  "valor": "20-35% (2-20 séculos); 7,5-8%",
+  "fonte": "https://forecast.uchicago.edu/geocarb/archer.2009.ann_rev_tail.pdf",
+  "confianca": "media",
+  "observacao": "[FATO] Daí: em 1.000 anos o CO2 cairia bastante, mas não voltaria ao nível pré-industrial. Número exato para 1.000 anos: lacuna."
+ },
+ {
+  "id": "F56",
+  "afirmacao": "Estudo de 2025: 75% do CO2 antropogênico sai do ar em 197-1.820 anos após o pico; ~4,3% permanece além de 100 mil anos",
+  "valor": "197-1.820 anos (75%)",
+  "fonte": "https://bg.copernicus.org/articles/22/2767/2025/",
+  "confianca": "media",
+  "observacao": "[FATO] Faixa grande depende do tamanho da emissão."
+ },
+ {
+  "id": "F57",
+  "afirmacao": "Se só o CO2 para de ser emitido, a temperatura global tende a ficar quase constante por décadas (ZEC perto de zero), com incerteza de sinal",
+  "valor": "ZEC ~0 em décadas",
+  "fonte": "https://www.frontiersin.org/articles/10.3389/fsci.2023.1170744",
+  "confianca": "media",
+  "observacao": "[FATO/ESTIMATIVA] Resfriamento rápido não é consenso. Metano/aerossóis: fora do escopo."
+ },
+ {
+  "id": "F58",
+  "afirmacao": "Garrafa de plástico levaria ~450 anos para se decompor (estimativa popular de guia de 2003/NOAA 2015), mas WHOI diz que há pouca evidência científica",
+  "valor": "~450 anos (estimativa)",
+  "fonte": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/does-plastic-last-for-thousands-of-years-in-the-environment/",
+  "confianca": "media",
+  "observacao": "[ESTIMATIVA] Dizer 'séculos' em vez de número exato."
+ },
+ {
+  "id": "F59",
+  "afirmacao": "Experimento de UV acelerado estimou ~1.179 anos para PET; polietileno de alta densidade: meia-vida de 58 anos (garrafas) a 1.200 anos (tubos)",
+  "valor": "1.179 anos; 58-1.200",
+  "fonte": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4802224",
+  "confianca": "media",
+  "observacao": "[ESTIMATIVA] Extrapolações de laboratório."
+ },
+ {
+  "id": "F60",
+  "afirmacao": "A decomposição de plástico em geral só quebra em pedaços menores (microplásticos), sem mudar a química; plástico no fundo do mar dura bem mais",
+  "valor": "vira microplástico",
+  "fonte": "https://www.whoi.edu/ocean-learning-hub/ocean-facts/does-plastic-last-for-thousands-of-years-in-the-environment/",
+  "confianca": "media",
+  "observacao": "[FATO]"
+ },
+ {
+  "id": "F61",
+  "afirmacao": "83% da população mundial vive sob céu poluído por luz; ~1/3 da humanidade (e ~80% dos norte-americanos) não vê a Via Láctea",
+  "valor": "83%; 1/3; 80%",
+  "fonte": "https://www.colorado.edu/asmagazine/2016/06/10/milky-way-now-hidden-one-third-humanity",
+  "confianca": "alta",
+  "observacao": "[FATO] Falchi et al., Science Advances 2016."
+ },
+ {
+  "id": "F62",
+  "afirmacao": "Satélites abaixo de ~450-500 km caem em menos de 25 anos; a 400 km o tempo de vida vai de ~3 meses a >8 anos conforme atividade solar e massa/área",
+  "valor": "< 25 anos; 3 meses-8 anos (400 km)",
+  "fonte": "https://arxiv.org/pdf/2007.07699",
+  "confianca": "media",
+  "observacao": "[FATO] Altitudes maiores (GEO, ~36 mil km) duram muito mais: não achei fonte: lacuna. Estação Espacial/Starlink sem reboost: ~anos."
+ },
+ {
+  "id": "F63",
+  "afirmacao": "A informação gravada no Disco de Ouro da Voyager deve durar pelo menos 1 bilhão de anos",
+  "valor": "≥ 1 bilhão de anos",
+  "fonte": "https://longnow.org/ideas/billion-year-mashup/",
+  "confianca": "media",
+  "observacao": "[ESTIMATIVA] Durabilidade do disco; a sonda em si pode cessar de transmitir ~2030."
+ },
+ {
+  "id": "F64",
+  "afirmacao": "Voyager 1 cruzou a heliopausa em 2012; levaria ~40.000 anos para chegar perto de outra estrela (Gliese 445, 1,6 anos-luz)",
+  "valor": "2012; ~40.000 anos",
+  "fonte": "https://thenextweb.com/news/nasa-voyager-space-probes-will-redefine-immortality",
+  "confianca": "media",
+  "observacao": "[FATO] Fonte secundária; checar com NASA antes de falar."
+ },
+ {
+  "id": "F65",
+  "afirmacao": "Césio-137 e estrôncio-90 têm meia-vida de ~30 anos; plutônio-239, ~24.000 anos",
+  "valor": "30 anos; 24.000 anos",
+  "fonte": "https://www.nrc.gov/regulations-legislation/fact-sheets-brochures/backgrounder-on-radioactive-waste",
+  "confianca": "media",
+  "observacao": "[FATO] Conta nossa: 10 meias-vidas (300 anos) = ~0,1% da atividade; 1.000 anos = 33 meias-vidas = ~1e-10. Pu-239 em 1.000 anos: 2^(-1000/24000) = 97% ainda."
+ },
+ {
+  "id": "F66",
+  "afirmacao": "Containers secos de combustível usado são licenciados por até 40 anos, renováveis; são armazenamento temporário",
+  "valor": "40 anos (licença)",
+  "fonte": "https://www.nrc.gov/regulations-legislation/fact-sheets-brochures/backgrounder-on-dry-cask-storage-of-spent-nuclear-fuel",
+  "confianca": "media",
+  "observacao": "[FATO] Ninguém testou 1.000 anos sem manutenção: lacuna. Aço inox + concreto: vida física maior que a licença."
+ },
+ {
+  "id": "F67",
+  "afirmacao": "Combustível usado, deixado intacto, cai ao nível do urânio natural só após ~300.000 anos",
+  "valor": "~300.000 anos",
+  "fonte": "https://ant.epri.com/article/manage-nuclear-waste",
+  "confianca": "media",
+  "observacao": "[FATO] EPRI (setor elétrico)."
+ },
+ {
+  "id": "F68",
+  "afirmacao": "Com manutenção, reforço e adaptação, uma barragem pode operar bem além de 100 anos; sem rotina de reparos o risco sobe; barragens de terra sofrem erosão interna",
+  "valor": "> 100 anos com manutenção",
+  "fonte": "https://www.scientificamerican.com/article/dams-worldwide-are-at-risk-of-catastrophic-failure/",
+  "confianca": "media",
+  "observacao": "[FATO] Não existe 'prazo sem manutenção' publicado: lacuna. Concreto se degrada por reações químicas lentas."
+ },
+ {
+  "id": "F69",
+  "afirmacao": "ASCE: barragens dos EUA receberam nota D+ em 2025; ~17.000 barragens de alto risco",
+  "valor": "D+; ~17.000",
+  "fonte": "https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/03/12/aging-us-dams-pose-rising-safety-risks-how-can-civil-engineers-help",
+  "confianca": "media",
+  "observacao": "[FATO] Só EUA."
+ },
+ {
+  "id": "F70",
+  "afirmacao": "O desastre de Oroville (2017) começou com trechos do vertedouro de concreto que desmoronaram",
+  "valor": "2017",
+  "fonte": "https://www.nationalgeographic.com/science/article/problem-america-neglected-too-long-deteriorating-dams",
+  "confianca": "media",
+  "observacao": "[FATO] Exemplo de vertedouro: sem operação de comportas, cheias passam por cima."
+ },
+ {
+  "id": "F71",
+  "afirmacao": "The World Without Us (Weisman, 2007) é um experimento mental; a maior parte vem de entrevistas com cientistas, não de previsão científica; tese: o planeta sobrevive sem nós",
+  "valor": "livro, 2007",
+  "fonte": "https://www.motherjones.com/media/2007/06/world-without-us/",
+  "confianca": "media",
+  "observacao": "[FATO] Base para rotular 'especulação baseada em especialistas'. Mother Jones: usinas e petroquímicas 'queimam, vazam e derretem' sem manutenção."
+ }
+]

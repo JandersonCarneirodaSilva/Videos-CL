@@ -1,0 +1,232 @@
+{
+ "titulo": "E se a humanidade sumisse por 1000 anos e voltasse no mesmo lugar?",
+ "duracao_alvo_s": 130,
+ "gancho": "Sem ninguém, o metrô de Nova York alagaria em cerca de dois dias.",
+ "linhas": [
+  {
+   "id": "L0",
+   "cena": "e0",
+   "mes": 0,
+   "bloco": 1,
+   "texto": "Sem ninguém, o metrô de Nova York alagaria em cerca de dois dias.",
+   "fatos": [
+    "F16"
+   ]
+  },
+  {
+   "id": "L1",
+   "cena": "e0",
+   "mes": 0,
+   "bloco": 1,
+   "texto": "E se a humanidade sumisse por mil anos e voltasse no mesmo lugar?",
+   "fatos": [
+    "F71"
+   ]
+  },
+  {
+   "id": "L2",
+   "cena": "e0",
+   "mes": 0,
+   "bloco": 1,
+   "texto": "Premissa: os humanos somem. O resto fica: prédios, usinas, bichos e lixo. Ninguém faz manutenção.",
+   "fatos": [
+    "F71"
+   ]
+  },
+  {
+   "id": "L3",
+   "cena": "e1",
+   "mes": 1,
+   "bloco": 1,
+   "texto": "Primeiro dia. A rede elétrica cai e as luzes se apagam.",
+   "fatos": [
+    "F11",
+    "F12"
+   ]
+  },
+  {
+   "id": "L4",
+   "cena": "e1",
+   "mes": 1,
+   "bloco": 1,
+   "texto": "Mas os mais de quatrocentos reatores nucleares desligam sozinhos, como num apagão de dois mil e três.",
+   "fatos": [
+    "F1",
+    "F2",
+    "F3"
+   ]
+  },
+  {
+   "id": "L5",
+   "cena": "e1",
+   "mes": 1,
+   "bloco": 1,
+   "texto": "Sem bombas, o metrô enche. Hoje elas tiram quase vinte piscinas de água por dia, só em Nova York.",
+   "fatos": [
+    "F13",
+    "F14",
+    "F16"
+   ]
+  },
+  {
+   "id": "L6",
+   "cena": "e2",
+   "mes": 2,
+   "bloco": 1,
+   "texto": "Um ano. Os ratos perdem o nosso lixo e passam fome. Bichos de estimação e de criação mudam de vida.",
+   "fatos": [
+    "F49"
+   ]
+  },
+  {
+   "id": "L7",
+   "cena": "e3",
+   "mes": 3,
+   "bloco": 1,
+   "texto": "Com os anos, raízes racham o asfalto. Telhados caem, e sem bombeiros, um raio vira incêndio, estimam.",
+   "fatos": [
+    "F46",
+    "F71"
+   ]
+  },
+  {
+   "id": "L8",
+   "cena": "e4",
+   "mes": 4,
+   "bloco": 2,
+   "texto": "Décadas depois, a floresta entra na cidade. Pripyat foi abandonada em mil novecentos e oitenta e seis.",
+   "fatos": [
+    "F31"
+   ]
+  },
+  {
+   "id": "L9",
+   "cena": "e4",
+   "mes": 4,
+   "bloco": 2,
+   "texto": "Em menos de quarenta anos, já havia árvores entre os prédios. E em Chernobyl, lobos e cavalos selvagens.",
+   "fatos": [
+    "F31",
+    "F38",
+    "F39"
+   ]
+  },
+  {
+   "id": "L10",
+   "cena": "e4",
+   "mes": 4,
+   "bloco": 2,
+   "texto": "Concreto armado à beira-mar dura cerca de cem anos, com manutenção. Sem ela, pontes e prédios começam a ceder.",
+   "fatos": [
+    "F25",
+    "F27"
+   ]
+  },
+  {
+   "id": "L11",
+   "cena": "e5",
+   "mes": 5,
+   "bloco": 2,
+   "texto": "Trezentos anos. A maioria das construções já caiu, estimam os cientistas.",
+   "fatos": [
+    "F71"
+   ]
+  },
+  {
+   "id": "L12",
+   "cena": "e5",
+   "mes": 5,
+   "bloco": 2,
+   "texto": "E o césio e o estrôncio radioativos caíram para cerca de zero vírgula um por cento.",
+   "fatos": [
+    "F65"
+   ]
+  },
+  {
+   "id": "L13",
+   "cena": "e6",
+   "mes": 6,
+   "bloco": 2,
+   "texto": "Séculos depois, só resistem estruturas muito grossas. Os rios mudam de curso.",
+   "fatos": [
+    "F68"
+   ]
+  },
+  {
+   "id": "L14",
+   "cena": "e7",
+   "mes": 7,
+   "bloco": 3,
+   "texto": "Mil anos. O que sobra? Pedra, bronze e vidro. O Monte Rushmore perdeu só dois milímetros e meio.",
+   "fatos": [
+    "F18",
+    "F19"
+   ]
+  },
+  {
+   "id": "L15",
+   "cena": "e7",
+   "mes": 7,
+   "bloco": 3,
+   "texto": "O plástico virou pó, mas continua aí. E noventa e sete por cento do plutônio ainda existe.",
+   "fatos": [
+    "F60",
+    "F65"
+   ]
+  },
+  {
+   "id": "L16",
+   "cena": "e7",
+   "mes": 7,
+   "bloco": 3,
+   "texto": "O oceano absorve o gás carbônico em séculos, mas ainda sobra mais que antes de nós.",
+   "fatos": [
+    "F54",
+    "F55"
+   ]
+  },
+  {
+   "id": "L17",
+   "cena": "e7",
+   "mes": 7,
+   "bloco": 3,
+   "texto": "À noite, sem luzes, a Via Láctea brilha. Hoje, um terço da humanidade nunca viu.",
+   "fatos": [
+    "F61"
+   ]
+  },
+  {
+   "id": "L18",
+   "cena": "e8",
+   "mes": 8,
+   "bloco": 3,
+   "texto": "Agora imagina voltar. Não são ruínas limpas: é mata fechada e bicho por todo lado.",
+   "fatos": [
+    "F31",
+    "F39",
+    "F44"
+   ]
+  },
+  {
+   "id": "L19",
+   "cena": "e8",
+   "mes": 8,
+   "bloco": 3,
+   "texto": "Mas cuidado: sobram lixo perigoso e prédios inseguros.",
+   "fatos": [
+    "F65",
+    "F27",
+    "F67"
+   ]
+  },
+  {
+   "id": "L20",
+   "cena": "e8",
+   "mes": 8,
+   "bloco": 3,
+   "texto": "Qual é o próximo e se? E se fizesse muito calor? Ou se a Terra parasse de girar? Comenta aqui!",
+   "fatos": []
+  }
+ ],
+ "gatilho_final": "Qual é o próximo e se? E se fizesse muito calor? Ou se a Terra parasse de girar? Comenta aqui!"
+}
