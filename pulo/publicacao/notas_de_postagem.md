@@ -5,7 +5,7 @@ Formato: **vertical 1080x1920, 30 fps, 59,3 s** (`export/e-se-todo-mundo-pulasse
 > **Leia antes de postar**
 > - **Sem dados do canal.** O "por que engaja" é avaliação minha a partir do conteúdo, não métrica. Nenhum número de alcance, retenção ou CTR foi medido ou estimado.
 > - **Hashtags não foram validadas por ferramenta** de palavras-chave: são sugestões.
-> - **Pendências do QA** (`pulo/qa/relatorio_qa.md`, veredito "aprovado com ressalvas"): legenda da L3 (21 a 25 s) vai 0,4 a 0,9 s adiantada da voz (P1); "2.000x" não está em fatos.json como valor (P2); adesivos colidem com a mão do boneco em alguns instantes (P3). Veja "Riscos".
+> - **Pendências do QA** (`pulo/qa/relatorio_qa.md`): a legenda adiantada (P1) foi corrigida (tempos de palavra refeitos, adesivos e números realinhados à fala) e F37/F38/F39 foram registrados em fatos.json. Seguem abertos: adesivo na mão do boneco (P3, parcialmente mitigado, adesivos movidos para x=840), "2.000x" cobrindo o átomo (P4), pulo distante discreto (P5), setas da cena "cancelam" (P7). Veja "Riscos".
 > - Duração 59,3 s: cabe nos 60 s do Shorts com folga de só 0,7 s. Não acrescente intro/outro.
 > - Placeholders: `[CANAL]` = seu @. Substitua antes de publicar.
 
@@ -48,6 +48,6 @@ Fala L0: "Se todo mundo pulasse junto, a Terra mexeria menos que um átomo." Na 
 - **Rhode Island sem escala** (QA P5/P11): o vídeo mostra pin e multidão densa, sem mapa nem comparação. "3 por m²" vem de 8,2 bi ÷ ~2.678 km² (F9, confiança média); a multidão desenhada parece mais densa. Pode haver comentário "não cabe" ou "é mais gente por metro". Responda com a conta.
 - **Sincronia visual do pulo fraca** (QA P5, P10): na vista distante a multidão sobe só ~20 px; a ideia de "todos juntos" depende da fala. A cena "cancelam" (48,2 a 49,4 s) mostra gente em um canto do globo, contradizendo "espalhados" (P7). Não prometa "veja o planeta pulando" na legenda.
 - **360 t de TNT:** é energia mínima do pulo (F20 obs.); o vídeo omite "mínimo". "9 km/h" e "degrau alto" são derivado/qualitativo (F35, confiança baixa).
-- **Legenda adiantada na L3** (QA P1): 21 a 25 s, 0,4 a 0,9 s antes da voz; também ~36 s. Quem assistir sem som no limite pode notar. Corrigir antes de postar, se possível.
+- **Legenda adiantada na L3** (QA P1): corrigida na versão final; tempos de palavra refeitos e quadros de 22,9 s e 36,4 s conferidos contra a fala.
 - **Qualidade técnica:** pico -2,8 dBTP (ok), mix comprimido (LRA 1,7); sem pretos/congelados.
 - Sem termos sensíveis nem políticos. Cuidado só com a comparação de pesos: o pin usa média mundial, sem referência a obesidade (F5 não aparece no vídeo; não cite nos comentários sem contexto).
