@@ -193,48 +193,36 @@ export function figurinoEm(t, timeline = {}) {
 
 // ---------- SVG dos figurinos (coordenadas relativas ao centro do rosto, unidades de tela) ----------
 const CONTORNO = '#1a1a1a';
-function svgCapa(k) {
-  const R = 105 * k;                 // meia largura do rosto aprox.
-  // capuz: anel amarelo (dome) com abertura para o rosto + gola larga sobre o pescoço
-  const ox = 1.34 * R, oy = 1.30 * R, cy0 = -0.22 * R;   // elipse externa
-  const ix = 0.88 * R, iy = 1.00 * R, icy = 0.08 * R;    // abertura do rosto
-  const y_corte = 0.62 * R;
+function svgCapa(k) { // capa amarela: capuz-chapéu de chuva sobre o cabelo + gola curta
+  const R = 105 * k;
+  const by = -0.80 * R;            // linha da aba (testa)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="-450 -450 900 900" style="overflow:visible">
-  <defs><clipPath id="cp"><rect x="-450" y="-450" width="900" height="${450 + y_corte}"/></clipPath></defs>
-  <g clip-path="url(#cp)">
-    <path fill="#FFD21F" stroke="${CONTORNO}" stroke-width="6" stroke-linejoin="round" fill-rule="evenodd"
-      d="M ${-ox} ${cy0} a ${ox} ${oy} 0 1 1 ${2 * ox} 0 a ${ox} ${oy} 0 1 1 ${-2 * ox} 0 Z
-         M ${-ix} ${icy} a ${ix} ${iy} 0 1 0 ${2 * ix} 0 a ${ix} ${iy} 0 1 0 ${-2 * ix} 0 Z"/>
-    <path fill="none" stroke="#E0A400" stroke-width="9" stroke-linecap="round" opacity=".9"
-      d="M ${-ix - 10} ${icy - 10} a ${ix + 10} ${iy + 10} 0 0 1 ${2 * (ix + 10)} 0"/>
-    <path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"
-      d="M ${-ox * .78} ${cy0 - oy * .45} q ${ox * .22} ${-oy * .42} ${ox * .62} ${-oy * .55}"/>
-  </g>
-  <!-- gola -->
   <path fill="#FFD21F" stroke="${CONTORNO}" stroke-width="6" stroke-linejoin="round"
-    d="M ${-1.28 * R} ${0.78 * R} Q 0 ${1.06 * R} ${1.28 * R} ${0.78 * R} L ${1.42 * R} ${1.38 * R} Q 0 ${1.62 * R} ${-1.42 * R} ${1.38 * R} Z"/>
-  <path fill="none" stroke="#E0A400" stroke-width="8" stroke-linecap="round" d="M ${-1.2 * R} ${1.16 * R} Q 0 ${1.4 * R} ${1.2 * R} ${1.16 * R}"/>
-  <circle cx="${-0.12 * R}" cy="${1.38 * R}" r="${0.075 * R}" fill="#E0A400" stroke="${CONTORNO}" stroke-width="4"/>
-  <circle cx="${0.12 * R}" cy="${1.38 * R}" r="${0.075 * R}" fill="#E0A400" stroke="${CONTORNO}" stroke-width="4"/>
+    d="M ${-1.12 * R} ${by + 0.05 * R} C ${-1.25 * R} ${-1.75 * R} ${1.25 * R} ${-1.75 * R} ${1.12 * R} ${by + 0.05 * R} Q 0 ${by + 0.28 * R} ${-1.12 * R} ${by + 0.05 * R} Z"/>
+  <path fill="#FFD21F" stroke="${CONTORNO}" stroke-width="6" stroke-linejoin="round"
+    d="M ${-1.22 * R} ${by + 0.10 * R} Q 0 ${by - 0.12 * R} ${1.22 * R} ${by + 0.10 * R} Q ${1.30 * R} ${by + 0.34 * R} ${1.0 * R} ${by + 0.36 * R} Q 0 ${by + 0.14 * R} ${-1.0 * R} ${by + 0.36 * R} Q ${-1.30 * R} ${by + 0.34 * R} ${-1.22 * R} ${by + 0.10 * R} Z"/>
+  <path fill="none" stroke="#E0A400" stroke-width="8" stroke-linecap="round" d="M ${-0.9 * R} ${by - 0.12 * R} Q 0 ${by - 0.34 * R} ${0.9 * R} ${by - 0.12 * R}"/>
+  <path fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6" d="M ${-0.6 * R} ${-1.12 * R} q ${0.15 * R} ${-0.2 * R} ${0.5 * R} ${-0.24 * R}"/>
 </svg>`;
 }
 function svgGuardaChuva(k) {
   const R = 105 * k;
-  const w = 1.95 * R, topo = -1.55 * R, borda = -0.98 * R;
-  const n = 6, gomos = [];
+  const w = 1.85 * R, topo = -2.05 * R, borda = -1.45 * R, ry = borda - topo;
+  const n = 6, cunhas = [], bordas = [];
   for (let i = 0; i < n; i++) {
-    const x0 = -w + (2 * w) * i / n, x1 = -w + (2 * w) * (i + 1) / n;
-    const cor = i % 2 ? '#2F7DF6' : '#FF4D4D';
-    const mid = (x0 + x1) / 2;
-    gomos.push(`<path d="M 0 ${topo} Q ${x0 * 0.98} ${topo + 0.1 * R} ${x0} ${borda} Q ${mid} ${borda + 0.20 * R} ${x1} ${borda} Q ${x1 * 0.98} ${topo + 0.1 * R} 0 ${topo} Z" fill="${cor}" stroke="${CONTORNO}" stroke-width="5" stroke-linejoin="round"/>`);
+    const x0 = -w + 2 * w * i / n, x1 = -w + 2 * w * (i + 1) / n, cor = i % 2 ? '#2F7DF6' : '#FF4D4D';
+    if (i % 2 === 0) cunhas.push(`<path d="M 0 ${topo} L ${x0 * 3} ${topo + (borda - topo) * 3} L ${x1 * 3} ${topo + (borda - topo) * 3} Z" fill="#FF4D4D"/>`);
+    bordas.push(`Q ${(x0 + x1) / 2} ${borda + 0.28 * R} ${x1} ${borda}`);
   }
+  const dome = `M ${-w} ${borda} A ${w} ${-ry} 0 0 1 ${w} ${borda}`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="-450 -450 900 900" style="overflow:visible">
-  <g>
-    <path d="M ${0.55 * R} ${borda + 0.05 * R} L ${0.55 * R} ${1.55 * R}" stroke="${CONTORNO}" stroke-width="15" stroke-linecap="round"/>
-    <path d="M ${0.55 * R} ${borda + 0.05 * R} L ${0.55 * R} ${1.55 * R}" stroke="#9aa3ad" stroke-width="7" stroke-linecap="round"/>
-    ${gomos.join('')}
-    <circle cx="0" cy="${topo - 0.02 * R}" r="${0.09 * R}" fill="#9aa3ad" stroke="${CONTORNO}" stroke-width="4"/>
-  </g>
+  <defs><clipPath id="dm"><path d="${dome} Z"/></clipPath></defs>
+  <path d="M ${0.55 * R} ${borda} L ${0.55 * R} ${1.6 * R}" stroke="${CONTORNO}" stroke-width="15" stroke-linecap="round"/>
+  <path d="M ${0.55 * R} ${borda} L ${0.55 * R} ${1.6 * R}" stroke="#9aa3ad" stroke-width="7" stroke-linecap="round"/>
+  <g clip-path="url(#dm)"><rect x="-450" y="-450" width="900" height="900" fill="#2F7DF6"/>${cunhas.join('')}</g>
+  <path d="${dome} Z" fill="none" stroke="${CONTORNO}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M ${-w} ${borda} ${[...Array(n)].map((_, i) => { const x0 = -w + 2 * w * i / n, x1 = -w + 2 * w * (i + 1) / n; return `Q ${(x0 + x1) / 2} ${borda + 0.28 * R} ${x1} ${borda}`; }).join(' ')}" fill="none" stroke="${CONTORNO}" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="0" cy="${topo}" r="${0.09 * R}" fill="#9aa3ad" stroke="${CONTORNO}" stroke-width="4"/>
 </svg>`;
 }
 
@@ -278,7 +266,7 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
   const figAtras = document.createElement('div'), figFrente = document.createElement('div');
   for (const f of [figAtras, figFrente]) Object.assign(f.style, { position: 'absolute', left: (ROSTO.x - 450) + 'px', top: (ROSTO.y - 450) + 'px', width: '900px', height: '900px', opacity: '0', transformOrigin: '450px 450px' });
   figAtras.innerHTML = svgGuardaChuva(K);
-  figFrente.innerHTML = svgCapa(K);
+  figFrente.innerHTML = svgCapa(K); figFrente.style.zIndex = 5; figAtras.style.zIndex = 0;
   mov.appendChild(figAtras);
 
   // boca
@@ -344,9 +332,9 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
     // boca
     if (!L.sem) {
       const x = clamp((v * L.bpp.ampl - aj.boca_global.limiar) * aj.boca_global.ganho, 0, 3);
-      L.bocas[0].style.opacity = clamp(x / 0.8).toFixed(3);
-      L.bocas[1].style.opacity = clamp(x - 0.8).toFixed(3);
-      L.bocas[2].style.opacity = clamp(x - 1.9).toFixed(3);
+      L.bocas[0].style.opacity = clamp(x / 0.5).toFixed(3);
+      L.bocas[1].style.opacity = clamp(x - 0.6).toFixed(3);
+      L.bocas[2].style.opacity = clamp(x - 1.7).toFixed(3);
     }
     for (let i = 0; i < L.efs.length; i++) { const pulso = 0.78 + 0.22 * Math.sin(TAU * (t * 1.7 + i * 0.37)); L.efs[i].style.opacity = (pulso * sstep(0.12, 0.4, local)).toFixed(3); L.efs[i].style.transform = `scale(${(0.92 + 0.12 * pulso).toFixed(3)}) rotate(${(5 * Math.sin(TAU * (t * 0.8 + i * .5))).toFixed(2)}deg)`; }
   }
