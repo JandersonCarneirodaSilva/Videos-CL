@@ -6,7 +6,7 @@ export const STYLE = {
   stroke: 14, maxW: 855, maxWords: 3, maxChars: 19, gap: 0.45,
   yellow: '#FFE500', blue: '#7fd6ff', outline: '#0b1220', pop: 0.18, lead: 0.02, hold: 0.25,
 };
-const KEYS = new Set(['átomo', 'terra', 'bilhões', 'trilhões', 'toneladas', 'tnt', 'lua', 'premissa', 'humanidade', 'pulo', 'pulo!']);
+const KEYS = new Set(['átomo', 'terra', 'bilhões', 'trilhões', 'toneladas', 'tnt', 'lua', 'humanidade']);
 const UNITS = new Set(['bilhões', 'trilhões', 'toneladas', 'centímetros', 'quilômetros', 'vezes', 'metro', 'segundo']);
 const DIG = {oito: '8', trinta: '30', três: '3', doze: '12', nove: '9'};
 const norm = s => s.toLowerCase().replace(/[.,:;!?]+$/g, '');
@@ -24,7 +24,6 @@ export function buildTokens(words) {
     const n = W(0);
     if (n === 'trezentas' && W(1) === 'e' && W(2) === 'sessenta') { push('360', 3, true); continue; }   // trezentas e sessenta -> 360
     if (n === 'duas' && W(1) === 'mil') { push('2 mil', 2, true); continue; }                            // duas mil -> 2 mil
-    if (n === 'meio' && W(1) === 'segundo') { push('0,5 s'.replace('0,5 s', 'meio'), 1, false); out[out.length - 1].key = true; continue; }
     if (DIG[n] && (UNITS.has(W(1)) || (n === 'três' && W(1) === 'por') || (n === 'trinta' && W(1) === 'centímetros'))) { push(DIG[n], 1, true); continue; }
     const w = words[i]; out.push({w: w.w, t0: w.t0, t1: w.t1, key: KEYS.has(n) || KEYS.has(w.w.toLowerCase())}); i++;
   }
@@ -32,13 +31,14 @@ export function buildTokens(words) {
   return out;
 }
 
-const FUNC = new Set(['é', 'pelo', 'aí', 'e', 'o', 'a', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'num', 'numa', 'se', 'que', 'ou', 'até', 'só', 'por', 'com', 'sem', 'ao', 'mas', 'qual', 'mais']);
+const FUNC = new Set(['é', 'pelo', 'aí', 'e', 'o', 'a', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'num', 'numa', 'se', 'que', 'ou', 'até', 'só', 'por', 'com', 'sem', 'ao', 'mas', 'uns', 'pelo', 'é', 'qual', 'mais']);
 const isF = x => FUNC.has(norm(x.w));
 const len = ws => ws.map(x => show(x.w)).join(' ').length;
 // custo de um grupo ws; last = último grupo da frase (pontuação/pausa faz a quebra natural)
-function cost(ws, last, st) {
+function cost(ws, last, st, multi) {
   const n = ws.length; let c = [0, 3, 0.5, 0, 1.5][n];
   if (n === 1 && isF(ws[0])) c += 8;
+  if (n === 1 && multi) c += 4;                                            // sem palavra solta no meio/fim de frase (órfão)
   if (!last && isF(ws[n - 1]) && norm(ws[n - 1].w) !== 'mais') c += 6;      // não termina em artigo/preposição/conjunção
   if (!last && norm(ws[n - 1].w) === 'mais') c += 2;
   if (!last && ws[n - 1].num) c += 6;                                      // número fica junto da unidade
@@ -54,7 +54,7 @@ export function buildGroups(words, st = STYLE) {
     for (let j = 1; j <= n; j++) for (let k = Math.max(0, j - 4); k < j; k++) {
       const ws = seg.slice(k, j); if (ws.length > st.maxWords && !(ws.length === 4 && len(ws) <= st.maxChars && len(ws) <= 19)) continue;
       if (len(ws) > st.maxChars) continue;
-      const c = best[k] + cost(ws, j === n, st); if (c < best[j]) { best[j] = c; from[j] = k; }
+      const c = best[k] + cost(ws, j === n, st, n > 1); if (c < best[j]) { best[j] = c; from[j] = k; }
     }
     const parts = []; for (let j = n; j > 0; j = from[j]) parts.unshift(seg.slice(from[j], j));
     g.push(...parts); seg = [];

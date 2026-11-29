@@ -1,0 +1,1315 @@
+{
+ "estilo": {
+  "fonte": "Inter Black 84px",
+  "faixa_y": [
+   1118,
+   1268
+  ],
+  "amarelo": "#FFE500",
+  "azul": "#7fd6ff",
+  "contorno_px": 14,
+  "pop_s": 0.18
+ },
+ "estatisticas": {
+  "grupos": 54,
+  "tokens": 133,
+  "palavras_por_s_max": 5,
+  "janela_t": 10.216,
+  "maior_largura_px": 836.4,
+  "pior_grupo": "Premissa todo mundo",
+  "esq_min": 121.4,
+  "dir_max": 959.1,
+  "sobreposicoes": 0,
+  "aparece_antes_40ms": 0,
+  "some_antes_do_fim": 0,
+  "max_chars": 19,
+  "max_palavras": 4,
+  "grupos_1_palavra": []
+ },
+ "grupos": [
+  {
+   "id": 0,
+   "texto": "Se todo",
+   "exibir_t0": 0.08,
+   "exibir_t1": 0.5,
+   "palavras": [
+    {
+     "w": "Se",
+     "t0": 0.1,
+     "t1": 0.22,
+     "chave": false
+    },
+    {
+     "w": "todo",
+     "t0": 0.22,
+     "t1": 0.5,
+     "chave": false
+    }
+   ],
+   "largura_px": 331.5
+  },
+  {
+   "id": 1,
+   "texto": "mundo pulasse junto",
+   "exibir_t0": 0.5,
+   "exibir_t1": 1.99,
+   "palavras": [
+    {
+     "w": "mundo",
+     "t0": 0.5,
+     "t1": 0.84,
+     "chave": false
+    },
+    {
+     "w": "pulasse",
+     "t0": 0.84,
+     "t1": 1.3,
+     "chave": false
+    },
+    {
+     "w": "junto",
+     "t0": 1.3,
+     "t1": 1.74,
+     "chave": false
+    }
+   ],
+   "largura_px": 834.3
+  },
+  {
+   "id": 2,
+   "texto": "a Terra",
+   "exibir_t0": 2.04,
+   "exibir_t1": 2.54,
+   "palavras": [
+    {
+     "w": "a",
+     "t0": 2.06,
+     "t1": 2.26,
+     "chave": false
+    },
+    {
+     "w": "Terra",
+     "t0": 2.26,
+     "t1": 2.54,
+     "chave": true
+    }
+   ],
+   "largura_px": 307.6
+  },
+  {
+   "id": 3,
+   "texto": "mexeria menos",
+   "exibir_t0": 2.54,
+   "exibir_t1": 3.54,
+   "palavras": [
+    {
+     "w": "mexeria",
+     "t0": 2.54,
+     "t1": 3.06,
+     "chave": false
+    },
+    {
+     "w": "menos",
+     "t0": 3.06,
+     "t1": 3.54,
+     "chave": false
+    }
+   ],
+   "largura_px": 654.5
+  },
+  {
+   "id": 4,
+   "texto": "que um átomo",
+   "exibir_t0": 3.54,
+   "exibir_t1": 4.71,
+   "palavras": [
+    {
+     "w": "que",
+     "t0": 3.54,
+     "t1": 3.86,
+     "chave": false
+    },
+    {
+     "w": "um",
+     "t0": 3.86,
+     "t1": 4.04,
+     "chave": false
+    },
+    {
+     "w": "átomo",
+     "t0": 4.04,
+     "t1": 4.46,
+     "chave": true
+    }
+   ],
+   "largura_px": 615.3
+  },
+  {
+   "id": 5,
+   "texto": "Depois da chuva",
+   "exibir_t0": 4.766,
+   "exibir_t1": 6.026,
+   "palavras": [
+    {
+     "w": "Depois",
+     "t0": 4.786,
+     "t1": 5.016,
+     "chave": false
+    },
+    {
+     "w": "da",
+     "t0": 5.016,
+     "t1": 5.256,
+     "chave": false
+    },
+    {
+     "w": "chuva",
+     "t0": 5.256,
+     "t1": 5.776,
+     "chave": false
+    }
+   ],
+   "largura_px": 708.8
+  },
+  {
+   "id": 6,
+   "texto": "o pulo",
+   "exibir_t0": 6.096,
+   "exibir_t1": 6.906,
+   "palavras": [
+    {
+     "w": "o",
+     "t0": 6.116,
+     "t1": 6.176,
+     "chave": false
+    },
+    {
+     "w": "pulo",
+     "t0": 6.176,
+     "t1": 6.656,
+     "chave": false
+    }
+   ],
+   "largura_px": 272.3
+  },
+  {
+   "id": 7,
+   "texto": "Premissa todo mundo",
+   "exibir_t0": 7.036,
+   "exibir_t1": 8.906,
+   "palavras": [
+    {
+     "w": "Premissa",
+     "t0": 7.056,
+     "t1": 7.576,
+     "chave": false
+    },
+    {
+     "w": "todo",
+     "t0": 8.056,
+     "t1": 8.276,
+     "chave": false
+    },
+    {
+     "w": "mundo",
+     "t0": 8.276,
+     "t1": 8.656,
+     "chave": false
+    }
+   ],
+   "largura_px": 836.4
+  },
+  {
+   "id": 8,
+   "texto": "no mesmo instante",
+   "exibir_t0": 8.916,
+   "exibir_t1": 10.186,
+   "palavras": [
+    {
+     "w": "no",
+     "t0": 8.936,
+     "t1": 9.016,
+     "chave": false
+    },
+    {
+     "w": "mesmo",
+     "t0": 9.016,
+     "t1": 9.356,
+     "chave": false
+    },
+    {
+     "w": "instante",
+     "t0": 9.356,
+     "t1": 9.936,
+     "chave": false
+    }
+   ],
+   "largura_px": 817.7
+  },
+  {
+   "id": 9,
+   "texto": "um pulo de",
+   "exibir_t0": 10.196,
+   "exibir_t1": 10.856,
+   "palavras": [
+    {
+     "w": "um",
+     "t0": 10.216,
+     "t1": 10.356,
+     "chave": false
+    },
+    {
+     "w": "pulo",
+     "t0": 10.356,
+     "t1": 10.756,
+     "chave": false
+    },
+    {
+     "w": "de",
+     "t0": 10.756,
+     "t1": 10.856,
+     "chave": false
+    }
+   ],
+   "largura_px": 480
+  },
+  {
+   "id": 10,
+   "texto": "uns 30 centímetros",
+   "exibir_t0": 10.856,
+   "exibir_t1": 12.106,
+   "palavras": [
+    {
+     "w": "uns",
+     "t0": 10.856,
+     "t1": 10.976,
+     "chave": false
+    },
+    {
+     "w": "30",
+     "t0": 10.976,
+     "t1": 11.436,
+     "chave": true
+    },
+    {
+     "w": "centímetros",
+     "t0": 11.436,
+     "t1": 11.856,
+     "chave": true
+    }
+   ],
+   "largura_px": 833.9
+  },
+  {
+   "id": 11,
+   "texto": "Primeiro juntamos",
+   "exibir_t0": 12.537,
+   "exibir_t1": 13.627,
+   "palavras": [
+    {
+     "w": "Primeiro",
+     "t0": 12.557,
+     "t1": 13.007,
+     "chave": false
+    },
+    {
+     "w": "juntamos",
+     "t0": 13.147,
+     "t1": 13.627,
+     "chave": false
+    }
+   ],
+   "largura_px": 780.3
+  },
+  {
+   "id": 12,
+   "texto": "8 bilhões",
+   "exibir_t0": 13.627,
+   "exibir_t1": 14.947,
+   "palavras": [
+    {
+     "w": "8",
+     "t0": 13.627,
+     "t1": 14.107,
+     "chave": true
+    },
+    {
+     "w": "bilhões",
+     "t0": 14.107,
+     "t1": 14.947,
+     "chave": true
+    }
+   ],
+   "largura_px": 399.8
+  },
+  {
+   "id": 13,
+   "texto": "de pessoas",
+   "exibir_t0": 14.947,
+   "exibir_t1": 15.817,
+   "palavras": [
+    {
+     "w": "de",
+     "t0": 14.947,
+     "t1": 15.107,
+     "chave": false
+    },
+    {
+     "w": "pessoas",
+     "t0": 15.107,
+     "t1": 15.567,
+     "chave": false
+    }
+   ],
+   "largura_px": 492.6
+  },
+  {
+   "id": 14,
+   "texto": "Elas cabem",
+   "exibir_t0": 16.007,
+   "exibir_t1": 16.847,
+   "palavras": [
+    {
+     "w": "Elas",
+     "t0": 16.027,
+     "t1": 16.447,
+     "chave": false
+    },
+    {
+     "w": "cabem",
+     "t0": 16.447,
+     "t1": 16.847,
+     "chave": false
+    }
+   ],
+   "largura_px": 491.9
+  },
+  {
+   "id": 15,
+   "texto": "em Rhode Island",
+   "exibir_t0": 16.847,
+   "exibir_t1": 17.887,
+   "palavras": [
+    {
+     "w": "em",
+     "t0": 16.847,
+     "t1": 16.987,
+     "chave": false
+    },
+    {
+     "w": "Rhode",
+     "t0": 16.987,
+     "t1": 17.227,
+     "chave": false
+    },
+    {
+     "w": "Island",
+     "t0": 17.227,
+     "t1": 17.747,
+     "chave": false
+    }
+   ],
+   "largura_px": 706
+  },
+  {
+   "id": 16,
+   "texto": "a 3",
+   "exibir_t0": 17.887,
+   "exibir_t1": 18.487,
+   "palavras": [
+    {
+     "w": "a",
+     "t0": 17.907,
+     "t1": 18.087,
+     "chave": false
+    },
+    {
+     "w": "3",
+     "t0": 18.087,
+     "t1": 18.487,
+     "chave": true
+    }
+   ],
+   "largura_px": 142.9
+  },
+  {
+   "id": 17,
+   "texto": "por metro quadrado",
+   "exibir_t0": 18.487,
+   "exibir_t1": 19.857,
+   "palavras": [
+    {
+     "w": "por",
+     "t0": 18.487,
+     "t1": 18.747,
+     "chave": false
+    },
+    {
+     "w": "metro",
+     "t0": 18.747,
+     "t1": 19.027,
+     "chave": false
+    },
+    {
+     "w": "quadrado",
+     "t0": 19.027,
+     "t1": 19.607,
+     "chave": false
+    }
+   ],
+   "largura_px": 833.4
+  },
+  {
+   "id": 18,
+   "texto": "Agora pulo!",
+   "exibir_t0": 19.949,
+   "exibir_t1": 21.057,
+   "palavras": [
+    {
+     "w": "Agora",
+     "t0": 19.969,
+     "t1": 20.522,
+     "chave": false
+    },
+    {
+     "w": "pulo!",
+     "t0": 20.522,
+     "t1": 21.057,
+     "chave": false
+    }
+   ],
+   "largura_px": 501.5
+  },
+  {
+   "id": 19,
+   "texto": "Juntos é a energia",
+   "exibir_t0": 21.057,
+   "exibir_t1": 22.771,
+   "palavras": [
+    {
+     "w": "Juntos",
+     "t0": 21.057,
+     "t1": 21.807,
+     "chave": false
+    },
+    {
+     "w": "é",
+     "t0": 21.807,
+     "t1": 21.914,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "t0": 21.914,
+     "t1": 22.021,
+     "chave": false
+    },
+    {
+     "w": "energia",
+     "t0": 22.021,
+     "t1": 22.771,
+     "chave": false
+    }
+   ],
+   "largura_px": 787.9
+  },
+  {
+   "id": 20,
+   "texto": "de 360 toneladas",
+   "exibir_t0": 22.771,
+   "exibir_t1": 25.877,
+   "palavras": [
+    {
+     "w": "de",
+     "t0": 22.771,
+     "t1": 22.985,
+     "chave": false
+    },
+    {
+     "w": "360",
+     "t0": 22.985,
+     "t1": 24.913,
+     "chave": true
+    },
+    {
+     "w": "toneladas",
+     "t0": 24.913,
+     "t1": 25.877,
+     "chave": true
+    }
+   ],
+   "largura_px": 747.2
+  },
+  {
+   "id": 21,
+   "texto": "de TNT",
+   "exibir_t0": 25.877,
+   "exibir_t1": 26.769,
+   "palavras": [
+    {
+     "w": "de",
+     "t0": 25.877,
+     "t1": 26.091,
+     "chave": false
+    },
+    {
+     "w": "TNT",
+     "t0": 26.091,
+     "t1": 26.519,
+     "chave": true
+    }
+   ],
+   "largura_px": 320
+  },
+  {
+   "id": 22,
+   "texto": "Por meio segundo",
+   "exibir_t0": 27.018,
+   "exibir_t1": 28.088,
+   "palavras": [
+    {
+     "w": "Por",
+     "t0": 27.038,
+     "t1": 27.118,
+     "chave": false
+    },
+    {
+     "w": "meio",
+     "t0": 27.118,
+     "t1": 27.338,
+     "chave": false
+    },
+    {
+     "w": "segundo",
+     "t0": 27.338,
+     "t1": 27.838,
+     "chave": false
+    }
+   ],
+   "largura_px": 771.6
+  },
+  {
+   "id": 23,
+   "texto": "a humanidade",
+   "exibir_t0": 28.218,
+   "exibir_t1": 28.938,
+   "palavras": [
+    {
+     "w": "a",
+     "t0": 28.238,
+     "t1": 28.318,
+     "chave": false
+    },
+    {
+     "w": "humanidade",
+     "t0": 28.318,
+     "t1": 28.938,
+     "chave": true
+    }
+   ],
+   "largura_px": 607
+  },
+  {
+   "id": 24,
+   "texto": "inteira está",
+   "exibir_t0": 28.938,
+   "exibir_t1": 29.898,
+   "palavras": [
+    {
+     "w": "inteira",
+     "t0": 28.938,
+     "t1": 29.658,
+     "chave": false
+    },
+    {
+     "w": "está",
+     "t0": 29.658,
+     "t1": 29.898,
+     "chave": false
+    }
+   ],
+   "largura_px": 484.7
+  },
+  {
+   "id": 25,
+   "texto": "no ar",
+   "exibir_t0": 29.898,
+   "exibir_t1": 30.588,
+   "palavras": [
+    {
+     "w": "no",
+     "t0": 29.898,
+     "t1": 30.118,
+     "chave": false
+    },
+    {
+     "w": "ar",
+     "t0": 30.118,
+     "t1": 30.338,
+     "chave": false
+    }
+   ],
+   "largura_px": 228.2
+  },
+  {
+   "id": 26,
+   "texto": "Ninguém toca",
+   "exibir_t0": 30.698,
+   "exibir_t1": 31.518,
+   "palavras": [
+    {
+     "w": "Ninguém",
+     "t0": 30.718,
+     "t1": 31.098,
+     "chave": false
+    },
+    {
+     "w": "toca",
+     "t0": 31.098,
+     "t1": 31.518,
+     "chave": false
+    }
+   ],
+   "largura_px": 598.4
+  },
+  {
+   "id": 27,
+   "texto": "o chão",
+   "exibir_t0": 31.518,
+   "exibir_t1": 32.288,
+   "palavras": [
+    {
+     "w": "o",
+     "t0": 31.518,
+     "t1": 31.738,
+     "chave": false
+    },
+    {
+     "w": "chão",
+     "t0": 31.738,
+     "t1": 32.038,
+     "chave": false
+    }
+   ],
+   "largura_px": 294.7
+  },
+  {
+   "id": 28,
+   "texto": "Aí todo",
+   "exibir_t0": 32.327,
+   "exibir_t1": 32.797,
+   "palavras": [
+    {
+     "w": "Aí",
+     "t0": 32.347,
+     "t1": 32.457,
+     "chave": false
+    },
+    {
+     "w": "todo",
+     "t0": 32.457,
+     "t1": 32.797,
+     "chave": false
+    }
+   ],
+   "largura_px": 316.3
+  },
+  {
+   "id": 29,
+   "texto": "mundo pousa",
+   "exibir_t0": 32.797,
+   "exibir_t1": 33.731,
+   "palavras": [
+    {
+     "w": "mundo",
+     "t0": 32.797,
+     "t1": 33.222,
+     "chave": false
+    },
+    {
+     "w": "pousa",
+     "t0": 33.222,
+     "t1": 33.731,
+     "chave": false
+    }
+   ],
+   "largura_px": 584.9
+  },
+  {
+   "id": 30,
+   "texto": "a 9 quilômetros",
+   "exibir_t0": 33.731,
+   "exibir_t1": 35.09,
+   "palavras": [
+    {
+     "w": "a",
+     "t0": 33.731,
+     "t1": 33.816,
+     "chave": false
+    },
+    {
+     "w": "9",
+     "t0": 33.816,
+     "t1": 34.156,
+     "chave": true
+    },
+    {
+     "w": "quilômetros",
+     "t0": 34.156,
+     "t1": 35.09,
+     "chave": true
+    }
+   ],
+   "largura_px": 668.6
+  },
+  {
+   "id": 31,
+   "texto": "por hora",
+   "exibir_t0": 35.09,
+   "exibir_t1": 35.769,
+   "palavras": [
+    {
+     "w": "por",
+     "t0": 35.09,
+     "t1": 35.345,
+     "chave": false
+    },
+    {
+     "w": "hora",
+     "t0": 35.345,
+     "t1": 35.769,
+     "chave": false
+    }
+   ],
+   "largura_px": 366.3
+  },
+  {
+   "id": 32,
+   "texto": "Igual descer",
+   "exibir_t0": 35.769,
+   "exibir_t1": 36.703,
+   "palavras": [
+    {
+     "w": "Igual",
+     "t0": 35.769,
+     "t1": 36.194,
+     "chave": false
+    },
+    {
+     "w": "descer",
+     "t0": 36.194,
+     "t1": 36.703,
+     "chave": false
+    }
+   ],
+   "largura_px": 529
+  },
+  {
+   "id": 33,
+   "texto": "um degrau alto",
+   "exibir_t0": 36.703,
+   "exibir_t1": 38.057,
+   "palavras": [
+    {
+     "w": "um",
+     "t0": 36.703,
+     "t1": 36.873,
+     "chave": false
+    },
+    {
+     "w": "degrau",
+     "t0": 36.873,
+     "t1": 37.383,
+     "chave": false
+    },
+    {
+     "w": "alto",
+     "t0": 37.383,
+     "t1": 37.807,
+     "chave": false
+    }
+   ],
+   "largura_px": 644.3
+  },
+  {
+   "id": 34,
+   "texto": "Só que a Terra",
+   "exibir_t0": 38.177,
+   "exibir_t1": 38.847,
+   "palavras": [
+    {
+     "w": "Só",
+     "t0": 38.197,
+     "t1": 38.287,
+     "chave": false
+    },
+    {
+     "w": "que",
+     "t0": 38.287,
+     "t1": 38.407,
+     "chave": false
+    },
+    {
+     "w": "a",
+     "t0": 38.407,
+     "t1": 38.507,
+     "chave": false
+    },
+    {
+     "w": "Terra",
+     "t0": 38.507,
+     "t1": 38.847,
+     "chave": true
+    }
+   ],
+   "largura_px": 618.1
+  },
+  {
+   "id": 35,
+   "texto": "pesa 12 trilhões",
+   "exibir_t0": 38.847,
+   "exibir_t1": 40.727,
+   "palavras": [
+    {
+     "w": "pesa",
+     "t0": 38.847,
+     "t1": 39.327,
+     "chave": false
+    },
+    {
+     "w": "12",
+     "t0": 39.327,
+     "t1": 39.827,
+     "chave": true
+    },
+    {
+     "w": "trilhões",
+     "t0": 39.827,
+     "t1": 40.727,
+     "chave": true
+    }
+   ],
+   "largura_px": 673.5
+  },
+  {
+   "id": 36,
+   "texto": "de vezes",
+   "exibir_t0": 40.727,
+   "exibir_t1": 41.347,
+   "palavras": [
+    {
+     "w": "de",
+     "t0": 40.727,
+     "t1": 40.947,
+     "chave": false
+    },
+    {
+     "w": "vezes",
+     "t0": 40.947,
+     "t1": 41.347,
+     "chave": false
+    }
+   ],
+   "largura_px": 386.2
+  },
+  {
+   "id": 37,
+   "texto": "mais que nós",
+   "exibir_t0": 41.347,
+   "exibir_t1": 42.497,
+   "palavras": [
+    {
+     "w": "mais",
+     "t0": 41.347,
+     "t1": 41.807,
+     "chave": false
+    },
+    {
+     "w": "que",
+     "t0": 41.807,
+     "t1": 42.067,
+     "chave": false
+    },
+    {
+     "w": "nós",
+     "t0": 42.067,
+     "t1": 42.247,
+     "chave": false
+    }
+   ],
+   "largura_px": 572.5
+  },
+  {
+   "id": 38,
+   "texto": "Ela mal",
+   "exibir_t0": 42.747,
+   "exibir_t1": 43.367,
+   "palavras": [
+    {
+     "w": "Ela",
+     "t0": 42.767,
+     "t1": 43.007,
+     "chave": false
+    },
+    {
+     "w": "mal",
+     "t0": 43.007,
+     "t1": 43.367,
+     "chave": false
+    }
+   ],
+   "largura_px": 313.2
+  },
+  {
+   "id": 39,
+   "texto": "se mexe",
+   "exibir_t0": 43.367,
+   "exibir_t1": 44.147,
+   "palavras": [
+    {
+     "w": "se",
+     "t0": 43.367,
+     "t1": 43.607,
+     "chave": false
+    },
+    {
+     "w": "mexe",
+     "t0": 43.607,
+     "t1": 44.147,
+     "chave": false
+    }
+   ],
+   "largura_px": 362.4
+  },
+  {
+   "id": 40,
+   "texto": "2 mil vezes menos",
+   "exibir_t0": 44.147,
+   "exibir_t1": 46.067,
+   "palavras": [
+    {
+     "w": "2 mil",
+     "t0": 44.147,
+     "t1": 45.107,
+     "chave": true
+    },
+    {
+     "w": "vezes",
+     "t0": 45.107,
+     "t1": 45.547,
+     "chave": true
+    },
+    {
+     "w": "menos",
+     "t0": 45.547,
+     "t1": 46.067,
+     "chave": false
+    }
+   ],
+   "largura_px": 783
+  },
+  {
+   "id": 41,
+   "texto": "que um átomo",
+   "exibir_t0": 46.067,
+   "exibir_t1": 47.197,
+   "palavras": [
+    {
+     "w": "que",
+     "t0": 46.067,
+     "t1": 46.367,
+     "chave": false
+    },
+    {
+     "w": "um",
+     "t0": 46.367,
+     "t1": 46.527,
+     "chave": false
+    },
+    {
+     "w": "átomo",
+     "t0": 46.527,
+     "t1": 46.947,
+     "chave": true
+    }
+   ],
+   "largura_px": 614.2
+  },
+  {
+   "id": 42,
+   "texto": "E espalhados",
+   "exibir_t0": 47.257,
+   "exibir_t1": 47.957,
+   "palavras": [
+    {
+     "w": "E",
+     "t0": 47.277,
+     "t1": 47.397,
+     "chave": false
+    },
+    {
+     "w": "espalhados",
+     "t0": 47.397,
+     "t1": 47.957,
+     "chave": false
+    }
+   ],
+   "largura_px": 571.3
+  },
+  {
+   "id": 43,
+   "texto": "pelo planeta",
+   "exibir_t0": 47.957,
+   "exibir_t1": 48.967,
+   "palavras": [
+    {
+     "w": "pelo",
+     "t0": 47.957,
+     "t1": 48.157,
+     "chave": false
+    },
+    {
+     "w": "planeta",
+     "t0": 48.157,
+     "t1": 48.717,
+     "chave": false
+    }
+   ],
+   "largura_px": 531.1
+  },
+  {
+   "id": 44,
+   "texto": "os pulos",
+   "exibir_t0": 49.057,
+   "exibir_t1": 49.617,
+   "palavras": [
+    {
+     "w": "os",
+     "t0": 49.077,
+     "t1": 49.177,
+     "chave": false
+    },
+    {
+     "w": "pulos",
+     "t0": 49.177,
+     "t1": 49.617,
+     "chave": false
+    }
+   ],
+   "largura_px": 369.2
+  },
+  {
+   "id": 45,
+   "texto": "se cancelam",
+   "exibir_t0": 49.617,
+   "exibir_t1": 50.617,
+   "palavras": [
+    {
+     "w": "se",
+     "t0": 49.617,
+     "t1": 49.757,
+     "chave": false
+    },
+    {
+     "w": "cancelam",
+     "t0": 49.757,
+     "t1": 50.397,
+     "chave": false
+    }
+   ],
+   "largura_px": 541.8
+  },
+  {
+   "id": 46,
+   "texto": "Na prática",
+   "exibir_t0": 50.617,
+   "exibir_t1": 51.667,
+   "palavras": [
+    {
+     "w": "Na",
+     "t0": 50.637,
+     "t1": 50.877,
+     "chave": false
+    },
+    {
+     "w": "prática",
+     "t0": 50.877,
+     "t1": 51.417,
+     "chave": false
+    }
+   ],
+   "largura_px": 443.5
+  },
+  {
+   "id": 47,
+   "texto": "nada acontece",
+   "exibir_t0": 51.717,
+   "exibir_t1": 52.807,
+   "palavras": [
+    {
+     "w": "nada",
+     "t0": 51.737,
+     "t1": 52.077,
+     "chave": false
+    },
+    {
+     "w": "acontece",
+     "t0": 52.077,
+     "t1": 52.557,
+     "chave": false
+    }
+   ],
+   "largura_px": 629.5
+  },
+  {
+   "id": 48,
+   "texto": "Qual e se agora?",
+   "exibir_t0": 53.066,
+   "exibir_t1": 54.606,
+   "palavras": [
+    {
+     "w": "Qual",
+     "t0": 53.086,
+     "t1": 53.316,
+     "chave": false
+    },
+    {
+     "w": "e",
+     "t0": 53.316,
+     "t1": 53.716,
+     "chave": false
+    },
+    {
+     "w": "se",
+     "t0": 53.716,
+     "t1": 53.996,
+     "chave": false
+    },
+    {
+     "w": "agora?",
+     "t0": 53.996,
+     "t1": 54.356,
+     "chave": false
+    }
+   ],
+   "largura_px": 712.8
+  },
+  {
+   "id": 49,
+   "texto": "E se fizesse",
+   "exibir_t0": 54.856,
+   "exibir_t1": 55.516,
+   "palavras": [
+    {
+     "w": "E",
+     "t0": 54.876,
+     "t1": 54.976,
+     "chave": false
+    },
+    {
+     "w": "se",
+     "t0": 54.976,
+     "t1": 55.056,
+     "chave": false
+    },
+    {
+     "w": "fizesse",
+     "t0": 55.056,
+     "t1": 55.516,
+     "chave": false
+    }
+   ],
+   "largura_px": 515.9
+  },
+  {
+   "id": 50,
+   "texto": "muito calor?",
+   "exibir_t0": 55.516,
+   "exibir_t1": 56.486,
+   "palavras": [
+    {
+     "w": "muito",
+     "t0": 55.516,
+     "t1": 55.856,
+     "chave": false
+    },
+    {
+     "w": "calor?",
+     "t0": 55.856,
+     "t1": 56.236,
+     "chave": false
+    }
+   ],
+   "largura_px": 537.7
+  },
+  {
+   "id": 51,
+   "texto": "Ou se",
+   "exibir_t0": 56.696,
+   "exibir_t1": 57.176,
+   "palavras": [
+    {
+     "w": "Ou",
+     "t0": 56.716,
+     "t1": 56.936,
+     "chave": false
+    },
+    {
+     "w": "se",
+     "t0": 56.936,
+     "t1": 57.176,
+     "chave": false
+    }
+   ],
+   "largura_px": 254.7
+  },
+  {
+   "id": 52,
+   "texto": "a Lua sumisse?",
+   "exibir_t0": 57.176,
+   "exibir_t1": 58.226,
+   "palavras": [
+    {
+     "w": "a",
+     "t0": 57.176,
+     "t1": 57.256,
+     "chave": false
+    },
+    {
+     "w": "Lua",
+     "t0": 57.256,
+     "t1": 57.556,
+     "chave": true
+    },
+    {
+     "w": "sumisse?",
+     "t0": 57.556,
+     "t1": 57.976,
+     "chave": false
+    }
+   ],
+   "largura_px": 661.9
+  },
+  {
+   "id": 53,
+   "texto": "Comenta aqui!",
+   "exibir_t0": 58.396,
+   "exibir_t1": 59.246,
+   "palavras": [
+    {
+     "w": "Comenta",
+     "t0": 58.416,
+     "t1": 58.736,
+     "chave": false
+    },
+    {
+     "w": "aqui!",
+     "t0": 58.736,
+     "t1": 58.996,
+     "chave": false
+    }
+   ],
+   "largura_px": 627.2
+  }
+ ]
+}

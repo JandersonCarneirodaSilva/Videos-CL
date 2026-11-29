@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>captions_test</title><link rel=icon href=data:,>
+<style>html,body{margin:0;background:#2b6fa8}#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#7fb7e8,#3b6d94)}
+.guide{position:absolute;left:0;width:1080px;height:0;border-top:2px dashed rgba(255,0,0,.6)}</style>
+<div id="stage"><div class="guide" style="top:1118px"></div><div class="guide" style="top:1268px"></div></div>
+<script type="module">
+import {createCaptions} from './captions.js';
+const words = await (await fetch('/pulo/voz/words.json')).json();
+let timeline=null; try{const r=await fetch('/pulo/timeline.json'); if(r.ok) timeline=await r.json();}catch(e){}
+const cap = createCaptions({root: document.getElementById('stage'), words, timeline});
+await document.fonts.load('900 84px Inter'); await document.fonts.ready;
+window.cap = cap; window.renderAt = t => cap.update(t);
+// largura renderizada (texto + contorno) no pior estado de cada grupo: palavra ativa em pop máximo
+window.measure = () => cap.groups.map((g, gi) => {
+  let maxW = 0, left = 1e9, right = -1e9;
+  for (let a = 0; a < g.words.length; a++) {
+    for (const dt of [0.07,0.3]) { cap.update(Math.min(g.words[a].t0 + dt, g.end - 0.001)); const inn = document.querySelector('.cap-in');
+    const sp = [...inn.children];
+    const r0 = sp[0].getBoundingClientRect(), r1 = sp[sp.length - 1].getBoundingClientRect();
+    const st = cap.style.stroke / 2;
+    const l = r0.left - st, r = r1.right + st; left = Math.min(left, l); right = Math.max(right, r); maxW = Math.max(maxW, r - l); }
+  }
+  return {gi, text: g.text, width: +maxW.toFixed(1), left: +left.toFixed(1), right: +right.toFixed(1)};
+});
+window.__ready = true;
+</script>
