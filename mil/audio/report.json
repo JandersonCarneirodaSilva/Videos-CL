@@ -1,0 +1,685 @@
+{
+ "tentativas": [
+  {
+   "comp_thr": 0.18,
+   "comp_ratio": 2.0,
+   "folga_tp": -2.4,
+   "limit": 0.708,
+   "lufs_aac": -14.0,
+   "lra_aac": 1.9,
+   "pico_aac_dbtp": -2.8,
+   "ok": true
+  }
+ ],
+ "final_wav": {
+  "lufs": -14.0,
+  "lra": 1.9,
+  "pico_amostra_db": -3.0,
+  "dur": 134.0
+ },
+ "ducking": {
+  "media_db_na_fala": 28.212387928957153,
+  "media_db_total": 26.728126451895946,
+  "frac_quadros_fala": 0.7929833291863647
+ },
+ "voz_sobre_resto_300_3400": {
+  "mediana_db": 42.72173306898469,
+  "p5_db": 27.0441025269481,
+  "minimo_db": 17.45896401636387,
+  "janelas": 931,
+  "piores": [
+   [
+    53.6,
+    17.5
+   ],
+   [
+    4.5,
+    19.2
+   ],
+   [
+    30.6,
+    19.5
+   ],
+   [
+    64.4,
+    20.1
+   ],
+   [
+    126.4,
+    20.9
+   ]
+  ]
+ },
+ "voz_antes": {
+  "input_i": "-17.03",
+  "input_tp": "-2.48",
+  "input_lra": "2.80",
+  "input_thresh": "-27.38",
+  "output_i": "-16.24",
+  "output_tp": "-2.00",
+  "output_lra": "2.70",
+  "output_thresh": "-26.59",
+  "normalization_type": "dynamic",
+  "target_offset": "0.24"
+ },
+ "cenas": [
+  {
+   "id": "hook",
+   "t0": 0,
+   "t1": 4.17,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -31.849278945123466
+  },
+  {
+   "id": "premissa",
+   "t0": 4.17,
+   "t1": 8.8,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -32.864936957240865
+  },
+  {
+   "id": "somem",
+   "t0": 8.8,
+   "t1": 13.92,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -31.157654928330413
+  },
+  {
+   "id": "resto",
+   "t0": 13.92,
+   "t1": 17.08,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -32.33816435053648
+  },
+  {
+   "id": "dia1",
+   "t0": 17.08,
+   "t1": 21.25,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -30.251205683306907
+  },
+  {
+   "id": "usina",
+   "t0": 21.25,
+   "t1": 27.23,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -48.79322826669561
+  },
+  {
+   "id": "metro",
+   "t0": 27.23,
+   "t1": 30.26,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -32.17344045633243
+  },
+  {
+   "id": "piscinas",
+   "t0": 30.26,
+   "t1": 35.25,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -24.637687916115834
+  },
+  {
+   "id": "ratos",
+   "t0": 35.25,
+   "t1": 39.3,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -25.65514348909496
+  },
+  {
+   "id": "bichos",
+   "t0": 39.3,
+   "t1": 42.45,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -40.84929351968248
+  },
+  {
+   "id": "raizes",
+   "t0": 42.45,
+   "t1": 46.55,
+   "chuva": [
+    0.5,
+    0.5
+   ],
+   "rms_db_ambiente": -35.11975386476757
+  },
+  {
+   "id": "incendio",
+   "t0": 46.55,
+   "t1": 49.98,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -40.01422299408917
+  },
+  {
+   "id": "floresta",
+   "t0": 49.98,
+   "t1": 53.33,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -44.76876912777804
+  },
+  {
+   "id": "pripyat",
+   "t0": 53.33,
+   "t1": 56.94,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -43.370076251695224
+  },
+  {
+   "id": "arvores",
+   "t0": 56.94,
+   "t1": 61.0,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -52.011433258031005
+  },
+  {
+   "id": "lobos",
+   "t0": 61.0,
+   "t1": 64.12,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -46.30940879985189
+  },
+  {
+   "id": "concreto",
+   "t0": 64.12,
+   "t1": 68.75,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -36.3568275763084
+  },
+  {
+   "id": "pontes",
+   "t0": 68.75,
+   "t1": 72.0,
+   "chuva": [
+    0.6,
+    0.6
+   ],
+   "rms_db_ambiente": -32.58539263066302
+  },
+  {
+   "id": "ano300",
+   "t0": 72.0,
+   "t1": 76.84,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -48.96520159977995
+  },
+  {
+   "id": "radio",
+   "t0": 76.84,
+   "t1": 82.82,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -59.54680367303277
+  },
+  {
+   "id": "seculos",
+   "t0": 82.82,
+   "t1": 89.11,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -47.8079618064817
+  },
+  {
+   "id": "ano1000",
+   "t0": 89.11,
+   "t1": 93.72,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -43.79283327678224
+  },
+  {
+   "id": "rushmore",
+   "t0": 93.72,
+   "t1": 97.03,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -38.09922170089105
+  },
+  {
+   "id": "plastico",
+   "t0": 97.03,
+   "t1": 100.17,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -36.125019990331985
+  },
+  {
+   "id": "plutonio",
+   "t0": 100.17,
+   "t1": 103.29,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -32.71099749948442
+  },
+  {
+   "id": "oceano",
+   "t0": 103.29,
+   "t1": 109.0,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -36.104620693714566
+  },
+  {
+   "id": "ceu",
+   "t0": 109.0,
+   "t1": 115.98,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -55.240485803578466
+  },
+  {
+   "id": "reencontro",
+   "t0": 115.98,
+   "t1": 122.35,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -50.128723977730196
+  },
+  {
+   "id": "aviso",
+   "t0": 122.35,
+   "t1": 126.6,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -49.19778257316516
+  },
+  {
+   "id": "gatilho",
+   "t0": 126.6,
+   "t1": 134.0,
+   "chuva": [
+    0,
+    0
+   ],
+   "rms_db_ambiente": -38.13400205135531
+  }
+ ],
+ "cues": [
+  {
+   "tipo": "agua",
+   "t": 2.079
+  },
+  {
+   "tipo": "pop",
+   "t": 3.129
+  },
+  {
+   "tipo": "whoosh",
+   "t": 4.07
+  },
+  {
+   "tipo": "pop",
+   "t": 6.178
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 9.05
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 10.089
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 12.109
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 14.168
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 15.653
+  },
+  {
+   "tipo": "whoosh",
+   "t": 16.98
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 17.327
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 18.554
+  },
+  {
+   "tipo": "apagao",
+   "t": 20.228
+  },
+  {
+   "tipo": "whoosh",
+   "t": 21.15
+  },
+  {
+   "tipo": "pop",
+   "t": 22.317
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 24.297
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 26.406
+  },
+  {
+   "tipo": "pop",
+   "t": 26.97
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 28.317
+  },
+  {
+   "tipo": "agua",
+   "t": 29.535
+  },
+  {
+   "tipo": "pop",
+   "t": 31.406
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 33.505
+  },
+  {
+   "tipo": "whoosh",
+   "t": 35.15
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 35.505
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 36.535
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 39.545
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 43.644
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 45.535
+  },
+  {
+   "tipo": "thump",
+   "t": 45.851
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 48.069
+  },
+  {
+   "tipo": "fogo",
+   "t": 48.782
+  },
+  {
+   "tipo": "whoosh",
+   "t": 49.88
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 50.228
+  },
+  {
+   "tipo": "passaros",
+   "t": 51.564
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 53.584
+  },
+  {
+   "tipo": "pop",
+   "t": 55.149
+  },
+  {
+   "tipo": "pop",
+   "t": 57.693
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 59.386
+  },
+  {
+   "tipo": "lobo",
+   "t": 62.238
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 64.366
+  },
+  {
+   "tipo": "pop",
+   "t": 66.871
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 69.505
+  },
+  {
+   "tipo": "desmoronar",
+   "t": 71.604
+  },
+  {
+   "tipo": "whoosh",
+   "t": 71.9
+  },
+  {
+   "tipo": "pop",
+   "t": 72.248
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 73.95
+  },
+  {
+   "tipo": "desmoronar",
+   "t": 75.426
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 76.079
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 77.802
+  },
+  {
+   "tipo": "pop",
+   "t": 81.158
+  },
+  {
+   "tipo": "whoosh",
+   "t": 82.72
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 83.069
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 84.921
+  },
+  {
+   "tipo": "agua",
+   "t": 87.723
+  },
+  {
+   "tipo": "whoosh",
+   "t": 89.01
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 89.356
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 91.139
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 94.069
+  },
+  {
+   "tipo": "pop",
+   "t": 95.396
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 97.535
+  },
+  {
+   "tipo": "pop",
+   "t": 100.485
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 102.0
+  },
+  {
+   "tipo": "vento",
+   "t": 104.05
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 107.248
+  },
+  {
+   "tipo": "whoosh",
+   "t": 108.9
+  },
+  {
+   "tipo": "grilos",
+   "t": 109.257
+  },
+  {
+   "tipo": "estrelas",
+   "t": 111.842
+  },
+  {
+   "tipo": "pop",
+   "t": 113.614
+  },
+  {
+   "tipo": "whoosh",
+   "t": 115.88
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 116.832
+  },
+  {
+   "tipo": "passaros",
+   "t": 119.871
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 121.059
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 123.129
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 124.119
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 125.297
+  },
+  {
+   "tipo": "sino",
+   "t": 126.851
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 129.099
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 131.178
+  },
+  {
+   "tipo": "pop leve (adesivo)",
+   "t": 132.96
+  }
+ ]
+}

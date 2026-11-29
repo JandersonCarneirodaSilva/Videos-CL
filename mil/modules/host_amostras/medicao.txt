@@ -1,0 +1,2 @@
+quadros=4020 (134.0s) trocas_de_pose=101 poses_distintas=18 tempo_max_mesma_pose=2.40s tempo_medio=1.31s
+var_media_pixel_quadro_a_quadro=3.965 (0-255) min_janela_1s=1.271 | var_media_a_cada_0.5s=17.79 min=1.32 | % pixels mudando>8 por quadro=9.00

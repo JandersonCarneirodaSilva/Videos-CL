@@ -3,13 +3,10 @@
 <body><div id="root"></div>
 <script type="module">
 import {createHost} from './host.js';
-const q=new URLSearchParams(location.search);
-const tl=q.get('tl')||'oficial';
 let timeline={};
-try{ timeline=await (await fetch(tl==='rascunho'?'/pulo/modules/timeline_rascunho_host.json':'/pulo/timeline.json')).json(); }catch(e){ timeline={}; }
-if(tl==='vazio') timeline={};
-if(tl==='figs'){ timeline=await (await fetch('/pulo/timeline.json')).json(); timeline.figurino=q.get('fig'); }
-const host=await createHost({posesUrl:'/assets/personagem/poses.json',envUrl:'/pulo/voz/env.json',wordsUrl:'/pulo/voz/words.json',root:document.getElementById('root'),timeline});
+try{ timeline=await (await fetch('/mil/timeline.json')).json(); }catch(e){ timeline={}; }
+if(new URLSearchParams(location.search).get('tl')==='vazio') timeline={};
+const host=await createHost({posesUrl:'/assets/personagem/poses.json',envUrl:'/mil/voz/env.json',wordsUrl:'/mil/voz/words.json',root:document.getElementById('root'),timeline});
 window.host=host;
 window.renderAt=(t,f)=>host.update(t,f);
 window.__ready=true;

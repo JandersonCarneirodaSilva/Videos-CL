@@ -65,5 +65,13 @@
  "sem_lipsync": [
   "punhos_b"
  ],
- "figurino_off": []
+ "figurino_off": [],
+ "remendos": {
+  "pare": {
+   "extW": 30,
+   "y0": 389,
+   "y1": 428,
+   "contorno": 5
+  }
+ }
 }

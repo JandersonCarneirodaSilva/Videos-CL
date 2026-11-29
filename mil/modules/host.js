@@ -1,4 +1,4 @@
-// host.js — boneco cartoon animado ("E se todo mundo pulasse ao mesmo tempo?")
+// host.js — boneco cartoon animado ("E se a humanidade sumisse por 1000 anos?") — base: pulo/modules/host.js
 // API: createHost({root, posesUrl, envUrl, timeline, W:1080, H:1920, wordsUrl?, ajustesUrl?}) -> { update(t), debug(t), agenda, ... }
 // Tudo é função pura de t (sem estado acumulado entre quadros): a agenda de gestos é montada uma única vez
 // na criação a partir de (timeline, words, duração, seed fixa) e update(t) só consulta a agenda e calcula o movimento.
@@ -39,13 +39,13 @@ const PARES = { // transições naturais (PERSONAGEM.md)
 };
 
 // Escolhe uma pose para uma janela [t0,t1) com a intenção dada. Pura: depende só dos argumentos.
-export function escolherPose({ t0, t1, intencao, anteriores = [], poses, seed = 1 }) {
+export function escolherPose({ t0, t1, intencao, anteriores = [], poses, seed = 1, excluir = [] }) {
   const tags = INTENCOES[intencao] || INTENCOES.explicacao;
   const r = rnd(Math.floor(t0 * 100) * 7919 + seed)();
   const ult = anteriores[anteriores.length - 1];
   let best = null, bestS = -1e9;
   for (const nome of Object.keys(poses)) {
-    if (SEM_USO.has(nome)) continue;
+    if (SEM_USO.has(nome) || excluir.includes(nome)) continue;
     if (SO_COMEMORACAO.has(nome) && intencao !== 'comemoracao') continue;
     if (nome === 'tchau' && intencao !== 'despedida') continue;
     const pt = poses[nome].tags || [];
@@ -67,7 +67,7 @@ export function escolherPose({ t0, t1, intencao, anteriores = [], poses, seed = 
 // ---------- eventos de fala (intenção por instante) ----------
 const RE_NUM = /^(dois|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|vinte|trinta|quarenta|cem|mil|milh[õo]es|metade|\d+[.,]?\d*)$/i;
 const LEX = {
-  susto: ['pulo', 'pulam', 'pulasse', 'impacto', 'encharca', 'enchem', 'deslizam', 'afundam', 'perdem', 'doenças', 'doencas', 'impossível', 'impossivel', 'alagadas', 'risco'],
+  susto: ['desaparecer', 'desabam', 'desmoronam', 'desmorona', 'incêndio', 'incendio', 'alagam', 'inundam', 'colapsam', 'colapso', 'pulo', 'impacto', 'encharca', 'enchem', 'deslizam', 'afundam', 'perdem', 'doenças', 'doencas', 'impossível', 'impossivel', 'alagadas', 'risco'],
   fato_forte: ['recorde', 'só', 'so', 'real', 'saturado'],
   cta: ['comenta', 'comente', 'inscreva', 'siga'],
 };
@@ -114,9 +114,9 @@ export function derivarEventos({ words = [], timeline = {}, duracao = 60 }) {
 }
 
 // ---------- agenda: gestos da timeline + preenchimento automático ----------
-export function montarAgenda({ duracao, gestos = [], eventos = [], poses, seed = 20240611, maxHold = 2.3, dwellMin = 1.0, tchauDur = 2.2, tchauFinal = false }) {
+export function montarAgenda({ duracao, gestos = [], eventos = [], poses, seed = 20240611, maxHold = 2.3, dwellMin = 1.0, tchauDur = 2.2, tchauFinal = false, reacoes = [], janelaVar = 10, maxRun = 2.4 }) {
   const segs = [];
-  const gs = (gestos || []).filter(g => poses[g.pose] && g.t1 > g.t0).map(g => ({ ...g, t0: clamp(g.t0, 0, duracao), t1: clamp(g.t1, 0, duracao) })).sort((a, b) => a.t0 - b.t0);
+  const gs = (gestos || []).filter(g => poses[g.pose] && !SEM_USO.has(g.pose) && g.t1 > g.t0).map(g => ({ ...g, t0: clamp(g.t0, 0, duracao), t1: clamp(g.t1, 0, duracao) })).sort((a, b) => a.t0 - b.t0);
   for (let i = gs.length - 1; i > 0; i--) if (gs[i].pose === gs[i - 1].pose && gs[i].t0 - gs[i - 1].t1 < 0.05) { gs[i - 1].t1 = gs[i].t1; gs.splice(i, 1); } // mesma pose em sequência = um só gesto
   const hist = [];
   const evNo = (a, b) => eventos.filter(e => e.t >= a && e.t < b);
@@ -156,11 +156,11 @@ export function montarAgenda({ duracao, gestos = [], eventos = [], poses, seed =
   if (ult && ult.pose === 'tchau' && ult.t0 > duracao - 4) { tTchau = ult.t0; gs.pop(); } // timeline já define o aceno final
   const lim = gs;
   let cur = 0;
-  for (const g of lim) {
-    if (g.t0 > cur + 0.04) preencher(cur, Math.min(g.t0, tTchau));
+  for (let g of lim) {
+    if (g.t0 > cur + 0.04) { if (g.t0 - cur <= 0.5 && g.t1 - cur <= maxRun && cur > 0) g = { ...g, t0: cur }; else preencher(cur, Math.min(g.t0, tTchau)); }  // vão curto (gesto 'corpo_inteiro' descartado): o gesto seguinte começa antes
     const a = Math.max(g.t0, cur), b = Math.min(g.t1, tTchau);
     if (b - a > 0.04) {
-      const n = Math.max(1, Math.ceil((b - a) / maxHold - 0.001));
+      const n = Math.max(1, Math.ceil((b - a) / (maxRun - 0.001) - 0.001));   // gesto da timeline <= maxRun passa intacto
       for (let i = 0; i < n; i++) {
         const sa = a + (b - a) * i / n, sb = a + (b - a) * (i + 1) / n;
         if (i === 0) { hist.push(g.pose); segs.push({ t0: sa, t1: sb, pose: g.pose, intencao: 'timeline', fonte: 'timeline' }); }
@@ -180,6 +180,41 @@ export function montarAgenda({ duracao, gestos = [], eventos = [], poses, seed =
     if (u && u.pose === s.pose && s.fonte !== 'timeline') { u.t1 = s.t1; continue; }
     if (u && Math.abs(u.t1 - s.t0) > 0.001) u.t1 = s.t0;
     out.push({ ...s });
+  }
+  // 2) reações a cues sfx: poses forçadas (cortam a agenda)
+  for (const r of reacoes) {
+    if (!poses[r.pose]) continue;
+    let a = r.t0, b = Math.min(duracao, r.t1);
+    const hs = out.find(u => u.t0 <= a && a < u.t1);
+    if (hs && a - hs.t0 < 0.2) a = hs.t0;                      // sobra de cabeça curta demais: absorve
+    const ts = out.find(u => u.t0 < b && b <= u.t1);
+    if (ts && ts.t1 - b < 0.2) b = ts.t1;
+    const novo = [];
+    for (const u of out) {
+      if (u.t1 <= a || u.t0 >= b) { novo.push(u); continue; }
+      if (u.t0 < a) novo.push({ ...u, t1: a });
+      if (u.t1 > b) novo.push({ ...u, t0: b });
+    }
+    novo.push({ t0: a, t1: b, pose: r.pose, intencao: 'reacao', fonte: 'cue:' + r.nome });
+    novo.sort((x, y) => x.t0 - y.t0); out.length = 0; out.push(...novo);
+  }
+  // 3) variedade: nunca a mesma pose em segmentos consecutivos nem 3x numa janela de `janelaVar` s
+  const amb = t => { let cur = 'explicacao'; for (const e of eventos) { if (e.t <= t) cur = e.intencao; else break; } return cur; };
+  const fixo = s => String(s.fonte).startsWith('cue:') || s.pose === 'tchau' || s.pose === 'punhos_b';
+  const viola = (i, p) => {                                   // p no lugar do segmento i: vizinho igual ou 3 ocorrências em < janelaVar s
+    if ((out[i - 1] && out[i - 1].pose === p) || (out[i + 1] && out[i + 1].pose === p)) return true;
+    const ts = out.map((u, j) => (j === i ? p : u.pose) === p ? u.t0 : null).filter(x => x !== null);
+    for (let k = 0; k + 2 < ts.length; k++) if (ts[k + 2] - ts[k] < janelaVar && ts[k] <= out[i].t0 && out[i].t0 <= ts[k + 2]) return true;
+    return false;
+  };
+  for (let i = 0; i < out.length; i++) {
+    const s = out[i];
+    if (fixo(s) || !viola(i, s.pose)) continue;
+    const exc = Object.keys(poses).filter(p => viola(i, p));
+    const hist = out.slice(Math.max(0, i - 5), i).map(u => u.pose);
+    const intencao = s.intencao === 'timeline' || s.intencao === 'reacao' ? amb(s.t0) : s.intencao;
+    const nova = escolherPose({ t0: s.t0, t1: s.t1, intencao, anteriores: hist, poses, seed: seed + 77, excluir: exc });
+    out[i] = { ...s, pose: nova, fonte: s.fonte + '+variado', original: s.pose };
   }
   return out;
 }
@@ -227,6 +262,27 @@ function svgGuardaChuva(k) {
 </svg>`;
 }
 
+// ---------- remendo do polegar cortado de 'pare' (a arte termina em x=w com o polegar aberto) ----------
+// Fecha a ponta do polegar com um arco arredondado (pele + contorno escuro), amostrando as cores da borda original.
+function remendarPolegar(g, w, r) {
+  const x0 = w - 1, y0 = r.y0, y1 = r.y1, L = r.extW;                  // faixa da borda onde o polegar sai do cartão
+  const px = (y) => g.getImageData(x0 - 2, Math.round(y), 1, 1).data;
+  const cor = g.createLinearGradient(0, y0, 0, y1);                      // gradiente vertical amostrado da coluna da borda (casa o tom da pele)
+  for (let i = 0; i <= 5; i++) { const y = y0 + 3 + (y1 - y0 - 8) * i / 5, c = px(y); cor.addColorStop(i / 5, `rgb(${c[0]},${c[1]},${c[2]})`); }
+  const k = r.contorno || 5;
+  g.save();
+  g.lineJoin = 'round'; g.lineCap = 'round';
+  const ym = (y0 + y1) / 2, h = (y1 - y0) / 2;
+  g.beginPath(); g.moveTo(x0 - 1, y0 - 1);
+  g.bezierCurveTo(x0 + L * 0.7, y0 - 3, x0 + L, ym - h * 0.55, x0 + L, ym);
+  g.bezierCurveTo(x0 + L, ym + h * 0.65, x0 + L * 0.7, y1 + 1, x0 - 1, y1 + 1);
+  g.fillStyle = cor; g.fill();                                          // fill fecha o caminho sozinho; o traço só percorre o arco (sem linha na emenda)
+  g.strokeStyle = '#0b0b0d'; g.lineWidth = k; g.stroke();
+  // reabre a emenda: repinta a pele sobre o contorno que cruza a borda original
+  g.fillStyle = cor; g.fillRect(x0 - 3, y0 + k + 1, 4, y1 - y0 - 2 * k - 2);
+  g.restore();
+}
+
 // ---------- criação ----------
 const AJUSTES_PADRAO = {
   escala_busto: 1.15,
@@ -237,7 +293,7 @@ const AJUSTES_PADRAO = {
 const carregarImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('img ' + src)); i.src = src; });
 const fetchJson = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
 
-export async function createHost({ root, posesUrl = '/assets/personagem/poses.json', envUrl = '/pulo/voz/env.json', timeline = {}, W = 1080, H = 1920, wordsUrl = '/pulo/voz/words.json', ajustesUrl, seed = 20240611, tchauFinal = false } = {}) {
+export async function createHost({ root, posesUrl = '/assets/personagem/poses.json', envUrl = '/mil/voz/env.json', timeline = {}, W = 1080, H = 1920, wordsUrl = '/mil/voz/words.json', ajustesUrl, seed = 20240611, tchauFinal = false } = {}) {
   const base = posesUrl.replace(/[^/]*$/, '');
   const meta = await fetchJson(posesUrl);
   const aj = Object.assign({}, AJUSTES_PADRAO);
@@ -254,7 +310,10 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
 
   // agenda (uma vez, a partir de dados lidos em runtime)
   const eventos = derivarEventos({ words, timeline, duracao });
-  const agenda = montarAgenda({ duracao, gestos: timeline.gestos || [], eventos, poses, seed, tchauFinal });
+  const cuesSfx = (timeline.cues || []).filter(c => c.tipo === 'sfx');
+  const REACAO_POSE = { desmoronar: { pose: 'pare', pre: 0.06, dur: 1.3 }, lobo: { pose: 'encolhe_ombros', pre: 0.0, dur: 1.2 } };
+  const reacoes = cuesSfx.filter(c => REACAO_POSE[c.nome]).map(c => { const r = REACAO_POSE[c.nome]; return { nome: c.nome, pose: r.pose, t0: Math.max(0, c.t - r.pre), t1: c.t + r.dur }; });
+  const agenda = montarAgenda({ duracao, gestos: timeline.gestos || [], eventos, poses, seed, tchauFinal, reacoes });
 
   // ---- DOM ----
   const stage = document.createElement('div');
@@ -283,11 +342,14 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
     const cx = p.centro_do_rosto?.x ?? p.rosto.cx, cy = p.centro_do_rosto?.y ?? p.rosto.cy;
     const fundo = ROSTO.y + (p.h - cy) * K;
     const ext = Math.max(0, Math.ceil((H + 80 - fundo) / K));                   // prolonga a base (camisa) até passar do rodapé
-    const cv = document.createElement('canvas'); cv.width = p.w; cv.height = p.h + ext;
+    const rem = (aj.remendos || {})[nome];                                       // remendo de arte cortada na borda (ex.: polegar de 'pare')
+    const extW = rem ? rem.extW : 0;
+    const cv = document.createElement('canvas'); cv.width = p.w + extW; cv.height = p.h + ext;
     const g = cv.getContext('2d'); g.drawImage(img, 0, 0);
+    if (rem) remendarPolegar(g, p.w, rem);
     if (ext > 0) g.drawImage(img, 0, p.h - 1, p.w, 1, 0, p.h, p.w, ext);
     const el = document.createElement('div');
-    Object.assign(el.style, { position: 'absolute', left: (ROSTO.x - cx * K) + 'px', top: (ROSTO.y - cy * K) + 'px', width: p.w + 'px', height: (p.h + ext) + 'px', transform: `scale(${K})`, transformOrigin: '0 0', display: 'none' });
+    Object.assign(el.style, { position: 'absolute', left: (ROSTO.x - cx * K) + 'px', top: (ROSTO.y - cy * K) + 'px', width: (p.w + extW) + 'px', height: (p.h + ext) + 'px', transform: `scale(${K})`, transformOrigin: '0 0', display: 'none' });
     cv.style.cssText = 'position:absolute;left:0;top:0;';
     el.appendChild(cv);
     // efeitos (lâmpada, faíscas) — posicionados no PNG da pose
@@ -348,21 +410,31 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
     return { i, seg, prev, tau, D, emT, mix: emT ? 0 : 1 };
   }
 
-  // ---- pulinho (cue sfx 'pulo') e reação (cue sfx 'thump'): funções puras de t ----
-  const cues = (timeline.cues || []).filter(c => c.tipo === 'sfx');
-  const tPulo = cues.filter(c => c.nome === 'pulo').map(c => c.t), tThump = cues.filter(c => c.nome === 'thump').map(c => c.t);
-  const PULO = { agacha: 0.2, ar: 0.62, pouso: 0.45, altura: 52 };
+  // ---- reações aos cues sfx da timeline (funções puras de t): apagao, desmoronar, lobo, agua ----
+  const tc = nome => cuesSfx.filter(c => c.nome === nome).map(c => c.t);
+  const T_APAGAO = tc('apagao'), T_DESM = tc('desmoronar'), T_LOBO = tc('lobo'), T_AGUA = tc('agua');
   function acaoCue(t) { // -> {dy, sy, dx, rot}
     let dy = 0, sy = 1, dx = 0, rot = 0;
-    for (const tc of tPulo) {
-      const u = t - tc;
-      if (u > -PULO.agacha && u < 0) { const k = sstep(0, 1, (u + PULO.agacha) / PULO.agacha); dy += 12 * k; sy *= 1 - 0.08 * k; }         // agacha (antecipação)
-      else if (u >= 0 && u < PULO.ar) { const s = u / PULO.ar; dy -= PULO.altura * 4 * s * (1 - s); sy *= 1 + 0.07 * Math.sin(Math.PI * s) * (s < .5 ? 1 : .5); rot += 2.5 * Math.sin(TAU * s); } // arco
-      else if (u >= PULO.ar && u < PULO.ar + PULO.pouso) { const w = u - PULO.ar; dy += 11 * Math.exp(-9 * w) * Math.cos(TAU * 2.2 * w); sy *= 1 - 0.09 * Math.exp(-8 * w) * Math.cos(TAU * 2.4 * w); } // pouso com quique
+    for (const t0 of T_APAGAO) { // susto/piscada breve: "tranco" para cima (stretch) + volta com leve squash, ~0,5 s
+      const u = t - t0; if (u < -0.04 || u > 0.7) continue;
+      const a = u < 0 ? sstep(-0.04, 0, u) * 0.4 : 1, w = Math.max(0, u);
+      const k = u < 0.09 ? sstep(0, 0.09, w) : Math.exp(-7 * (w - 0.09));
+      dy += -5 * a * k; sy *= 1 + 0.04 * a * k - 0.025 * Math.exp(-5 * w) * Math.sin(TAU * 2.4 * w) * (u > 0.09 ? 1 : 0); rot += 0.8 * a * Math.exp(-6 * w) * Math.sin(TAU * 6 * w);
     }
-    for (const tc of tThump) {
-      const u = t - tc;
-      if (u >= -0.05 && u < 0.9) { const w = Math.max(0, u); const a = u < 0 ? sstep(-0.05, 0, u) * 0.3 : 1; dy += 15 * a * Math.exp(-8 * w) * Math.cos(TAU * 2.6 * w); sy *= 1 - 0.1 * a * Math.exp(-7 * w) * Math.cos(TAU * 2.6 * w); dx += 7 * Math.exp(-6 * w) * Math.sin(TAU * 11 * w); rot += 2.2 * Math.exp(-6 * w) * Math.sin(TAU * 7 * w); } // tremor do impacto
+    for (const t0 of T_DESM) { // recuo (para trás/esquerda + inclina) e volta devagar; a pose vira 'pare' pela agenda
+      const u = t - t0; if (u < -0.06 || u > 1.5) continue;
+      const k = (u < 0 ? sstep(-0.06, 0, u) * 0.3 : sstep(0, 0.14, u)) * (1 - sstep(0.7, 1.5, u));
+      dx += -6 * k; rot += -0.7 * k; dy += 2 * k; sy *= 1 - 0.03 * k;
+    }
+    for (const t0 of T_LOBO) { // olha pro lado (vira o tronco para a direita) e encolhe
+      const u = t - t0; if (u < 0 || u > 1.5) continue;
+      const k = sstep(0, 0.2, u) * (1 - sstep(0.85, 1.35, u));
+      dx += 5 * k; rot += 0.8 * k; sy *= 1 - 0.03 * k; dy += 2 * k;
+    }
+    for (const t0 of T_AGUA) { // balanço leve de ondas
+      const u = t - t0; if (u < 0 || u > 1.3) continue;
+      const e = sstep(0, 0.15, u) * (1 - sstep(0.65, 1.3, u));
+      rot += 1.0 * e * Math.sin(TAU * 1.5 * u); dx += 4 * e * Math.sin(TAU * 1.5 * u + 0.6); dy += 2 * e * Math.sin(TAU * 3 * u);
     }
     return { dy, sy, dx, rot };
   }
@@ -378,8 +450,8 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
     const entX = force ? 0 : -470 * (1 - easeOutBack(ent));
     // movimento contínuo do tronco (respiração, balanço, inclinação), energia pela voz
     const respira = 1 + 0.011 * Math.sin(TAU * t / 3.3) + 0.004 * Math.sin(TAU * t / 1.37 + 1);
-    const lean = (1.2 + 1.6 * E) * Math.sin(TAU * t / 4.3) + (0.5 + 0.9 * E) * Math.sin(TAU * t / 1.9 + 1.3);
-    const sway = 6 * Math.sin(TAU * t / 5.1) + 3 * Math.sin(TAU * t / 2.3 + 2);
+    const lean = 0.62 * ((1.2 + 1.6 * E) * Math.sin(TAU * t / 4.3) + (0.5 + 0.9 * E) * Math.sin(TAU * t / 1.9 + 1.3));   // x0,62: rosto não passa de ~30 px do repouso
+    const sway = 4.5 * Math.sin(TAU * t / 5.1) + 2.5 * Math.sin(TAU * t / 2.3 + 2);
     const bob = -5.5 * v - 2.2 * Math.abs(Math.sin(TAU * t / 0.9)) * (0.4 + E);
     let extraRot = 0, extraBob = 0;
     const dom = (st.emT && prevPose && prevPose !== pose) ? prevPose : pose;
@@ -399,10 +471,10 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
     let sy = 1, rotKick = 0, dyPop = 0;
     if (!force && st.prev && st.prev.pose !== st.seg.pose && tau < 0.8) {
       const A = st.D, u = tau - A, sg = rnd(st.i * 31 + seed)() > .5 ? 1 : -1;
-      if (tau < A) { sy = 1 - 0.07 * easeInOut(tau / A); }
+      if (tau < A) { sy = 1 - 0.045 * easeInOut(tau / A); }
       else {
-        sy = 1 + 0.05 * Math.exp(-8 * u) * Math.cos(TAU * 2.8 * u);
-        rotKick = 2.2 * Math.exp(-7 * u) * Math.sin(TAU * 2.2 * u) * sg;
+        sy = 1 + 0.035 * Math.exp(-8 * u) * Math.cos(TAU * 2.8 * u);
+        rotKick = 1.4 * Math.exp(-7 * u) * Math.sin(TAU * 2.2 * u) * sg;
         dyPop = -8 * Math.exp(-9 * u) * Math.sin(TAU * 2.9 * u);
       }
     }
@@ -419,7 +491,12 @@ export async function createHost({ root, posesUrl = '/assets/personagem/poses.js
     return { pose, prevPose, mix, v };
   }
 
+  const PF = { x: ROSTO.x, y: ROSTO.y }, PB = { x: 300, y: 1700 };
+  function desloc(t, ponto = PF) { // deslocamento (px) de um ponto fixo do boneco em relação ao repouso, via a matriz atual
+    update(t); const m = new DOMMatrix(mov.style.transform); const dx = ponto.x - PIVO.x, dy = ponto.y - PIVO.y;
+    const x = PIVO.x + m.a * dx + m.c * dy + m.e, y = PIVO.y + m.b * dx + m.d * dy + m.f; return Math.hypot(x - ponto.x, y - ponto.y);
+  }
   function debug(t) { const st = estado(t); return { pose: st.seg.pose, prev: st.prev && st.prev.pose, emTransicao: st.emT, intencao: st.seg.intencao, figurino: figurinoEm(t, timeline), voz: vozAt(t), dominante: st.emT && st.prev ? st.prev.pose : st.seg.pose }; }
 
-  return { update, debug, acaoCue, agenda, eventos, duracao, poses: nomes, ajustes: aj, K };
+  return { update, debug, desloc, acaoCue, agenda, eventos, duracao, poses: nomes, ajustes: aj, K };
 }
